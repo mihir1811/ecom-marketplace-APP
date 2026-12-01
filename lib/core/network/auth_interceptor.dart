@@ -1,6 +1,8 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 
+import '../auth/account_deletion_errors.dart';
+import '../auth/auth_api_error.dart';
 import '../auth/auth_token_store.dart';
 import '../auth/jwt_utils.dart';
 
@@ -66,9 +68,15 @@ class AuthInterceptor extends QueuedInterceptor {
           path.contains('/auth/resend-otp') ||
           path.contains('/auth/forget-password') ||
           path.contains('/auth/reset-password') ||
+          path.contains('/account-deletion/recover') ||
           // Public share lookup — never treat as a session expiry.
           path.contains('/product-share/');
-      if (!isAuthPublic) {
+      // Wrong password on the delete-account form is a 401 too, but the
+      // session is still alive.
+      final isWrongDeletionPassword =
+          path.contains('/account-deletion/request') &&
+          AuthApiError.messageOf(err) == AccountDeletionErrors.invalidPassword;
+      if (!isAuthPublic && !isWrongDeletionPassword) {
         try {
           await _tokenStore.clear();
         } catch (_) {

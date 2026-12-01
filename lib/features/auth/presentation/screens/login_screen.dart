@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/auth/account_deletion_errors.dart';
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/auth/auth_validators.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -170,6 +171,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           onDismiss: () =>
                               ref.read(authProvider.notifier).clearError(),
                         ),
+                        if (AccountDeletionErrors.isScheduledForDeletion(
+                          authState.errorMessage,
+                        )) ...[
+                          AuthSecondaryButton(
+                            label: context.tr(
+                              AccountCommerceL10n.recoverDeletedAccount,
+                            ),
+                            icon: Icons.history_rounded,
+                            onPressed: loading
+                                ? null
+                                : () => context.push(
+                                    recoverAccountLocation(
+                                      _usernameController.text,
+                                    ),
+                                  ),
+                          ),
+                          const SizedBox(height: AuthSpace.s12),
+                        ],
                         AuthPrimaryButton(
                           label: context.tr(AuthL10n.signIn),
                           loading: loading,

@@ -17,6 +17,7 @@ import 'business_registration_data.dart';
 import 'jwt_utils.dart';
 import 'seller_account_snapshot.dart';
 import '../riverpod/dispose_tolerant.dart';
+import 'account_deletion_errors.dart';
 
 /// Auth session controller: login, register/OTP, logout, password reset, cold start.
 class AuthController extends Notifier<AuthState>
@@ -459,17 +460,24 @@ class AuthController extends Notifier<AuthState>
     }
 
     final result = await _repo.requestAccountDeletion(password: password);
-    return switch (result) {
-      Success(:final value) => () {
+    switch (result) {
+      case Success(:final value):
         state = AuthState(
           isLoading: false,
           accountDeletionMessage: value.message,
           accountDeletionRecoverUntil: value.recoverUntil,
         );
         return true;
-      }(),
-      ResultFailure(:final failure) => _fail(failure.message),
-    };
+      case ResultFailure(:final failure):
+        if (AccountDeletionErrors.isAlreadyDeleted(failure.message)) {
+          // Server no longer has this account: sign out like logout.
+          await _clearLocalSession();
+          if (!ref.mounted) return false;
+          state = AuthState(errorMessage: failure.message);
+          return false;
+        }
+        return _fail(failure.message);
+    }
   }
 
   /// Recovers a scheduled-for-deletion account (public).

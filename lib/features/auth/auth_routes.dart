@@ -68,9 +68,10 @@ final List<RouteBase> authRoutes = [
     path: AppRouteNames.recoverAccount,
     builder: (context, state) {
       final token = state.uri.queryParameters['token'];
+      final email = state.uri.queryParameters['email'];
       return AppSystemBackScope(
         fallbackLocation: AppRouteNames.login,
-        child: RecoverAccountScreen(recoveryToken: token),
+        child: RecoverAccountScreen(recoveryToken: token, initialEmail: email),
       );
     },
   ),

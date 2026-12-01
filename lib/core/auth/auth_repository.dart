@@ -463,9 +463,11 @@ class AuthRepositoryImpl implements AuthRepository {
       if (passwordValue != null && passwordValue.isNotEmpty) {
         body['password'] = passwordValue;
       }
+      // Public: the user is signed out by now; never send a stale Bearer.
       await _dio.post<Map<String, dynamic>>(
         ApiEndpoints.accountDeletionRecover,
         data: body,
+        options: Options(extra: {'skipAuth': true}),
       );
       return Result.success(null);
     } on DioException catch (e) {

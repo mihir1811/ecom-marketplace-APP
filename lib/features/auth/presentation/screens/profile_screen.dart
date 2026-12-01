@@ -90,7 +90,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         context.tr(RemainingL10n.accountScheduledForDeletion);
     final detail = until == null
         ? base
-        : '$base ${context.tr(RemainingL10n.recoverByDate, {'date': until.toLocal().toString()})}';
+        : '$base ${context.tr(RemainingL10n.recoverByDate, {'date': atelierDateTime(until.toLocal())})}';
 
     AppHaptics.heavy();
     showAtelierToast(context, detail, icon: Icons.schedule_rounded);

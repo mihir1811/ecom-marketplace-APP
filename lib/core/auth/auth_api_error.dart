@@ -33,6 +33,9 @@ abstract final class AuthApiError {
     return NetworkFailure.fromDioException(e);
   }
 
+  /// Server `message` text for a Dio error body, if any.
+  static String? messageOf(DioException e) => _extractMessage(e.response?.data);
+
   static String? _extractMessage(Object? data) {
     if (data is! Map) return null;
     final message = data['message'];

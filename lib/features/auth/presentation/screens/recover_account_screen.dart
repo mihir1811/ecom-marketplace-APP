@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/auth/account_deletion_errors.dart';
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/auth/auth_validators.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -12,9 +13,16 @@ import '../widgets/kit/auth_kit.dart';
 
 /// Public screen to recover a scheduled-for-deletion account.
 class RecoverAccountScreen extends ConsumerStatefulWidget {
-  const RecoverAccountScreen({super.key, this.recoveryToken});
+  const RecoverAccountScreen({
+    super.key,
+    this.recoveryToken,
+    this.initialEmail,
+  });
 
   final String? recoveryToken;
+
+  /// Pre-fills email + password mode (login/register "scheduled" refusal).
+  final String? initialEmail;
 
   @override
   ConsumerState<RecoverAccountScreen> createState() =>
@@ -35,9 +43,15 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
   void initState() {
     super.initState();
     final token = widget.recoveryToken?.trim() ?? '';
+    final email = widget.initialEmail?.trim() ?? '';
     if (token.isNotEmpty) {
       _tokenController.text = token;
       _useToken = true;
+    } else if (email.isNotEmpty) {
+      // Email + password always works; the first email's link dies on the
+      // last day and prod links may point at the wrong host.
+      _emailController.text = email;
+      _useToken = false;
     }
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(authProvider.notifier).clearError();
@@ -265,11 +279,22 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
                       onDismiss: () =>
                           ref.read(authProvider.notifier).clearError(),
                     ),
-                    AuthPrimaryButton(
-                      label: context.tr(AuthL10n.recoverAction),
-                      loading: loading,
-                      onPressed: _submit,
-                    ),
+                    if (AccountDeletionErrors.isRecoveryWindowEnded(
+                      authState.errorMessage,
+                    ))
+                      AuthSecondaryButton(
+                        label: context.tr(AuthL10n.createAccount),
+                        icon: Icons.person_add_alt_outlined,
+                        onPressed: loading
+                            ? null
+                            : () => context.go(AppRouteNames.register),
+                      )
+                    else
+                      AuthPrimaryButton(
+                        label: context.tr(AuthL10n.recoverAction),
+                        loading: loading,
+                        onPressed: _submit,
+                      ),
                   ],
                 ),
               ),

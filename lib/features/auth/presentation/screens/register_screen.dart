@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../../core/auth/account_deletion_errors.dart';
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/auth/auth_validators.dart';
 import '../../../../core/auth/business_registration_data.dart';
@@ -447,6 +448,20 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 message: authState.errorMessage,
                 onDismiss: () => ref.read(authProvider.notifier).clearError(),
               ),
+              if (AccountDeletionErrors.isScheduledForDeletion(
+                authState.errorMessage,
+              )) ...[
+                AuthSecondaryButton(
+                  label: context.tr(AccountCommerceL10n.recoverDeletedAccount),
+                  icon: Icons.history_rounded,
+                  onPressed: authState.isLoading
+                      ? null
+                      : () => context.push(
+                          recoverAccountLocation(_emailController.text),
+                        ),
+                ),
+                const SizedBox(height: AuthSpace.s12),
+              ],
               if (_isSeller)
                 Row(
                   children: [
