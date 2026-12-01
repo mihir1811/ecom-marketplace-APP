@@ -265,7 +265,7 @@ class StardustField extends ChangeNotifier {
 
   /// Assigns stars to the sampled glyph; ~35% trace the outline for a crisp
   /// silhouette, the rest fill the strokes. A shallow z spread gives the
-  /// letter body when orbited.
+  /// mark some body when orbited.
   void setGlyph(GlyphCloud cloud) {
     if (cloud.fill.isEmpty) return;
     for (var i = 0; i < count; i++) {

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import '../../../../../core/brand/gemworld_mark.dart';
+
 import 'auth_tokens.dart';
 
 /// Fades + lifts its child into place once, staggered by [index].
@@ -37,7 +39,7 @@ class AuthReveal extends StatelessWidget {
   }
 }
 
-/// "◇ GEMWORLD" letter-spaced wordmark.
+/// GemWorld mark + letter-spaced "GEMWORLD" wordmark.
 class AuthWordmark extends StatelessWidget {
   const AuthWordmark({super.key});
 
@@ -51,10 +53,7 @@ class AuthWordmark extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          CustomPaint(
-            size: const Size(12, 14),
-            painter: _GlyphPainter(p.accent),
-          ),
+          GemWorldMark(size: 15, color: p.accent),
           const SizedBox(width: AuthSpace.s8),
           Text(
             'GEMWORLD',
@@ -66,39 +65,6 @@ class AuthWordmark extends StatelessWidget {
       ),
     );
   }
-}
-
-class _GlyphPainter extends CustomPainter {
-  const _GlyphPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final girdle = h * 0.34;
-    final path = Path()
-      ..moveTo(w * 0.22, 0)
-      ..lineTo(w * 0.78, 0)
-      ..lineTo(w, girdle)
-      ..lineTo(w / 2, h)
-      ..lineTo(0, girdle)
-      ..close()
-      ..moveTo(0, girdle)
-      ..lineTo(w, girdle);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = color
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..strokeJoin = StrokeJoin.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_GlyphPainter old) => old.color != color;
 }
 
 /// Screen hero: an eyebrow, a serif statement and one supporting line.

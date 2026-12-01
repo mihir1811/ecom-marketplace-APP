@@ -19,12 +19,14 @@ class LiveFeedItem {
     required this.id,
     required this.body,
     this.author,
+    this.authorId,
     this.isSeller = false,
     this.isMoment = false,
   });
 
   final String id;
   final String? author;
+  final String? authorId;
   final String body;
   final bool isSeller;
   final bool isMoment;
@@ -613,6 +615,7 @@ class LiveShowRoomController extends Notifier<LiveShowRoomState>
   LiveFeedItem _fromMessage(LiveChatMessage m) => LiveFeedItem(
     id: m.id,
     author: m.authorName,
+    authorId: m.authorId,
     body: m.body,
     isSeller: m.isSeller,
   );

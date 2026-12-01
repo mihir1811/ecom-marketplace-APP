@@ -6,6 +6,7 @@ import '../../../core/router/route_names.dart';
 import '../../chat/application/chat_providers.dart';
 import '../../chat/data/repositories/chat_repository_impl.dart';
 import '../../chat/domain/models/chat_thread.dart';
+import '../../safety/application/safety_controller.dart';
 import '../data/mappers/notification_mapper.dart';
 import 'in_app_notification_provider.dart';
 
@@ -26,6 +27,8 @@ final chatMessageAlertsProvider = Provider<void>((ref) {
   final sub = repo.incomingMessages.listen((message) {
     // Only messages sent to this user by someone else.
     if (message.isMine || message.toId != userId) return;
+    // Blocked people never raise alerts.
+    if (ref.read(safetyProvider).isBlocked(message.fromId)) return;
     if (isViewingChatWith(
       senderId: message.fromId,
       productId: message.productId,

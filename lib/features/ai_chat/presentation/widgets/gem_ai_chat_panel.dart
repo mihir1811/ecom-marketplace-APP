@@ -12,6 +12,8 @@ import '../../application/ai_chat_providers.dart';
 import '../../domain/models/ai_chat_language.dart';
 import '../../domain/models/ai_chat_message.dart';
 import '../../domain/models/ai_chat_reply.dart';
+import '../../../safety/domain/safety_report.dart';
+import '../../../safety/presentation/safety_sheets.dart';
 import 'ai_chat_product_list_section.dart';
 
 /// Gem AI advisor panel: floating luxe card with conversation, history,
@@ -808,7 +810,7 @@ Widget _dot(Color color, int index, bool still) {
       .then(delay: 280.ms);
 }
 
-class _MessageBubble extends StatelessWidget {
+class _MessageBubble extends ConsumerWidget {
   const _MessageBubble({
     super.key,
     required this.message,
@@ -821,9 +823,11 @@ class _MessageBubble extends StatelessWidget {
   final VoidCallback onClosePanel;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final p = LuxePalette.of(context);
     final isUser = message.role == AiChatRole.user;
+    final reportable =
+        !isUser && !message.isLocal && message.content.trim().isNotEmpty;
     final products = message.products.isNotEmpty
         ? message.products
         : message.productGroups.expand((g) => g.products).toList();
@@ -890,6 +894,37 @@ class _MessageBubble extends StatelessWidget {
               ),
             ),
           ),
+          if (reportable)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => showReportSheet(
+                  context: context,
+                  ref: ref,
+                  target: ReportTarget.aiResponse,
+                  title: context.tr(SafetyL10n.reportAiReply),
+                  build: (reason, details) => SafetyReport(
+                    target: ReportTarget.aiResponse,
+                    targetId: message.id,
+                    reason: reason,
+                    details: details,
+                    contentSnapshot: message.content,
+                    context: {'assistant': 'gem_ai', 'prompt': sourceQuery},
+                  ),
+                ),
+                style: TextButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  minimumSize: const Size(0, 28),
+                  foregroundColor: p.inkMuted,
+                ),
+                icon: const Icon(Icons.flag_outlined, size: 14),
+                label: Text(
+                  context.tr(SafetyL10n.report),
+                  style: LuxeType.body(p.inkMuted, size: 11.5),
+                ),
+              ),
+            ),
           if (!isUser && products.isNotEmpty)
             AiChatProductListSection(
               products: products,

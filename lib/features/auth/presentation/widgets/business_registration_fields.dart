@@ -467,6 +467,8 @@ class BusinessContactsKycStep extends StatelessWidget {
         ),
         _sectionGap,
         AuthSectionLabel(context.tr(AuthL10n.sectionIdentity)),
+        _KycDisclosure(enabled: enabled),
+        _gap,
         _PanCardNumberField(
           controller: controller.panCardNumber,
           enabled: enabled,
@@ -733,6 +735,74 @@ class _PanCardInputFormatter extends TextInputFormatter {
     return TextEditingValue(
       text: text,
       selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+}
+
+/// Prominent disclosure + affirmative consent before PAN / Aadhaar
+/// (Google Play User Data policy). Blocks form submit until ticked.
+class _KycDisclosure extends StatelessWidget {
+  const _KycDisclosure({required this.enabled});
+
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = AuthPalette.of(context);
+    return FormField<bool>(
+      initialValue: false,
+      validator: (v) =>
+          v == true ? null : context.tr(SafetyL10n.kycConsentRequired),
+      builder: (field) => Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: p.surface,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(
+            color: field.hasError ? p.danger : p.hairlineStrong,
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.shield_outlined, size: 18, color: p.accent),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    context.tr(SafetyL10n.kycTitle),
+                    style: AuthType.label(p).copyWith(color: p.ink),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Text(
+              context.tr(SafetyL10n.kycBody),
+              style: AuthType.caption(p).copyWith(color: p.inkSoft),
+            ),
+            const SizedBox(height: 4),
+            CheckboxListTile(
+              value: field.value ?? false,
+              onChanged: enabled ? (v) => field.didChange(v ?? false) : null,
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              activeColor: p.accent,
+              title: Text(
+                context.tr(SafetyL10n.kycConsent),
+                style: AuthType.caption(p).copyWith(color: p.ink),
+              ),
+            ),
+            if (field.hasError)
+              Text(
+                field.errorText!,
+                style: AuthType.caption(p).copyWith(color: p.danger),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

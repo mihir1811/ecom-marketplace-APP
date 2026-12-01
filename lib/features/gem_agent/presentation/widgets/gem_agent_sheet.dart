@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/auth/auth_providers.dart';
+import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../../../core/widgets/navigation/bottom_nav/app_bottom_nav_destinations.dart';
 import '../../application/gem_agent_controller.dart';
 import '../../application/gem_agent_state.dart';
+import '../../../safety/domain/safety_report.dart';
+import '../../../safety/presentation/safety_sheets.dart';
 import 'gem_agent_cards.dart';
 import 'gem_agent_input_bar.dart';
 
@@ -203,12 +206,26 @@ class _Conversation extends ConsumerWidget {
           shrinkWrap: true,
           padding: const EdgeInsets.symmetric(vertical: 4),
           itemCount: entries.length,
-          itemBuilder: (context, i) =>
-              _Bubble(entry: entries[entries.length - 1 - i]),
+          itemBuilder: (context, i) {
+            final index = entries.length - 1 - i;
+            return _Bubble(
+              entry: entries[index],
+              index: index,
+              prompt: _promptBefore(entries, index),
+            );
+          },
         ),
       ),
     );
   }
+}
+
+/// The user's line the agent answered at [index].
+String _promptBefore(List<GemAgentEntry> entries, int index) {
+  for (var i = index - 1; i >= 0; i--) {
+    if (entries[i].fromUser) return entries[i].text;
+  }
+  return '';
 }
 
 /// Starter prompts shown while the conversation is empty, matched to the
@@ -295,13 +312,15 @@ class _Chip extends StatelessWidget {
   }
 }
 
-class _Bubble extends StatelessWidget {
-  const _Bubble({required this.entry});
+class _Bubble extends ConsumerWidget {
+  const _Bubble({required this.entry, required this.index, this.prompt = ''});
 
   final GemAgentEntry entry;
+  final int index;
+  final String prompt;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final user = entry.fromUser;
     final textColor = entry.isError
         ? LuxePalette.of(context).caution
@@ -311,14 +330,33 @@ class _Bubble extends StatelessWidget {
     const r = Radius.circular(18);
     const tail = Radius.circular(4);
     final bubble = _bubble(context, user, textColor, r, tail);
-    if (entry.cards.isEmpty) return bubble;
+    final reportable = !user && !entry.isError && entry.text.trim().isNotEmpty;
+    if (entry.cards.isEmpty && !reportable) return bubble;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         bubble,
-        GemAgentCards(cards: entry.cards),
+        if (entry.cards.isNotEmpty) GemAgentCards(cards: entry.cards),
+        if (reportable) _ReportAnswer(onTap: () => _report(context, ref)),
         const SizedBox(height: 4),
       ],
+    );
+  }
+
+  void _report(BuildContext context, WidgetRef ref) {
+    showReportSheet(
+      context: context,
+      ref: ref,
+      target: ReportTarget.aiResponse,
+      title: context.tr(SafetyL10n.reportAiReply),
+      build: (reason, details) => SafetyReport(
+        target: ReportTarget.aiResponse,
+        targetId: 'gem-agent:${DateTime.now().millisecondsSinceEpoch}:$index',
+        reason: reason,
+        details: details,
+        contentSnapshot: entry.text,
+        context: {'assistant': 'gem_agent', 'prompt': prompt},
+      ),
     );
   }
 
@@ -353,6 +391,34 @@ class _Bubble extends StatelessWidget {
         child: Text(
           entry.text,
           style: LuxeType.body(textColor, size: 14).copyWith(height: 1.4),
+        ),
+      ),
+    );
+  }
+}
+
+/// Small "Report" link under an AI answer (Play AI-content policy).
+class _ReportAnswer extends StatelessWidget {
+  const _ReportAnswer({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        onPressed: onTap,
+        style: TextButton.styleFrom(
+          visualDensity: VisualDensity.compact,
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          minimumSize: const Size(0, 28),
+          foregroundColor: LuxeStage.inkMuted,
+        ),
+        icon: const Icon(Icons.flag_outlined, size: 14),
+        label: Text(
+          context.tr(SafetyL10n.report),
+          style: LuxeType.body(LuxeStage.inkMuted, size: 11.5),
         ),
       ),
     );

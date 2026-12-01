@@ -6,6 +6,9 @@ import '../../../../core/theme/luxe_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
 import '../../../jewelry_checkout/presentation/jewelry_checkout_format.dart';
 import '../../../jewelry_checkout/presentation/open_jewelry_listing.dart';
+import '../../../safety/application/safety_controller.dart';
+import '../../../safety/domain/safety_report.dart';
+import '../../../safety/presentation/safety_sheets.dart';
 import '../../domain/models/jewelry_review.dart';
 import 'jewelry_review_photos.dart';
 import 'jewelry_review_stars.dart';
@@ -115,6 +118,10 @@ class JewelryReviewCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final p = LuxePalette.of(context);
     final r = review;
+    final hiddenForMe = ref.watch(
+      safetyProvider.select((s) => s.isHidden(ReportTarget.review, r.id)),
+    );
+    if (hiddenForMe) return const SizedBox.shrink();
     final piece = r.piece;
     final meta = [
       r.buyerName,
@@ -136,6 +143,35 @@ class JewelryReviewCard extends ConsumerWidget {
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: LuxeType.label(p.ink, size: 14),
+                ),
+              ),
+              IconButton(
+                tooltip: context.tr(SafetyL10n.reportReview),
+                visualDensity: VisualDensity.compact,
+                iconSize: 18,
+                icon: Icon(Icons.flag_outlined, color: p.inkFaint),
+                onPressed: () => showReportSheet(
+                  context: context,
+                  ref: ref,
+                  target: ReportTarget.review,
+                  title: context.tr(SafetyL10n.reportReview),
+                  hideAfter: true,
+                  build: (reason, details) => SafetyReport(
+                    target: ReportTarget.review,
+                    targetId: r.id,
+                    reason: reason,
+                    details: details,
+                    contentSnapshot: [
+                      r.title,
+                      r.body,
+                    ].whereType<String>().join(' / '),
+                    context: {
+                      'reviewKind': 'jewellery',
+                      'reviewer': r.buyerName,
+                      if (piece.listingSlug != null)
+                        'listing': piece.listingSlug!,
+                    },
+                  ),
                 ),
               ),
             ],

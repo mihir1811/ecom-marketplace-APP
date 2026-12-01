@@ -3,7 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:gemworld/core/theme/app_fonts.dart';
+import 'package:gemworld/core/brand/gemworld_mark.dart';
 
 import 'stardust_field.dart';
 
@@ -47,27 +47,18 @@ class StardustSprites {
   }
 }
 
-/// Rasterises [char] and returns its stroke pixels as a normalised cloud.
-Future<GlyphCloud> sampleGlyph(String char) async {
-  final style = AppFonts.display(
-    fontSize: 300,
-    fontWeight: FontWeight.w600,
-    color: Colors.white,
-    height: 1,
-  );
-  // The display font is bundled, so it is already loaded here.
-  final painter = TextPainter(
-    text: TextSpan(text: char, style: style),
-    textDirection: TextDirection.ltr,
-  )..layout();
-  final w = painter.width.ceil() + 8;
-  final h = painter.height.ceil() + 8;
+/// Rasterises the GemWorld mark and returns its stroke pixels as a
+/// normalised cloud.
+Future<GlyphCloud> sampleMark() async {
+  const w = 320, h = 320;
   final recorder = ui.PictureRecorder();
-  painter.paint(Canvas(recorder), const Offset(4, 4));
+  Canvas(recorder).drawPath(
+    GemWorldMarkPath.fit(const Rect.fromLTWH(10, 10, w - 20.0, h - 20.0)),
+    Paint()..color = Colors.white,
+  );
   final image = await recorder.endRecording().toImage(w, h);
   final data = await image.toByteData();
   image.dispose();
-  painter.dispose();
   if (data == null) return const GlyphCloud(fill: [], edge: []);
 
   bool solid(int x, int y) =>

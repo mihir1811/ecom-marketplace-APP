@@ -277,6 +277,7 @@ class LiveChatMessage {
     required this.id,
     required this.body,
     required this.authorName,
+    this.authorId,
     this.isSeller = false,
     this.createdAt,
   });
@@ -284,6 +285,9 @@ class LiveChatMessage {
   final String id;
   final String body;
   final String authorName;
+
+  /// Commenter's user id (needed to block them); null on older payloads.
+  final String? authorId;
   final bool isSeller;
   final DateTime? createdAt;
 }

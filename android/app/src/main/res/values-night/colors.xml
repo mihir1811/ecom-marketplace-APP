@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark-mode launch splash: paper mark on ink. -->
+    <color name="splash_background">#111111</color>
+    <color name="splash_mark">#F7F5F0</color>
+</resources>

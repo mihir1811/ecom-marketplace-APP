@@ -159,6 +159,10 @@ abstract final class LiveShowMapper {
       id: id,
       body: _str(json['body']) ?? '',
       authorName: _str(json['authorName']) ?? 'Guest',
+      authorId:
+          _str(json['authorId']) ??
+          _str(json['userId']) ??
+          _str(_map(json['author'])?['id']),
       isSeller: json['isSeller'] == true,
       createdAt: _date(json['createdAt']),
     );

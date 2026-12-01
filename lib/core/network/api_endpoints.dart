@@ -343,4 +343,11 @@ abstract final class ApiEndpoints {
   static String liveShowJoin(String id) => '/live/shows/$id/join';
   static String liveJoinReport(String joinId) => '/live/joins/$joinId/report';
   static String liveJoinLeave(String joinId) => '/live/joins/$joinId/leave';
+
+  // Trust & safety (Play UGC / AI-content policies). Reports fall back to a
+  // help-center question while the backend lacks /reports.
+  static const String reports = '/reports';
+  static const String blocks = '/blocks';
+  static String blockByUser(String userId) =>
+      '/blocks/${Uri.encodeComponent(userId)}';
 }

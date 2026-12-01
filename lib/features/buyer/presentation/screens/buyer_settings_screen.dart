@@ -8,6 +8,7 @@ import '../../../../core/router/app_navigation.dart';
 import '../../../../core/router/route_names.dart';
 import '../../../../core/theme/theme_preference_provider.dart';
 import '../../../interested_buyers/presentation/widgets/seller_cart_outreach_setting.dart';
+import '../../../safety/presentation/safety_sheets.dart';
 import '../../../seller/presentation/atelier/atelier_feedback.dart';
 import '../../../seller/presentation/atelier/atelier_motion.dart';
 import '../../../seller/presentation/atelier/atelier_studio.dart';
@@ -139,6 +140,13 @@ class BuyerSettingsScreen extends ConsumerWidget {
                         ),
                       ),
                     ),
+                    if (user != null)
+                      SettingsRow(
+                        icon: Icons.block_rounded,
+                        title: context.tr(SafetyL10n.blockedUsers),
+                        caption: context.tr(SafetyL10n.blockedUsersCaption),
+                        onTap: () => showBlockedUsersSheet(context),
+                      ),
                   ],
                 ),
               ),

@@ -16,6 +16,7 @@ import '../domain/models/chat_thread.dart';
 import '../domain/models/product_chat_context.dart';
 import '../domain/repositories/chat_repository.dart';
 import '../../../core/riverpod/dispose_tolerant.dart';
+import '../../safety/application/safety_controller.dart';
 
 class ChatInboxState {
   const ChatInboxState({
@@ -47,6 +48,18 @@ class ChatInboxNotifier extends Notifier<ChatInboxState>
   CancelToken? _cancelToken;
   StreamSubscription<ChatMessage>? _socketSub;
 
+  /// Every thread from the server; [state] leaves out blocked people.
+  List<ChatThread> _all = const [];
+
+  List<ChatThread> _visible(List<ChatThread> threads) {
+    final blocked = ref.read(blockedUserIdsProvider);
+    if (blocked.isEmpty) return threads;
+    return [
+      for (final t in threads)
+        if (!blocked.contains(t.peerUserId)) t,
+    ];
+  }
+
   @override
   ChatInboxState build() {
     ref.onDispose(() {
@@ -71,6 +84,9 @@ class ChatInboxNotifier extends Notifier<ChatInboxState>
     _socketSub = ref.read(chatRepositoryProvider).incomingMessages.listen((_) {
       refresh();
     });
+    ref.listen(blockedUserIdsProvider, (_, _) {
+      if (!state.isLoading) state = state.copyWith(threads: _visible(_all));
+    });
 
     return const ChatInboxState(isLoading: true);
   }
@@ -86,7 +102,8 @@ class ChatInboxNotifier extends Notifier<ChatInboxState>
     if (!ref.mounted) return;
     switch (result) {
       case Success(value: final threads):
-        state = ChatInboxState(threads: threads);
+        _all = threads;
+        state = ChatInboxState(threads: _visible(threads));
       case ResultFailure(failure: final failure):
         if (failure is NetworkFailure && failure.isCancelled) return;
         state = state.copyWith(isLoading: false, errorMessage: failure.message);
@@ -264,9 +281,7 @@ class ChatThreadNotifier extends Notifier<ChatThreadState>
 
   void _onIncoming(ChatMessage msg) {
     // The buyer wrote back: the cart-contact gate is gone for this pair.
-    if (state.sendBlocked &&
-        !msg.isMine &&
-        msg.fromId == arg.peerUserId) {
+    if (state.sendBlocked && !msg.isMine && msg.fromId == arg.peerUserId) {
       state = state.copyWith(clearSendError: true);
     }
     if (!_belongs(msg)) return;

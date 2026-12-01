@@ -1,36 +1,80 @@
-# Release build with .env compiled in (API_BASE_URL, OPENAI_API_KEY, ...).
-# String.fromEnvironment is compile-time: a plain `flutter build` ships empty keys.
+# GemWorld Android release build with .env compiled in.
+# String.fromEnvironment is compile-time: a bare `flutter build` ships an
+# empty OPENAI_API_KEY and Gem Agent answers "unavailable".
 #
-# Usage:
-#   .\scripts\build_release_apk.ps1                  # universal APK (as before)
-#   .\scripts\build_release_apk.ps1 -Bundle          # Play Store app bundle (.aab):
-#                                                    # each phone downloads only its ABI
-#   .\scripts\build_release_apk.ps1 --split-per-abi  # extra flutter args pass through
+# Usage (from anywhere):
+#   .\scripts\build_release_apk.ps1           # arm64 APK for device testing:
+#                                             #   flutter build apk --release --target-platform android-arm64
+#   .\scripts\build_release_apk.ps1 -Bundle   # Play Store upload (.aab, every ABI;
+#                                             #   Play serves each phone only its own)
+#   .\scripts\build_release_apk.ps1 --build-number=2   # extra flutter args pass through
 #
-# Dart code is obfuscated; the symbols needed to read crash stack traces go to
-# build/symbols/<version>. Keep that folder (and
-# build/app/outputs/mapping/release/mapping.txt) for every version you ship:
-#   flutter symbolize -i <stack.txt> -d build/symbols/<version>/app.android-arm64.symbols
+# What it adds to the flutter command:
+# - .env values as dart-defines, with OPENAI_API_KEY XOR-masked
+#   (OPENAI_API_KEY_MASKED + OPENAI_API_KEY_PAD, decoded by GemAgentConfig) so
+#   the binary holds no plain "sk-..." string for APK secret scrapers.
+# - --obfuscate + --split-debug-info. Keep build/symbols/<version> and
+#   build/app/outputs/mapping/release/mapping.txt for every version shipped:
+#     flutter symbolize -i <stack.txt> -d build/symbols/<version>/app.android-arm64.symbols
+# - Fails before building if the release keystore or the Gem Agent key is missing.
 param([switch]$Bundle)
 
+$ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $envFile = Join-Path $root '.env'
-if (-not (Test-Path $envFile)) { Write-Error ".env missing at $envFile (copy .env.example)"; exit 1 }
+if (-not (Test-Path $envFile)) { Write-Error ".env missing at $envFile (copy .env.example)" }
+if (-not (Test-Path (Join-Path $root 'android/key.properties'))) {
+  Write-Error 'android/key.properties missing: release would be signed with the debug key, which Play rejects.'
+}
+
+# Parse KEY=VALUE lines (comments and blanks skipped).
+$defines = [ordered]@{}
+foreach ($line in Get-Content $envFile) {
+  $t = $line.Trim()
+  if ($t -eq '' -or $t.StartsWith('#')) { continue }
+  $i = $t.IndexOf('=')
+  if ($i -lt 1) { continue }
+  $defines[$t.Substring(0, $i).Trim()] = $t.Substring($i + 1).Trim()
+}
+
+$proxy = $defines['GEM_AGENT_PROXY_AUTH'] -eq 'true'
+$key = [string]$defines['OPENAI_API_KEY']
+if (-not $proxy -and $key -eq '') {
+  Write-Error 'OPENAI_API_KEY is empty in .env: Gem Agent would be unavailable in this build.'
+}
+if ($key -ne '') {
+  $plain = [System.Text.Encoding]::UTF8.GetBytes($key)
+  $pad = New-Object byte[] $plain.Length
+  $rng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+  $rng.GetBytes($pad)
+  $rng.Dispose()
+  $masked = New-Object byte[] $plain.Length
+  for ($n = 0; $n -lt $plain.Length; $n++) { $masked[$n] = $plain[$n] -bxor $pad[$n] }
+  $defines.Remove('OPENAI_API_KEY')
+  $defines['OPENAI_API_KEY_MASKED'] = [Convert]::ToBase64String($masked)
+  $defines['OPENAI_API_KEY_PAD'] = [Convert]::ToBase64String($pad)
+}
 
 $version = (Select-String -Path (Join-Path $root 'pubspec.yaml') -Pattern '^version:\s*(\S+)').Matches[0].Groups[1].Value
 $symbols = Join-Path $root "build/symbols/$version"
+$definesFile = Join-Path $root 'build/release-defines.json'
+New-Item -ItemType Directory -Force (Split-Path $definesFile) | Out-Null
+[System.IO.File]::WriteAllText($definesFile, ($defines | ConvertTo-Json), (New-Object System.Text.UTF8Encoding $false))
 
 Push-Location $root
 try {
-  $common = @('--release', '--dart-define-from-file=.env', '--obfuscate', "--split-debug-info=$symbols")
+  $common = @('--release', "--dart-define-from-file=$definesFile", '--obfuscate', "--split-debug-info=$symbols")
   if ($Bundle) {
     flutter build appbundle @common @args
   } else {
-    flutter build apk @common @args
+    flutter build apk --target-platform android-arm64 @common @args
   }
   $code = $LASTEXITCODE
   if ($code -eq 0) {
     Write-Host "Debug symbols: $symbols (keep these for crash symbolication)"
   }
   exit $code
-} finally { Pop-Location }
+} finally {
+  Remove-Item -Force -ErrorAction SilentlyContinue $definesFile
+  Pop-Location
+}

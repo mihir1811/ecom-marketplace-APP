@@ -30,6 +30,10 @@ import '../widgets/live_outbid_banner.dart';
 import '../widgets/live_stage_tokens.dart';
 import '../widgets/live_won_overlay.dart';
 import '../widgets/player/live_show_player.dart';
+import '../../../../core/l10n/app_localizations.dart';
+import '../../../safety/application/safety_controller.dart';
+import '../../../safety/domain/safety_report.dart';
+import '../../../safety/presentation/safety_sheets.dart';
 
 /// Full-screen live show. Three bands, each with one job:
 ///  • top — who is presenting and whether they are live;
@@ -496,7 +500,52 @@ class _Feed extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final feed = ref.watch(liveShowRoomProvider(showId).select((s) => s.feed));
-    return LiveChatFeed(items: feed);
+    final safety = ref.watch(safetyProvider);
+    final shown = safety.blocked.isEmpty && safety.hidden.isEmpty
+        ? feed
+        : [
+            for (final item in feed)
+              if (item.isMoment ||
+                  (!safety.isBlocked(_authorKey(item)) &&
+                      !safety.isHidden(ReportTarget.liveComment, item.id)))
+                item,
+          ];
+    return LiveChatFeed(
+      items: shown,
+      onCommentLongPress: (item) => _options(context, ref, item),
+    );
+  }
+
+  /// Blocks by user id, or by display name while the API omits the id.
+  static String _authorKey(LiveFeedItem item) {
+    final id = item.authorId?.trim() ?? '';
+    return id.isNotEmpty
+        ? id
+        : SafetyController.nameKey(item.author ?? 'Guest');
+  }
+
+  void _options(BuildContext context, WidgetRef ref, LiveFeedItem item) {
+    final name = item.author?.trim().isNotEmpty == true
+        ? item.author!.trim()
+        : 'Guest';
+    showPersonSafetyOptions(
+      context: context,
+      ref: ref,
+      userId: _authorKey(item),
+      name: name,
+      target: ReportTarget.liveComment,
+      reportLabel: context.tr(SafetyL10n.reportComment),
+      hideAfterReport: true,
+      report: (reason, details) => SafetyReport(
+        target: ReportTarget.liveComment,
+        targetId: item.id,
+        reportedUserId: item.authorId,
+        reason: reason,
+        details: details,
+        contentSnapshot: item.body,
+        context: {'liveShow': showId, 'author': name},
+      ),
+    );
   }
 }
 

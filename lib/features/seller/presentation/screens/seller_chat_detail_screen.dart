@@ -15,6 +15,9 @@ import '../../../chat/domain/models/chat_message.dart';
 import '../../../chat/domain/models/chat_thread.dart';
 import '../../../chat/domain/models/product_chat_context.dart';
 import '../../../chat/presentation/open_chat_product_detail.dart';
+import '../../../safety/application/safety_controller.dart';
+import '../../../safety/domain/safety_report.dart';
+import '../../../safety/presentation/safety_sheets.dart';
 import '../atelier/atelier_components.dart';
 import '../atelier/atelier_feedback.dart';
 import '../atelier/atelier_motion.dart';
@@ -212,6 +215,11 @@ class _SellerChatDetailScreenState
       child: Column(
         children: [
           _ThreadHeader(
+            trailing: ChatSafetyMenuButton(
+              peerUserId: args.peerUserId,
+              peerName: peerName,
+              threadId: args.threadId,
+            ),
             peerName: peerName,
             peerAvatar: peer?.displayAvatar ?? '',
             productLabel:
@@ -235,17 +243,20 @@ class _SellerChatDetailScreenState
               ],
             ),
           ),
-          _Composer(
-            controller: _messageCtrl,
-            focusNode: _focus,
-            isSending: state.isSending,
-            sendError: state.sendError,
-            sendBlocked: state.sendBlocked,
-            showSuggestions: showSuggestions,
-            onSuggestion: _useSuggestion,
-            onSend: _send,
-            onPickImage: _pickImage,
-          ),
+          if (ref.watch(safetyProvider).isBlocked(args.peerUserId))
+            ChatBlockedBanner(userId: args.peerUserId, name: peerName)
+          else
+            _Composer(
+              controller: _messageCtrl,
+              focusNode: _focus,
+              isSending: state.isSending,
+              sendError: state.sendError,
+              sendBlocked: state.sendBlocked,
+              showSuggestions: showSuggestions,
+              onSuggestion: _useSuggestion,
+              onSend: _send,
+              onPickImage: _pickImage,
+            ),
         ],
       ),
     );
@@ -306,11 +317,52 @@ class _SellerChatDetailScreenState
           ),
           _MessageEntry(:final message, :final start, :final end) => _arrive(
             message.id,
-            _MessageBubble(message: message, groupStart: start, groupEnd: end),
+            _reportable(
+              args,
+              message,
+              _MessageBubble(
+                message: message,
+                groupStart: start,
+                groupEnd: end,
+              ),
+            ),
             mine: message.isMine,
           ),
         };
       },
+    );
+  }
+
+  /// Long-press on the other person's message: report it.
+  Widget _reportable(ChatThreadArgs args, ChatMessage message, Widget child) {
+    if (message.isMine) return child;
+    return GestureDetector(
+      behavior: HitTestBehavior.translucent,
+      onLongPress: () {
+        AppHaptics.selection();
+        showReportSheet(
+          context: context,
+          ref: ref,
+          target: ReportTarget.chatMessage,
+          title: context.tr(SafetyL10n.reportMessage),
+          build: (reason, details) => SafetyReport(
+            target: ReportTarget.chatMessage,
+            targetId: message.id,
+            reportedUserId: message.fromId,
+            reason: reason,
+            details: details,
+            contentSnapshot: message.fileUrl == null
+                ? message.body
+                : '${message.body} ${message.fileUrl}',
+            context: {
+              'chatThread': args.threadId,
+              'productId': args.productId,
+              'productType': args.productTypeApi,
+            },
+          ),
+        );
+      },
+      child: child,
     );
   }
 
@@ -428,8 +480,11 @@ class _ThreadHeader extends StatelessWidget {
     required this.peerAvatar,
     required this.productLabel,
     required this.contextData,
+    this.trailing,
   });
 
+  /// Report / block menu for the other person.
+  final Widget? trailing;
   final String peerName;
   final String peerAvatar;
   final String productLabel;
@@ -491,6 +546,7 @@ class _ThreadHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              ?trailing,
             ],
           ),
           AnimatedSize(

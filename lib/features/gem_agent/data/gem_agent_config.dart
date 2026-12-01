@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 /// Gem Agent runtime settings, supplied at build time through
 /// `--dart-define-from-file=.env` (see `.env.example`). Nothing is hardcoded.
 ///
@@ -17,27 +19,53 @@ class GemAgentConfig {
     this.maxOutputTokens = 700,
   });
 
-  factory GemAgentConfig.fromEnvironment() => const GemAgentConfig(
-    apiKey: String.fromEnvironment('OPENAI_API_KEY'),
-    model: String.fromEnvironment(
+  factory GemAgentConfig.fromEnvironment() => GemAgentConfig(
+    apiKey: _keyFromEnvironment(),
+    model: const String.fromEnvironment(
       'GEM_AGENT_MODEL',
       defaultValue: 'gpt-6-luna',
     ),
-    baseUrl: String.fromEnvironment(
+    baseUrl: const String.fromEnvironment(
       'GEM_AGENT_BASE_URL',
       defaultValue: 'https://api.openai.com/v1',
     ),
-    reasoningEffort: String.fromEnvironment(
+    reasoningEffort: const String.fromEnvironment(
       'GEM_AGENT_REASONING_EFFORT',
       defaultValue: 'none',
     ),
-    enabled: bool.fromEnvironment('GEM_AGENT_ENABLED', defaultValue: true),
-    proxyAuth: bool.fromEnvironment('GEM_AGENT_PROXY_AUTH'),
-    maxOutputTokens: int.fromEnvironment(
+    enabled: const bool.fromEnvironment(
+      'GEM_AGENT_ENABLED',
+      defaultValue: true,
+    ),
+    proxyAuth: const bool.fromEnvironment('GEM_AGENT_PROXY_AUTH'),
+    maxOutputTokens: const int.fromEnvironment(
       'GEM_AGENT_MAX_OUTPUT_TOKENS',
       defaultValue: 700,
     ),
   );
+
+  /// `flutter run --dart-define-from-file=.env` passes OPENAI_API_KEY as is.
+  /// Release builds (scripts/build_release_apk.ps1) pass it XOR-masked as
+  /// OPENAI_API_KEY_MASKED + OPENAI_API_KEY_PAD, so the binary holds no
+  /// plain `sk-...` string for automated APK secret scrapers. This only
+  /// deters scraping: a determined reverse engineer can still recover the
+  /// key, so keep it on a capped, rotatable OpenAI project key (or switch to
+  /// [proxyAuth]).
+  static String _keyFromEnvironment() {
+    const plain = String.fromEnvironment('OPENAI_API_KEY');
+    if (plain.isNotEmpty) return plain;
+    const masked = String.fromEnvironment('OPENAI_API_KEY_MASKED');
+    const pad = String.fromEnvironment('OPENAI_API_KEY_PAD');
+    if (masked.isEmpty || pad.isEmpty) return '';
+    try {
+      final m = base64.decode(masked);
+      final p = base64.decode(pad);
+      if (m.length != p.length) return '';
+      return utf8.decode([for (var i = 0; i < m.length; i++) m[i] ^ p[i]]);
+    } on FormatException {
+      return '';
+    }
+  }
 
   final String apiKey;
   final String model;

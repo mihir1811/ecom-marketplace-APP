@@ -8,9 +8,12 @@ import 'live_stage_tokens.dart';
 /// toward the top. Auction moments (bids, sales) sit inline as champagne
 /// notes so the story of the auction reads alongside the conversation.
 class LiveChatFeed extends StatelessWidget {
-  const LiveChatFeed({required this.items, super.key});
+  const LiveChatFeed({required this.items, this.onCommentLongPress, super.key});
 
   final List<LiveFeedItem> items;
+
+  /// Long-press on a viewer or seller comment (report / block).
+  final ValueChanged<LiveFeedItem>? onCommentLongPress;
 
   static const _visible = 30;
 
@@ -54,7 +57,13 @@ class LiveChatFeed extends StatelessWidget {
                 alignment: Alignment.centerLeft,
                 child: item.isMoment
                     ? _Moment(item: item)
-                    : _Comment(item: item),
+                    : GestureDetector(
+                        behavior: HitTestBehavior.opaque,
+                        onLongPress: onCommentLongPress == null
+                            ? null
+                            : () => onCommentLongPress!(item),
+                        child: _Comment(item: item),
+                      ),
               ),
             );
             if (!still && i == 0) {

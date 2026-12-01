@@ -18,7 +18,7 @@ import 'home_info_banners.dart';
 import 'stage_backdrop.dart';
 
 /// Opening stage: a deep-space shader and interactive stardust that gathers
-/// into the GemWorld G, a brilliant and a galaxy, with the promo spotlight
+/// into the GemWorld mark, a brilliant and a galaxy, with the promo spotlight
 /// overlapping its lower edge.
 ///
 /// The stage is a header, not a screen: it is sized so the next section peeks
@@ -71,7 +71,7 @@ class _HomeHeroState extends State<HomeHero>
     StardustSprites.load().then((s) {
       if (mounted) setState(() => _sprites = s);
     });
-    sampleGlyph('G').then((cloud) {
+    sampleMark().then((cloud) {
       if (!mounted) return;
       _field.setGlyph(cloud);
       if (_reduceMotion) _settleStatic();
