@@ -4,8 +4,8 @@
 # Usage (from anywhere):
 #   .\scripts\build_release_apk.ps1           # arm64 APK for device testing:
 #                                             #   flutter build apk --release --target-platform android-arm64
-#   .\scripts\build_release_apk.ps1 -Bundle   # Play Store upload (.aab, every ABI;
-#                                             #   Play serves each phone only its own)
+#   .\scripts\build_release_apk.ps1 -Bundle   # Play Store upload (.aab), same
+#                                             #   android-arm64 code as the APK
 #   .\scripts\build_release_apk.ps1 --build-number=2   # extra flutter args pass through
 #
 # What it adds to the flutter command:
@@ -72,7 +72,9 @@ Push-Location $root
 try {
   $common = @('--release', "--dart-define-from-file=$definesFile", '--obfuscate', "--split-debug-info=$symbols")
   if ($Bundle) {
-    flutter build appbundle @common @args
+    # Same ABI as the device-test APK (android-arm64 only): the .aab carries
+    # no armeabi-v7a / x86_64 code, so it is no bigger than that APK.
+    flutter build appbundle --target-platform android-arm64 @common @args
   } else {
     flutter build apk --target-platform android-arm64 @common @args
   }
