@@ -7,6 +7,25 @@
   "client": [
     {
       "client_info": {
+        "mobilesdk_app_id": "1:1033527417367:android:3ba0ca7eb1ed3ef31b5a52",
+        "android_client_info": {
+          "package_name": "com.gemworld.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOYtHNMBr31gzkY5pd7-y1906kQfFKE-4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
         "mobilesdk_app_id": "1:1033527417367:android:283b66ae3fdd8ed21b5a52",
         "android_client_info": {
           "package_name": "com.gemworld.notifications"
