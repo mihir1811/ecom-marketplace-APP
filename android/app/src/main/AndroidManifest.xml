@@ -60,6 +60,18 @@
                 <data android:pathPrefix="/orders/" />
                 <data android:path="/seller/orders" />
             </intent-filter>
+            <!-- Product share links https://www.gemworld.in/share/{token}
+                 (go_router route /share/:token). Verified against
+                 https://www.gemworld.in/.well-known/assetlinks.json; claim
+                 www, not the bare domain (Android skips redirects). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="www.gemworld.in" />
+                <data android:pathPrefix="/share/" />
+            </intent-filter>
         </activity>
         <!-- FCM: the backend sends every push on this channel (created in MainActivity). -->
         <meta-data

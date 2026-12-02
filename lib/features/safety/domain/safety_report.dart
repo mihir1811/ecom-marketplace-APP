@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// What a report is about. [apiValue] is the `targetType` sent to
 /// `POST /reports`.
 enum ReportTarget {
@@ -74,7 +76,9 @@ class SafetyReport {
     if (contentSnapshot != null && contentSnapshot!.isNotEmpty)
       'contentSnapshot': _clip(contentSnapshot!, 4000),
     if (context.isNotEmpty) 'context': context,
-    'platform': 'android-app',
+    'platform': defaultTargetPlatform == TargetPlatform.iOS
+        ? 'ios-app'
+        : 'android-app',
   };
 
   /// Plain-text form for the help-center fallback.

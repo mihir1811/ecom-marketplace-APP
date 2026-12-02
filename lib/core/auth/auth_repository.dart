@@ -16,6 +16,10 @@ import 'auth_user.dart';
 import 'business_registration_data.dart';
 import 'seller_account_snapshot.dart';
 
+/// Version of the seller KYC consent text (safety.kyc.consent). The server
+/// stores it with the consent time; change it whenever that text changes.
+const String kycConsentVersion = 'app-2026-12-01';
+
 /// Contract for authentication API calls (§5–§11).
 abstract class AuthRepository {
   Future<Result<AuthSession, Failure>> login({
@@ -204,6 +208,8 @@ class AuthRepositoryImpl implements AuthRepository {
           'representativeName2': business.representativeName2,
           'panCardNumber': business.panCardNumber,
           'aadhaarNumber': business.aadhaarNumber,
+          // Which KYC consent wording the seller ticked; bump with the text.
+          'kycConsentVersion': kycConsentVersion,
           'iecNumber': business.iecNumber,
           'accountHolderName': business.accountHolderName,
           'accountNumber': business.accountNumber,

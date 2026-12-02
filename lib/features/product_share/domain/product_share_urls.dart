@@ -15,6 +15,10 @@ abstract final class ProductShareUrls {
     final clean = token.trim();
     if (clean.isEmpty) return '';
     final path = '/share/${Uri.encodeComponent(clean)}';
+    // The public website serves /share/<token> as a real path (and the
+    // Android app claims it), so a configured origin gets no hash.
+    final configured = _configuredOrigin;
+    if (configured != null) return '$configured$path';
     final origin = publicWebOrigin(apiShareUrl: apiShareUrl);
     if (origin == null) return path;
     return '$origin/#$path';
@@ -40,9 +44,14 @@ abstract final class ProductShareUrls {
   }
 
   /// Origin used for copied/shared links. Never omit this on native.
-  static String? publicWebOrigin({String? apiShareUrl}) {
+  static String? get _configuredOrigin {
     final configured = webAppOrigin.trim().replaceAll(RegExp(r'/$'), '');
-    if (configured.isNotEmpty) return configured;
+    return configured.isEmpty ? null : configured;
+  }
+
+  static String? publicWebOrigin({String? apiShareUrl}) {
+    final configured = _configuredOrigin;
+    if (configured != null) return configured;
 
     if (kIsWeb) {
       final base = Uri.base;

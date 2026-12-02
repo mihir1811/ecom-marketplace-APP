@@ -58,8 +58,11 @@ class SafetyController extends Notifier<SafetyState> {
     state = local;
     final server = await _repo.listBlocks();
     if (server == null || !ref.mounted || _userId != uid) return;
+    // The server list is the source of truth; only live-show name keys
+    // (no user id to send) stay device-side.
     final merged = {
-      ...state.blocked,
+      for (final e in state.blocked.entries)
+        if (e.key.startsWith('name:')) e.key: e.value,
       for (final u in server)
         u.id: u.name.isEmpty && state.blocked[u.id] != null
             ? state.blocked[u.id]!

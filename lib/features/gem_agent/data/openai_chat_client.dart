@@ -82,7 +82,7 @@ class OpenAiChatClient implements LlmClient {
       } on DioException catch (e) {
         final failure = _failureFor(e);
         final transient =
-            failure.kind == LlmFailureKind.rateLimited ||
+            (failure.kind == LlmFailureKind.rateLimited && !_isDailyQuota(e)) ||
             (failure.kind == LlmFailureKind.server &&
                 (e.response?.statusCode ?? 500) >= 500);
         if (!transient ||
@@ -185,6 +185,14 @@ class OpenAiChatClient implements LlmClient {
     );
   }
 
+  /// GemWorld proxy: `429 { error: { code: "daily_quota" } }` lasts until
+  /// midnight UTC, so it is never retried.
+  static bool _isDailyQuota(DioException e) {
+    final data = e.response?.data;
+    final error = data is Map ? data['error'] : null;
+    return error is Map && error['code'] == 'daily_quota';
+  }
+
   LlmFailure _failureFor(DioException e) {
     if (e.type == DioExceptionType.cancel) {
       return const LlmFailure(LlmFailureKind.cancelled, 'Cancelled.');
@@ -203,9 +211,18 @@ class OpenAiChatClient implements LlmClient {
       );
     }
     return switch (status) {
+      // Proxy: 401 means the GemWorld session expired.
+      401 when _config.proxyAuth => const LlmFailure(
+        LlmFailureKind.unauthorized,
+        'Your session has expired. Please sign in again.',
+      ),
       401 || 403 => const LlmFailure(
         LlmFailureKind.unauthorized,
         'Gem Agent could not sign in to its AI service.',
+      ),
+      429 when _isDailyQuota(e) => const LlmFailure(
+        LlmFailureKind.rateLimited,
+        "You've reached today's Gem Agent limit.",
       ),
       404 => LlmFailure(
         LlmFailureKind.modelUnavailable,
