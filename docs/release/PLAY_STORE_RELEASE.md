@@ -3,7 +3,7 @@
 Status as of 2026-12-02. Covers the `gemworld` app only (not `gemworld_simulator`).
 
 - Package: `com.gemworld.app` (permanent once uploaded)
-- Version: `1.0.0+1` (`pubspec.yaml`). Every upload needs a higher build number (`+2`, `+3`, ...).
+- Version: `1.0.0+2` (`pubspec.yaml`). Every upload needs a higher build number (`+2`, `+3`, ...).
 - Target SDK 36 / min SDK 24 (from Flutter 3.47). Play requires 36 for new apps from 2026-08-31.
 - Developer account: personal, so the 12-tester / 14-day closed test is mandatory (step 5).
 
@@ -43,9 +43,9 @@ Re-checked against the live servers on 2026-12-02.
 | B7 | assetlinks.json | **Done** (intent filters) | **Not live**: 404 on www and jewelry | Host it with the package, the **Play app signing** SHA-256 and the upload SHA-256 (section 4, step 2) |
 | B8 | Seller KYC disclosure + consent | **Done** (`kycConsentVersion=app-2026-12-01`) | Consent saved. **Encryption at rest and a private PAN bucket not done**; Aadhaar waits on legal advice | Don't claim encryption at rest anywhere |
 | B9 | Reviewer demo accounts | n/a | Ops | Create them (BACKEND_CHANGES section 1) |
-| B10 | Chat socket authentication | Sends no token yet | **Not done**: the socket accepts any `userId` / `fromId` without a token | Backend checks the token on connect and takes the user id from it; then the app sends the token in `auth` |
+| B10 | Chat socket authentication | **Done** from 1.0.0+2: the chat socket sends the access token as `auth.token`, reconnects with the new token after sign-in, drops the socket on sign-out | **Live** (token binds the socket to its user); token-less sockets still allowed | 1–2 weeks after most users run 1.0.0+2: add `SOCKET_REQUIRE_AUTH=true` to the server `.env`, then `pm2 restart be-ohana` |
 
-B7 does not block review: links fall back to the browser. B10 is not a Play form item, but it is a privacy hole: fix it before production.
+B7 does not block review: links fall back to the browser. B10 closes fully only when `SOCKET_REQUIRE_AUTH` is on; until then old token-less builds keep the hole open.
 
 Also fixed during the audit: three dead home images (404) removed, and an explicit harmful-content refusal rule added to Gem Agent's system prompt.
 

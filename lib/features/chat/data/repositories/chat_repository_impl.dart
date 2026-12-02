@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../../core/auth/auth_providers.dart';
+import '../../../../core/auth/auth_token_store.dart';
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
 import '../../../../core/network/api_endpoints.dart';
@@ -21,7 +22,13 @@ import '../chat_socket_client.dart';
 import '../mappers/chat_mapper.dart';
 
 final chatSocketClientProvider = Provider<ChatSocketClient>((ref) {
-  final client = ChatSocketClient();
+  final store = ref.watch(authTokenStoreProvider);
+  final client = ChatSocketClient(readToken: store.readAccessToken);
+  // A socket keeps the identity it connected with: drop it on sign-out so
+  // the next sign-in connects with the new token.
+  ref.listen(authProvider.select((s) => s.user?.id), (_, next) {
+    if (next == null || next.isEmpty) unawaited(client.disconnect());
+  });
   ref.onDispose(client.dispose);
   return client;
 });

@@ -24,7 +24,7 @@ Priority:
 | 12 | Gem Agent key / proxy and moderation | P1 | Backend | **Live**; app uses the proxy, no key ships |
 | 13 | Spotlight payments decision | Decision | Product | Open |
 | 14 | Uptime and geo access during review | P0 | DevOps | Ongoing |
-| 15 | Chat socket authentication | P0 (privacy) | Backend | **Open**: see section 15 |
+| 15 | Chat socket authentication | P0 (privacy) | Backend | **Live**, app sends the token from 1.0.0+2; switch on `SOCKET_REQUIRE_AUTH` later (section 15) |
 
 ---|---|---|---|
 | 1 | Reviewer demo accounts | P0 | Backend / ops |
@@ -269,4 +269,8 @@ Fix:
 - Take the user id from the verified token. Ignore `userId` in `REGISTER_SOCKET` and `fromId` in `SEND_MESSAGE`, or reject them when they don't match.
 - Keep the room events (auctions, live shows) open to signed-out viewers only if they carry no private data.
 
-App: once the backend confirms the field name, the app sends the token in `auth` on the chat, live and auction sockets. Ship that app build before the backend starts rejecting connections without a token, or older builds lose chat.
+**Live 2 Dec 2026** (backend): a token in `auth.token` binds the socket to its user; registering or sending as anyone else is refused with `SOCKET_USER_MISMATCH`. Token-less sockets still work until `SOCKET_REQUIRE_AUTH` is on.
+
+**App 1.0.0+2**: the chat socket sends the access token as `auth.token` (no `Bearer `), registers as before, logs `ERROR` refusals, reconnects once with a newer stored token on `SOCKET_AUTH_REQUIRED`, reconnects whenever the token changes, and drops the socket on sign-out. Auction and live-show sockets send no token (not needed).
+
+**Switch-on, 1–2 weeks after most users run 1.0.0+2** (Play Console > Statistics, by app version): add `SOCKET_REQUIRE_AUTH=true` to the server's `.env`, then run `pm2 restart be-ohana`. From then on, token-less chat events are refused with `SOCKET_AUTH_REQUIRED`, so builds older than 1.0.0+2 lose live chat (REST history still loads).
