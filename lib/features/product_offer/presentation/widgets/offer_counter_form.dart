@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../seller/presentation/atelier/atelier_components.dart';
 import '../../../seller/presentation/atelier/atelier_feedback.dart';
@@ -143,7 +144,7 @@ class _CounterFormState extends State<_CounterForm> {
         const SizedBox(height: 14),
         AtelierButton(
           label: widget.submitLabel,
-          icon: Icons.swap_horiz_rounded,
+          icon: PhosphorIconsLight.arrowsLeftRight,
           variant: AtelierButtonVariant.gold,
           expand: true,
           onPressed: _submit,
@@ -179,7 +180,7 @@ class OfferExchangeLine extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.swap_horiz_rounded, size: 15, color: p.gold),
+        Icon(PhosphorIconsLight.arrowsLeftRight, size: 15, color: p.gold),
         const SizedBox(width: 5),
         Expanded(
           child: Text(

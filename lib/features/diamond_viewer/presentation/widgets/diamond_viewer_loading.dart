@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 
@@ -25,7 +26,7 @@ class DiamondViewerLoadingView extends StatelessWidget {
           colors: [LuxeStage.gold.withValues(alpha: 0.16), Colors.transparent],
         ),
       ),
-      child: Icon(Icons.diamond_outlined, size: 38, color: LuxeStage.gold),
+      child: Icon(PhosphorIconsLight.diamond, size: 38, color: LuxeStage.gold),
     );
     if (animate) {
       gem = gem

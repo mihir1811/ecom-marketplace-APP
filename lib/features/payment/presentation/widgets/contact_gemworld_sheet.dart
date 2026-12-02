@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -103,7 +104,7 @@ class _ContactGemworldFormState extends ConsumerState<_ContactGemworldForm> {
             label: 'Send to GemWorld',
             expand: true,
             variant: LuxeButtonVariant.accent,
-            icon: Icons.support_agent_outlined,
+            icon: PhosphorIconsLight.headset,
             loading: _sending,
             onPressed: _sending ? null : _submit,
           ),

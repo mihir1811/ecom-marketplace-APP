@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_scope.dart';
@@ -99,7 +100,7 @@ class _SpotlightShopSectionScreenState
           hasScrollBody: false,
           child: state.errorMessage != null
               ? LuxeStateView(
-                  icon: Icons.cloud_off_rounded,
+                  icon: PhosphorIconsLight.cloudSlash,
                   tone: LuxeTone.error,
                   title: section,
                   message: state.errorMessage!,
@@ -109,7 +110,7 @@ class _SpotlightShopSectionScreenState
                       .loadFirstPage(),
                 )
               : LuxeStateView(
-                  icon: Icons.storefront_outlined,
+                  icon: PhosphorIconsLight.storefront,
                   title: context.tr(SpotlightL10n.shopEmpty),
                   message: context.tr(SpotlightL10n.shopEmptyBody),
                 ),

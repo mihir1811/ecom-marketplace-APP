@@ -6,6 +6,7 @@ import 'package:gemworld/core/theme/luxe_scope.dart';
 import 'package:gemworld/features/product_detail/domain/models/product_detail.dart';
 import 'package:gemworld/features/product_detail/domain/models/product_price_labels.dart';
 import 'package:gemworld/features/product_detail/presentation/widgets/luxe/luxe_purchase_bar.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 ProductDetail _melee({bool offers = false}) => ProductDetail(
   id: 'melee-1',
@@ -16,7 +17,7 @@ ProductDetail _melee({bool offers = false}) => ProductDetail(
   referenceLabel: 'Stock ID',
   referenceValue: 'M-1',
   media: const ProductMedia(
-    fallbackIcon: Icons.diamond_outlined,
+    fallbackIcon: PhosphorIconsLight.diamond,
     fallbackTint: Colors.brown,
   ),
   price: const ProductPrice(

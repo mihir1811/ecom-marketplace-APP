@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/router/app_navigation.dart';
 import '../../../../core/router/route_names.dart';
@@ -166,7 +167,7 @@ class LiveShowCard extends StatelessWidget {
                                 ),
                                 const SizedBox(width: 5),
                                 const Icon(
-                                  Icons.arrow_forward_rounded,
+                                  PhosphorIconsLight.arrowRight,
                                   size: 17,
                                   color: LiveStage.onChampagne,
                                 ),
@@ -240,7 +241,7 @@ class _NoCover extends StatelessWidget {
       ),
       child: Center(
         child: Icon(
-          Icons.diamond_outlined,
+          PhosphorIconsLight.diamond,
           size: 40,
           color: LiveStage.champagne.withValues(alpha: 0.35),
         ),

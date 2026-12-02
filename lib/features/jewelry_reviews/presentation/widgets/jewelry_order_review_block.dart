@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -106,7 +107,7 @@ class _Prompt extends StatelessWidget {
             TextButton.icon(
               onPressed: onWrite,
               style: TextButton.styleFrom(foregroundColor: p.accent),
-              icon: const Icon(Icons.rate_review_outlined, size: 18),
+              icon: const Icon(PhosphorIconsLight.notePencil, size: 18),
               label: Text(context.tr(JewelryReviewL10n.writeReview)),
             ),
           ],
@@ -150,7 +151,7 @@ class _OwnReview extends StatelessWidget {
                   foregroundColor: p.accent,
                   visualDensity: VisualDensity.compact,
                 ),
-                icon: const Icon(Icons.edit_outlined, size: 16),
+                icon: const Icon(PhosphorIconsLight.pencilSimple, size: 16),
                 label: Text(context.tr(JewelryReviewL10n.edit)),
               ),
           ],

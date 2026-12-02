@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -101,7 +102,7 @@ class _JewelrySellerReviewsScreenState
     } else if (s.error != null && s.items.isEmpty) {
       // Not a jewellery shop (or no shop yet): the API says why.
       body = LuxeStateView(
-        icon: Icons.storefront_outlined,
+        icon: PhosphorIconsLight.storefront,
         tone: LuxeTone.error,
         title: context.tr(JewelryReviewL10n.sellerUnavailable),
         message: jewelryReviewError(s.error!),
@@ -159,7 +160,7 @@ class _JewelrySellerReviewsScreenState
               Padding(
                 padding: const EdgeInsets.only(top: 40),
                 child: LuxeStateView(
-                  icon: Icons.reviews_outlined,
+                  icon: PhosphorIconsLight.chatCircleText,
                   title: context.tr(JewelryReviewL10n.sellerEmpty),
                   message: context.tr(JewelryReviewL10n.sellerEmptyBody),
                 ),
@@ -354,7 +355,10 @@ class _SellerReviewCardState extends ConsumerState<_SellerReviewCard> {
                   child: piece.imageUrl == null
                       ? ColoredBox(
                           color: p.surfaceRaised,
-                          child: Icon(Icons.diamond_outlined, color: p.accent),
+                          child: Icon(
+                            PhosphorIconsLight.diamond,
+                            color: p.accent,
+                          ),
                         )
                       : AppNetworkImage(
                           url: piece.imageUrl!,
@@ -473,7 +477,9 @@ class _SellerReviewCardState extends ConsumerState<_SellerReviewCard> {
                   onPressed: _reply,
                   style: TextButton.styleFrom(foregroundColor: p.accent),
                   icon: Icon(
-                    r.hasReply ? Icons.edit_outlined : Icons.reply_rounded,
+                    r.hasReply
+                        ? PhosphorIconsLight.pencilSimple
+                        : PhosphorIconsLight.arrowBendUpLeft,
                     size: 18,
                   ),
                   label: Text(

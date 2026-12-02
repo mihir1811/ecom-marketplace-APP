@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -40,7 +41,7 @@ class CatalogMissingImage extends StatelessWidget {
                     BlendMode.srcIn,
                   ),
                   placeholderBuilder: (_) => Icon(
-                    Icons.image_not_supported_outlined,
+                    PhosphorIconsLight.imageBroken,
                     size: 40,
                     color: AppColors.bronze,
                   ),

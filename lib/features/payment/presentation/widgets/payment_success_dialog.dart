@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 
@@ -86,7 +87,7 @@ class PaymentSuccessDialog extends StatelessWidget {
               right: 4,
               child: IconButton(
                 tooltip: 'Close',
-                icon: const Icon(Icons.close),
+                icon: const Icon(PhosphorIconsLight.x),
                 onPressed: () => _close(context),
               ),
             ),

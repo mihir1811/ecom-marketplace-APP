@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -110,7 +111,7 @@ class _BuyerRecentlyViewedScreenState
         message: dialogContext.tr(AccountCommerceL10n.clearRecentBody),
         confirmLabel: dialogContext.tr(AccountCommerceL10n.clearAll),
         cancelLabel: dialogContext.tr(CoreL10n.cancel),
-        icon: Icons.delete_sweep_outlined,
+        icon: PhosphorIconsLight.trash,
         destructive: true,
         onConfirm: (ref) =>
             maisonOutcome(ref.read(recentlyViewedRepositoryProvider).clear()),
@@ -129,7 +130,7 @@ class _BuyerRecentlyViewedScreenState
       messenger,
       palette,
       clearedText,
-      icon: Icons.auto_awesome_rounded,
+      icon: PhosphorIconsLight.check,
     );
   }
 
@@ -145,10 +146,10 @@ class _BuyerRecentlyViewedScreenState
             selected: s == _sort,
             hint: s == _RecentSort.recent ? 'Grouped by day' : null,
             icon: switch (s) {
-              _RecentSort.recent => Icons.history_rounded,
-              _RecentSort.priceHigh => Icons.trending_up_rounded,
-              _RecentSort.priceLow => Icons.trending_down_rounded,
-              _RecentSort.name => Icons.sort_by_alpha_rounded,
+              _RecentSort.recent => PhosphorIconsLight.clockCounterClockwise,
+              _RecentSort.priceHigh => PhosphorIconsLight.trendUp,
+              _RecentSort.priceLow => PhosphorIconsLight.trendDown,
+              _RecentSort.name => PhosphorIconsLight.sortAscending,
             },
           ),
       ],
@@ -288,8 +289,8 @@ class _BuyerRecentlyViewedScreenState
                           onSort: _pickSort,
                           trailing: AtelierIconButton(
                             icon: _grid
-                                ? Icons.view_agenda_outlined
-                                : Icons.grid_view_rounded,
+                                ? PhosphorIconsLight.rows
+                                : PhosphorIconsLight.squaresFour,
                             tooltip: _grid ? 'List view' : 'Gallery view',
                             filled: true,
                             size: 46,
@@ -350,7 +351,7 @@ class _BuyerRecentlyViewedScreenState
             title: context.tr(AccountCommerceL10n.noRecent),
             message: context.tr(AccountCommerceL10n.noRecentHint),
             actionLabel: 'Explore the collection',
-            actionIcon: Icons.arrow_forward_rounded,
+            actionIcon: PhosphorIconsLight.arrowRight,
             onAction: () => context.switchToRoute(AppRouteNames.home),
           ),
         ),
@@ -371,7 +372,7 @@ class _BuyerRecentlyViewedScreenState
               child: AtelierNotice(
                 text: 'Showing your saved trail — $errorText',
                 tone: AtelierTone.ruby,
-                icon: Icons.cloud_off_rounded,
+                icon: PhosphorIconsLight.cloudSlash,
                 actionLabel: context.tr(AccountCommerceL10n.retry),
                 onAction: _refresh,
               ),
@@ -385,7 +386,7 @@ class _BuyerRecentlyViewedScreenState
       slivers.add(
         boxed(
           AtelierEmptyState(
-            icon: Icons.search_off_rounded,
+            icon: PhosphorIconsLight.magnifyingGlass,
             title: 'No matches',
             message: _search.text.trim().isEmpty
                 ? 'Nothing in this category yet.'
@@ -576,7 +577,7 @@ class _TrailBar extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.delete_sweep_outlined, size: 15, color: p.muted),
+                  Icon(PhosphorIconsLight.trash, size: 15, color: p.muted),
                   const SizedBox(width: 5),
                   Text(
                     'Clear history',

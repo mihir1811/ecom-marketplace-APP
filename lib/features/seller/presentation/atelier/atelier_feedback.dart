@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/widgets/keyboard_aware.dart';
 import 'atelier_components.dart';
@@ -13,7 +14,7 @@ class AtelierEmptyState extends StatelessWidget {
   const AtelierEmptyState({
     required this.title,
     required this.message,
-    this.icon = Icons.diamond_outlined,
+    this.icon = PhosphorIconsLight.diamond,
     this.actionLabel,
     this.onAction,
     this.compact = false,
@@ -106,7 +107,7 @@ class AtelierErrorState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AtelierEmptyState(
-      icon: Icons.cloud_off_rounded,
+      icon: PhosphorIconsLight.cloudSlash,
       title: title,
       message: message,
       actionLabel: 'Try again',
@@ -121,7 +122,7 @@ class AtelierNotice extends StatelessWidget {
   const AtelierNotice({
     required this.text,
     this.tone = AtelierTone.neutral,
-    this.icon = Icons.info_outline_rounded,
+    this.icon = PhosphorIconsLight.info,
     this.actionLabel,
     this.onAction,
     this.dense = false,
@@ -281,10 +282,10 @@ void showAtelierToastOn(
   final glyph =
       icon ??
       switch (tone) {
-        AtelierTone.emerald => Icons.check_circle_rounded,
-        AtelierTone.ruby => Icons.error_outline_rounded,
-        AtelierTone.amber => Icons.schedule_rounded,
-        _ => Icons.auto_awesome_rounded,
+        AtelierTone.emerald => PhosphorIconsFill.checkCircle,
+        AtelierTone.ruby => PhosphorIconsLight.warningCircle,
+        AtelierTone.amber => PhosphorIconsLight.clock,
+        _ => PhosphorIconsLight.info,
       };
   messenger
     ..hideCurrentSnackBar()
@@ -633,7 +634,7 @@ Future<T?> showAtelierOptions<T>({
                         ),
                       ),
                       if (options[i].selected)
-                        Icon(Icons.check_rounded, size: 18, color: p.gold),
+                        Icon(PhosphorIconsLight.check, size: 18, color: p.gold),
                     ],
                   ),
                 ),
@@ -660,7 +661,7 @@ Future<bool> showAtelierConfirm({
     builder: (context) => AtelierDialogFrame(
       title: title,
       message: message,
-      icon: icon ?? (destructive ? Icons.delete_outline_rounded : null),
+      icon: icon ?? (destructive ? PhosphorIconsLight.trash : null),
       tone: destructive ? AtelierTone.ruby : AtelierTone.gold,
       actions: [
         AtelierButton(

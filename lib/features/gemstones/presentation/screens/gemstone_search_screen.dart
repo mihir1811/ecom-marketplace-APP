@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../spotlight/domain/spotlight_models.dart';
@@ -217,35 +218,35 @@ class _GemstoneSearchScreenState extends ConsumerState<GemstoneSearchScreen>
         s == GemstoneFinderSection.colorQuality;
     final (icon, child) = switch (s) {
       GemstoneFinderSection.gemType => (
-        Icons.auto_awesome_outlined,
+        PhosphorIconsLight.hexagon,
         const GemstoneTypeFilters(),
       ),
       GemstoneFinderSection.shape => (
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         const GemstoneShapePicker(),
       ),
       GemstoneFinderSection.sizePrice => (
-        Icons.scale_outlined,
+        PhosphorIconsLight.scales,
         const GemstoneSizePriceFilters(),
       ),
       GemstoneFinderSection.colorQuality => (
-        Icons.palette_outlined,
+        PhosphorIconsLight.palette,
         const GemstoneFilterCategoryQuality(wrapWithCard: false),
       ),
       GemstoneFinderSection.grading => (
-        Icons.workspace_premium_outlined,
+        PhosphorIconsLight.medal,
         const GemstoneGradingFilters(),
       ),
       GemstoneFinderSection.listing => (
-        Icons.tune_rounded,
+        PhosphorIconsLight.slidersHorizontal,
         const GemstoneListingOptionsFilters(),
       ),
       GemstoneFinderSection.seller => (
-        Icons.storefront_outlined,
+        PhosphorIconsLight.storefront,
         _buildPreferenceFilters(),
       ),
       GemstoneFinderSection.measurements => (
-        Icons.straighten_rounded,
+        PhosphorIconsLight.ruler,
         _buildMeasurementFilters(),
       ),
     };

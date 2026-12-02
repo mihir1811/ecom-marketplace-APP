@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import 'package:gemworld/core/theme/app_fonts.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:gemworld/core/widgets/app_scaffold.dart';
 
@@ -78,8 +79,8 @@ class _OrderBody extends ConsumerWidget {
       children: [
         Icon(
           order.status.toUpperCase() == 'PAID'
-              ? Icons.check_circle_outline
-              : Icons.hourglass_bottom,
+              ? PhosphorIconsLight.checkCircle
+              : PhosphorIconsLight.hourglassSimpleLow,
           size: 56,
           color: AppColors.bronze,
         ),
@@ -175,7 +176,7 @@ class _OrderBody extends ConsumerWidget {
                 foregroundColor: AppColors.warmWhite,
               ),
               onPressed: () => _downloadInvoice(context, order),
-              icon: const Icon(Icons.download_outlined, size: 20),
+              icon: const Icon(PhosphorIconsLight.downloadSimple, size: 20),
               label: Text(context.tr(AccountCommerceL10n.downloadInvoice)),
             ),
           ),
@@ -226,7 +227,7 @@ class _ItemTile extends StatelessWidget {
                     height: 56,
                     memCacheWidth: 112,
                   )
-                : Icon(Icons.diamond_outlined, color: AppColors.bronze),
+                : Icon(PhosphorIconsLight.diamond, color: AppColors.bronze),
           ),
           const SizedBox(width: AppSpacing.s12),
           Expanded(

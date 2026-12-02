@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -186,17 +187,17 @@ class _InquirySellerReplyComposerState
               IconButton(
                 tooltip: context.tr(RemainingL10n.bold),
                 onPressed: () => _wrapSelection('**', '**'),
-                icon: const Icon(Icons.format_bold, size: 20),
+                icon: const Icon(PhosphorIconsLight.textB, size: 20),
               ),
               IconButton(
                 tooltip: context.tr(RemainingL10n.italic),
                 onPressed: () => _wrapSelection('*', '*'),
-                icon: const Icon(Icons.format_italic, size: 20),
+                icon: const Icon(PhosphorIconsLight.textItalic, size: 20),
               ),
               IconButton(
                 tooltip: context.tr(RemainingL10n.bulletList),
                 onPressed: _insertBullet,
-                icon: const Icon(Icons.format_list_bulleted, size: 20),
+                icon: const Icon(PhosphorIconsLight.listBullets, size: 20),
               ),
               const Spacer(),
               Padding(
@@ -279,7 +280,7 @@ class _InquirySellerReplyComposerState
               foregroundColor: AppColors.onSelected(context),
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             ),
-            icon: const Icon(Icons.send, size: 18),
+            icon: const Icon(PhosphorIconsLight.paperPlaneRight, size: 18),
             label: Text(context.tr(RemainingL10n.sendReply)),
           ),
         ),

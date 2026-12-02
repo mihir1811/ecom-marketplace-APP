@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../theme/home_tokens.dart';
@@ -59,7 +60,7 @@ class HomeSellCard extends StatelessWidget {
               color: palette.ink,
             ),
             child: Icon(
-              Icons.arrow_forward_rounded,
+              PhosphorIconsLight.arrowRight,
               size: 20,
               color: palette.canvas,
             ),

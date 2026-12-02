@@ -20,6 +20,7 @@ import 'package:gemworld/core/widgets/filters/catalog_availability_filter.dart';
 import 'package:gemworld/core/widgets/filters/filter_boolean_checkbox.dart';
 import 'package:gemworld/core/widgets/filters/melee_range_filters.dart';
 import 'package:gemworld/core/widgets/filters/catalog_standard_range_filters.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import '../../../../core/theme/luxe_scope.dart';
 import '../../../../core/widgets/luxe/luxe_dropdown_field.dart';
 import '../../../../core/widgets/luxe/luxe_layout.dart';
@@ -684,7 +685,7 @@ class FinishPresetsSection extends ConsumerWidget {
               ),
               textStyle: const TextStyle(color: Colors.white, fontSize: 13),
               child: Icon(
-                Icons.info_outline,
+                PhosphorIconsLight.info,
                 size: 16,
                 color: AppColors.bronze,
               ),
@@ -1117,7 +1118,9 @@ class _SelectionSummaryCard extends StatelessWidget {
       child: Row(
         children: [
           Icon(
-            count > 0 ? Icons.check_circle : Icons.circle_outlined,
+            count > 0
+                ? PhosphorIconsFill.checkCircle
+                : PhosphorIconsLight.circle,
             size: 18,
             color: count > 0 ? accentColor : (AppColors.textMuted(context)),
           ),

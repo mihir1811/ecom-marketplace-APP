@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -279,25 +280,25 @@ class _ProductShareSheetState extends ConsumerState<_ProductShareSheet> {
                 scrollDirection: Axis.horizontal,
                 children: [
                   _ShareChannelButton(
-                    icon: Icons.share_outlined,
+                    icon: PhosphorIconsLight.shareNetwork,
                     label: context.tr(CatalogL10n.share),
                     onTap: _shareNative,
                   ),
                   const SizedBox(width: AppSpacing.s12),
                   _ShareChannelButton(
-                    icon: Icons.chat,
+                    icon: PhosphorIconsLight.chatCircle,
                     label: 'WhatsApp',
                     onTap: _shareWhatsApp,
                   ),
                   const SizedBox(width: AppSpacing.s12),
                   _ShareChannelButton(
-                    icon: Icons.link,
+                    icon: PhosphorIconsLight.link,
                     label: context.tr(CatalogL10n.copyLink),
                     onTap: _copyLink,
                   ),
                   const SizedBox(width: AppSpacing.s12),
                   _ShareChannelButton(
-                    icon: Icons.email_outlined,
+                    icon: PhosphorIconsLight.envelopeSimple,
                     label: context.tr(CatalogL10n.email),
                     onTap: () => setState(() => _showEmailForm = true),
                   ),
@@ -332,7 +333,7 @@ class _ProductShareSheetState extends ConsumerState<_ProductShareSheet> {
               const SizedBox(height: AppSpacing.s12),
               FilledButton.icon(
                 onPressed: _shareEmail,
-                icon: const Icon(Icons.email_outlined),
+                icon: const Icon(PhosphorIconsLight.envelopeSimple),
                 label: Text(context.tr(CatalogL10n.sendEmail)),
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.charcoal,

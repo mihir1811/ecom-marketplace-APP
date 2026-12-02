@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../domain/live_format.dart';
@@ -104,7 +105,7 @@ class _LiveBidSheetState extends State<_LiveBidSheet> {
                 Row(
                   children: [
                     _Step(
-                      icon: Icons.remove_rounded,
+                      icon: PhosphorIconsLight.minus,
                       label: 'Lower by ${liveInr(_step)}',
                       onTap: (amount ?? _min) > _min
                           ? () => _nudge(-_step)
@@ -142,7 +143,7 @@ class _LiveBidSheetState extends State<_LiveBidSheet> {
                       ),
                     ),
                     _Step(
-                      icon: Icons.add_rounded,
+                      icon: PhosphorIconsLight.plus,
                       label: 'Raise by ${liveInr(_step)}',
                       onTap: () => _nudge(_step),
                     ),
@@ -200,8 +201,8 @@ class _LiveBidSheetState extends State<_LiveBidSheet> {
               children: [
                 Icon(
                   short
-                      ? Icons.error_outline_rounded
-                      : Icons.account_balance_wallet_outlined,
+                      ? PhosphorIconsLight.warningCircle
+                      : PhosphorIconsLight.wallet,
                   size: 16,
                   color: short ? LiveStage.urgent : LiveStage.inkMuted,
                 ),
@@ -225,7 +226,7 @@ class _LiveBidSheetState extends State<_LiveBidSheet> {
           const SizedBox(height: 14),
           LiveButton(
             label: amount == null ? 'Set bid' : 'Set bid ${liveInr(amount)}',
-            icon: Icons.check_rounded,
+            icon: PhosphorIconsLight.check,
             onTap: error == null
                 ? () => Navigator.of(context).pop(amount)
                 : null,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/router/app_navigation.dart';
@@ -69,7 +70,7 @@ class _ProductDetailUnavailable extends StatelessWidget {
     return AppScaffold(
       appBar: SimpleAppTopBar(title: context.tr(CatalogL10n.product)),
       body: CatalogEmptyState(
-        icon: Icons.search_off_outlined,
+        icon: PhosphorIconsLight.magnifyingGlass,
         title: context.tr(CatalogL10n.productUnavailable),
         message: productId.isEmpty
             ? context.tr(CatalogL10n.openFromCatalog)

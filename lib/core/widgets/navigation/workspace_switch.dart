@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../features/seller/presentation/atelier/atelier_motion.dart';
 import '../../../features/seller/presentation/atelier/atelier_theme.dart';
@@ -11,8 +12,8 @@ import 'start_selling_flow.dart';
 
 IconData workspaceIcon(AppWorkspace workspace) =>
     workspace == AppWorkspace.seller
-    ? Icons.storefront_outlined
-    : Icons.shopping_bag_outlined;
+    ? PhosphorIconsLight.storefront
+    : PhosphorIconsLight.handbag;
 
 String workspaceLabelKey(AppWorkspace workspace) =>
     workspace == AppWorkspace.seller ? NavL10n.seller : NavL10n.buyer;
@@ -160,7 +161,7 @@ class StartSellingCard extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.storefront_outlined, size: 22, color: p.gold),
+            Icon(PhosphorIconsLight.storefront, size: 22, color: p.gold),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -187,7 +188,7 @@ class StartSellingCard extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 6),
-            Icon(Icons.arrow_forward_rounded, size: 18, color: p.ink),
+            Icon(PhosphorIconsLight.arrowRight, size: 18, color: p.ink),
           ],
         ),
       ),
@@ -244,7 +245,7 @@ class WorkspaceSwitchPill extends ConsumerWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.swap_horiz_rounded, size: 18, color: fg),
+                Icon(PhosphorIconsLight.arrowsLeftRight, size: 18, color: fg),
                 const SizedBox(width: 5),
                 Text(
                   label,

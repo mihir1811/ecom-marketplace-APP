@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/auth/auth_providers.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -275,34 +276,34 @@ class _StockNote extends StatelessWidget {
     final j = jewelry;
     final (IconData icon, Color tone, String text) = switch (sku) {
       null when !hasDraft => (
-        Icons.hourglass_empty_rounded,
+        PhosphorIconsLight.hourglassSimple,
         p.inkMuted,
         context.tr(DiamondFlowL10n.searching),
       ),
       null => (
-        Icons.block_rounded,
+        PhosphorIconsLight.prohibit,
         p.caution,
         context.tr(JewelryMarketL10n.comboUnavailable),
       ),
       _ when j.isMadeToOrder => (
-        Icons.handyman_outlined,
+        PhosphorIconsLight.wrench,
         p.accent,
         context.tr(JewelryMarketL10n.madeToOrderNote, {
           'days': j.processingDays,
         }),
       ),
       ProductJewelrySku(stock: final left) when left <= 0 => (
-        Icons.block_rounded,
+        PhosphorIconsLight.prohibit,
         p.caution,
         context.tr(JewelryMarketL10n.soldOut),
       ),
       ProductJewelrySku(stock: final left) when left <= 3 => (
-        Icons.local_fire_department_outlined,
+        PhosphorIconsLight.fire,
         p.caution,
         context.tr(JewelryMarketL10n.onlyLeft, {'count': left}),
       ),
       _ => (
-        Icons.check_circle_outline_rounded,
+        PhosphorIconsLight.checkCircle,
         p.positive,
         context.tr(JewelryMarketL10n.readyToShipNote, {
           'days': j.processingDays,
@@ -744,7 +745,7 @@ class _Care extends StatelessWidget {
                       color: p.positive.withValues(alpha: 0.1),
                     ),
                     child: Icon(
-                      Icons.check_rounded,
+                      PhosphorIconsLight.check,
                       size: 14,
                       color: p.positive,
                     ),
@@ -839,12 +840,12 @@ class LuxeJewelryPurchaseBar extends ConsumerWidget {
         : inBag
         ? (
             context.tr(JewelryMarketL10n.viewBag),
-            Icons.shopping_bag_rounded,
+            PhosphorIconsFill.handbag,
             () => context.push(AppRouteNames.jewelryBag),
           )
         : (
             context.tr(JewelryMarketL10n.addToBag),
-            Icons.add_rounded,
+            PhosphorIconsLight.plus,
             () => _add(
               context,
               ref,

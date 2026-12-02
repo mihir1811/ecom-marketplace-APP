@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
@@ -340,7 +341,7 @@ class _JewelryListingScreenState extends ConsumerState<JewelryListingScreen>
       cardOf: card,
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.diamond_outlined,
+        icon: PhosphorIconsLight.diamond,
         title: context.tr(CatalogL10n.noProducts),
         message: context.tr(CatalogL10n.adjustOrClear),
         actionLabel: context.tr(DiamondFlowL10n.editFilters),
@@ -349,7 +350,7 @@ class _JewelryListingScreenState extends ConsumerState<JewelryListingScreen>
         onSecondary: _clearEverything,
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(CatalogFlowL10n.errorTitle),
         message: message,
@@ -382,7 +383,11 @@ class _ShopPill extends ConsumerWidget {
       child: Align(
         alignment: Alignment.centerLeft,
         child: InputChip(
-          avatar: Icon(Icons.storefront_outlined, size: 16, color: p.accent),
+          avatar: Icon(
+            PhosphorIconsLight.storefront,
+            size: 16,
+            color: p.accent,
+          ),
           label: Text(
             context.tr(JewelryMarketL10n.shopFilter, {'shop': name ?? shop}),
             style: LuxeType.label(p.ink, size: 13),

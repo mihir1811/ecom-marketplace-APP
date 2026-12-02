@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../seller/presentation/atelier/atelier_components.dart';
 import '../../../seller/presentation/atelier/atelier_feedback.dart';
@@ -105,7 +106,7 @@ class InterestedBuyerCard extends StatelessWidget {
           gap,
           Row(
             children: [
-              Icon(Icons.person_outline_rounded, size: 15, color: p.gold),
+              Icon(PhosphorIconsLight.user, size: 15, color: p.gold),
               const SizedBox(width: 5),
               Expanded(
                 child: Text(
@@ -152,10 +153,9 @@ class InterestedBuyerCard extends StatelessWidget {
           if (open != null) ...[
             gap,
             AtelierNotice(
-              text:
-                  '${open.label} · ${atelierMoney(open.amount, decimals: 2)}',
+              text: '${open.label} · ${atelierMoney(open.amount, decimals: 2)}',
               tone: AtelierTone.gold,
-              icon: Icons.local_offer_outlined,
+              icon: PhosphorIconsLight.tag,
               actionLabel: 'Offers',
               onAction: onOpenOffers,
               dense: true,
@@ -165,7 +165,7 @@ class InterestedBuyerCard extends StatelessWidget {
             AtelierNotice(
               text: blockText,
               tone: AtelierTone.neutral,
-              icon: Icons.block_rounded,
+              icon: PhosphorIconsLight.prohibit,
               dense: true,
             ),
           ],
@@ -176,7 +176,7 @@ class InterestedBuyerCard extends StatelessWidget {
                 Expanded(
                   child: AtelierButton(
                     label: 'Chat',
-                    icon: Icons.chat_bubble_outline_rounded,
+                    icon: PhosphorIconsLight.chatCircle,
                     compact: true,
                     variant: AtelierButtonVariant.secondary,
                     onPressed: onChat,
@@ -187,7 +187,7 @@ class InterestedBuyerCard extends StatelessWidget {
               Expanded(
                 child: AtelierButton(
                   label: 'Message',
-                  icon: Icons.mail_outline_rounded,
+                  icon: PhosphorIconsLight.envelopeSimple,
                   compact: true,
                   variant: AtelierButtonVariant.secondary,
                   onPressed: row.canMessage ? onMessage : null,
@@ -198,7 +198,7 @@ class InterestedBuyerCard extends StatelessWidget {
                 Expanded(
                   child: AtelierButton(
                     label: 'Give discount',
-                    icon: Icons.sell_outlined,
+                    icon: PhosphorIconsLight.tag,
                     compact: true,
                     variant: AtelierButtonVariant.gold,
                     onPressed: row.canOffer ? onOffer : null,

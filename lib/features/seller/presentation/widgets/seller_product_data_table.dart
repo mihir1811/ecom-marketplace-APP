@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -60,7 +61,7 @@ class _SellerProductDataTableState extends State<SellerProductDataTable> {
     final p = context.atelier;
     if (widget.columns.isEmpty) {
       return AtelierEmptyState(
-        icon: Icons.view_column_outlined,
+        icon: PhosphorIconsLight.columns,
         title: 'No columns selected',
         message: context.tr(RemainingL10n.selectColumnsUsingTheColumnPicker),
       );
@@ -225,7 +226,7 @@ class _SellerProductDataTableState extends State<SellerProductDataTable> {
         mainAxisSize: MainAxisSize.min,
         children: [
           AtelierIconButton(
-            icon: Icons.visibility_outlined,
+            icon: PhosphorIconsLight.eye,
             tooltip: context.tr(RemainingL10n.view),
             size: 34,
             onPressed: widget.onView == null
@@ -233,7 +234,7 @@ class _SellerProductDataTableState extends State<SellerProductDataTable> {
                 : () => widget.onView!(product),
           ),
           AtelierIconButton(
-            icon: Icons.edit_outlined,
+            icon: PhosphorIconsLight.pencilSimple,
             tooltip: context.tr(RemainingL10n.edit),
             size: 34,
             onPressed: widget.onEdit == null
@@ -243,7 +244,7 @@ class _SellerProductDataTableState extends State<SellerProductDataTable> {
           Tooltip(
             message: context.tr(RemainingL10n.delete),
             child: IconButton(
-              icon: Icon(Icons.delete_outline_rounded, size: 18, color: p.ruby),
+              icon: Icon(PhosphorIconsLight.trash, size: 18, color: p.ruby),
               constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
               padding: EdgeInsets.zero,
               onPressed: widget.onDelete == null
@@ -271,9 +272,9 @@ class _SellerProductDataTableState extends State<SellerProductDataTable> {
                 url: value,
                 fit: BoxFit.cover,
                 memCacheWidth: 120,
-                error: Icon(Icons.image_outlined, size: 18, color: p.muted),
+                error: Icon(PhosphorIconsLight.image, size: 18, color: p.muted),
               )
-            : Icon(Icons.image_outlined, size: 18, color: p.muted),
+            : Icon(PhosphorIconsLight.image, size: 18, color: p.muted),
       );
     }
     if (columnId == 'is_on_auction' || columnId == 'is_sold') {

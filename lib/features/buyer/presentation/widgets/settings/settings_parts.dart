@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/auth/auth_providers.dart';
 import '../../../../../core/haptics/app_haptics.dart';
@@ -100,8 +101,8 @@ class SettingsIdentityCard extends StatelessWidget {
                           ? 'Verified'
                           : context.tr(AccountCommerceL10n.verificationPending),
                       icon: verified
-                          ? Icons.verified_rounded
-                          : Icons.schedule_rounded,
+                          ? PhosphorIconsFill.sealCheck
+                          : PhosphorIconsLight.clock,
                       tone: verified ? AtelierTone.emerald : AtelierTone.amber,
                       dense: true,
                     ),
@@ -111,7 +112,7 @@ class SettingsIdentityCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          Icon(Icons.chevron_right_rounded, color: p.muted),
+          Icon(PhosphorIconsLight.caretRight, color: p.muted),
         ],
       ),
     );
@@ -233,7 +234,11 @@ class _ThemeTile extends StatelessWidget {
                           ),
                         ),
                         const Spacer(),
-                        Icon(Icons.diamond_outlined, size: 11, color: m.gold),
+                        Icon(
+                          PhosphorIconsLight.diamond,
+                          size: 11,
+                          color: m.gold,
+                        ),
                       ],
                     ),
                     const SizedBox(height: 5),
@@ -351,7 +356,7 @@ class _Check extends StatelessWidget {
         duration: AtelierMotion.base,
         curve: AtelierMotion.settle,
         scale: selected ? 1 : 0,
-        child: Icon(Icons.check_rounded, size: 14, color: p.onGold),
+        child: Icon(PhosphorIconsLight.check, size: 14, color: p.onGold),
       ),
     );
   }
@@ -563,7 +568,7 @@ class SettingsRow extends StatelessWidget {
             ),
             if (chevron) ...[
               const SizedBox(width: 6),
-              Icon(Icons.chevron_right_rounded, size: 20, color: p.muted),
+              Icon(PhosphorIconsLight.caretRight, size: 20, color: p.muted),
             ],
           ],
         ),
@@ -645,7 +650,7 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
         message:
             'Your account will be scheduled for deletion. You have 7 days to '
             'recover it from the email link or the recover account screen.',
-        icon: Icons.delete_forever_outlined,
+        icon: PhosphorIconsLight.trash,
         tone: AtelierTone.ruby,
         content: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -670,7 +675,7 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.lock_outline_rounded, size: 17, color: p.muted),
+                  Icon(PhosphorIconsLight.lockSimple, size: 17, color: p.muted),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextField(
@@ -702,8 +707,8 @@ class _DeleteAccountDialogState extends ConsumerState<_DeleteAccountDialog> {
                   ),
                   AtelierIconButton(
                     icon: _obscure
-                        ? Icons.visibility_outlined
-                        : Icons.visibility_off_outlined,
+                        ? PhosphorIconsLight.eye
+                        : PhosphorIconsLight.eyeSlash,
                     tooltip: _obscure
                         ? context.tr(AccountCommerceL10n.showPassword)
                         : context.tr(AccountCommerceL10n.hidePassword),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -85,10 +86,10 @@ class _BuyerReviewsScreenState extends ConsumerState<BuyerReviewsScreen> {
             label: s.label,
             selected: s == _sort,
             icon: switch (s) {
-              _ReviewSort.newest => Icons.south_rounded,
-              _ReviewSort.oldest => Icons.north_rounded,
-              _ReviewSort.highest => Icons.star_rounded,
-              _ReviewSort.lowest => Icons.star_outline_rounded,
+              _ReviewSort.newest => PhosphorIconsLight.arrowDown,
+              _ReviewSort.oldest => PhosphorIconsLight.arrowUp,
+              _ReviewSort.highest => PhosphorIconsFill.star,
+              _ReviewSort.lowest => PhosphorIconsLight.star,
             },
           ),
       ],
@@ -218,11 +219,10 @@ class _BuyerReviewsScreenState extends ConsumerState<BuyerReviewsScreen> {
                                 : l.label,
                             icon: switch (l) {
                               _ReviewLens.all => null,
-                              _ReviewLens.replied => Icons.reply_rounded,
-                              _ReviewLens.photos =>
-                                Icons.photo_library_outlined,
-                              _ReviewLens.hidden =>
-                                Icons.visibility_off_outlined,
+                              _ReviewLens.replied =>
+                                PhosphorIconsLight.arrowBendUpLeft,
+                              _ReviewLens.photos => PhosphorIconsLight.images,
+                              _ReviewLens.hidden => PhosphorIconsLight.eyeSlash,
                             },
                             count: reviews.where(l.matches).length,
                           ),
@@ -296,7 +296,7 @@ class _BuyerReviewsScreenState extends ConsumerState<BuyerReviewsScreen> {
             'Once an order is paid you can rate the atelier behind it — '
             'your words guide other collectors.',
         actionLabel: context.tr(AccountCommerceL10n.viewOrders),
-        actionIcon: Icons.arrow_forward_rounded,
+        actionIcon: PhosphorIconsLight.arrowRight,
         onAction: () => context.switchToRoute(AppRouteNames.buyerOrders),
       );
     }
@@ -309,7 +309,7 @@ class _BuyerReviewsScreenState extends ConsumerState<BuyerReviewsScreen> {
           child: AtelierNotice(
             text: 'Showing your last loaded reviews — $errorText',
             tone: AtelierTone.ruby,
-            icon: Icons.cloud_off_rounded,
+            icon: PhosphorIconsLight.cloudSlash,
             actionLabel: context.tr(AccountCommerceL10n.retry),
             onAction: _refresh,
           ),
@@ -338,7 +338,7 @@ class _BuyerReviewsScreenState extends ConsumerState<BuyerReviewsScreen> {
       final q = _search.text.trim();
       children.add(
         AtelierEmptyState(
-          icon: Icons.filter_alt_off_outlined,
+          icon: PhosphorIconsLight.funnelX,
           title: 'No matches',
           message: q.isNotEmpty
               ? 'None of your reviews mention “$q”.'
@@ -447,7 +447,7 @@ class _RatingFilterChip extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 5),
-                  Icon(Icons.close_rounded, size: 15, color: p.inkSoft),
+                  Icon(PhosphorIconsLight.x, size: 15, color: p.inkSoft),
                 ],
               ),
             ),

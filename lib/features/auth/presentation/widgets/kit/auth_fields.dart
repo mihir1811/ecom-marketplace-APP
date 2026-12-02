@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import 'auth_tokens.dart';
@@ -87,7 +88,7 @@ class AuthPasswordField extends StatefulWidget {
     this.textInputAction = TextInputAction.done,
     this.enabled = true,
     this.autofillHints = const [AutofillHints.password],
-    this.icon = Icons.lock_outline_rounded,
+    this.icon = PhosphorIconsLight.lockSimple,
   });
 
   final TextEditingController controller;
@@ -136,9 +137,7 @@ class _AuthPasswordFieldState extends State<AuthPasswordField> {
             child: FadeTransition(opacity: a, child: child),
           ),
           child: Icon(
-            _obscure
-                ? Icons.visibility_off_outlined
-                : Icons.visibility_outlined,
+            _obscure ? PhosphorIconsLight.eyeSlash : PhosphorIconsLight.eye,
             key: ValueKey(_obscure),
             size: 20,
             color: p.inkMuted,
@@ -286,7 +285,7 @@ class _RuleChip extends StatelessWidget {
             duration: AuthMotion.quick,
             transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
             child: Icon(
-              met ? Icons.check_rounded : Icons.circle_outlined,
+              met ? PhosphorIconsLight.check : PhosphorIconsLight.circle,
               key: ValueKey(met),
               size: met ? 13 : 9,
               color: met ? p.success : p.inkMuted,
@@ -521,7 +520,7 @@ class _Chip<T> extends StatelessWidget {
                     ? Padding(
                         padding: const EdgeInsets.only(right: AuthSpace.s6),
                         child: Icon(
-                          Icons.check_rounded,
+                          PhosphorIconsLight.check,
                           size: 16,
                           color: p.accent,
                         ),
@@ -596,7 +595,11 @@ class AuthCheckbox extends StatelessWidget {
                     scale: value ? 1 : 0,
                     duration: AuthMotion.base,
                     curve: Curves.easeOutBack,
-                    child: Icon(Icons.check_rounded, size: 16, color: p.onCta),
+                    child: Icon(
+                      PhosphorIconsLight.check,
+                      size: 16,
+                      color: p.onCta,
+                    ),
                   ),
                 ),
               ),
@@ -664,7 +667,7 @@ class AuthCollapsible extends StatelessWidget {
                     duration: AuthMotion.base,
                     curve: AuthMotion.ease,
                     child: Icon(
-                      Icons.keyboard_arrow_down_rounded,
+                      PhosphorIconsLight.caretDown,
                       color: p.inkMuted,
                     ),
                   ),
@@ -708,7 +711,7 @@ class AuthDateField extends StatelessWidget {
     required this.onPick,
     this.validator,
     this.enabled = true,
-    this.icon = Icons.cake_outlined,
+    this.icon = PhosphorIconsLight.cake,
   });
 
   final String label;
@@ -749,7 +752,7 @@ class AuthDateField extends StatelessWidget {
                 enabled: enabled,
                 prefixIcon: Icon(icon, size: 20),
                 suffixIcon: Icon(
-                  Icons.calendar_month_outlined,
+                  PhosphorIconsLight.calendarDots,
                   size: 20,
                   color: p.inkMuted,
                 ),

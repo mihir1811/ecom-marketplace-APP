@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -30,10 +31,10 @@ AtelierTone buyerRefundTone(RefundStatus status) => switch (status) {
 };
 
 IconData buyerRefundIcon(RefundStatus status) => switch (status) {
-  RefundStatus.pending => Icons.hourglass_top_rounded,
-  RefundStatus.accepted => Icons.check_circle_rounded,
-  RefundStatus.rejected => Icons.cancel_outlined,
-  RefundStatus.cancelled => Icons.undo_rounded,
+  RefundStatus.pending => PhosphorIconsLight.hourglassSimpleHigh,
+  RefundStatus.accepted => PhosphorIconsFill.checkCircle,
+  RefundStatus.rejected => PhosphorIconsLight.xCircle,
+  RefundStatus.cancelled => PhosphorIconsLight.arrowUUpLeft,
 };
 
 /// One refund request: amount, where it stands, the seller, the order it
@@ -196,7 +197,7 @@ class BuyerRefundCard extends ConsumerWidget {
                         messenger,
                         palette,
                         'Refund reference copied',
-                        icon: Icons.copy_rounded,
+                        icon: PhosphorIconsLight.copy,
                       );
                     },
                     semanticLabel: 'Copy refund reference',
@@ -213,7 +214,7 @@ class BuyerRefundCard extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(width: 4),
-                        Icon(Icons.copy_rounded, size: 13, color: p.gold),
+                        Icon(PhosphorIconsLight.copy, size: 13, color: p.gold),
                       ],
                     ),
                   ),
@@ -225,7 +226,7 @@ class BuyerRefundCard extends ConsumerWidget {
             AtelierNotice(
               text: 'Approved refunds are credited to your GemWorld wallet.',
               tone: AtelierTone.emerald,
-              icon: Icons.account_balance_wallet_outlined,
+              icon: PhosphorIconsLight.wallet,
               actionLabel: 'Open wallet',
               onAction: () => context.switchToRoute(AppRouteNames.buyerWallet),
             ),
@@ -244,7 +245,7 @@ class BuyerRefundCard extends ConsumerWidget {
                 const SizedBox(width: 8),
                 AtelierButton(
                   label: context.tr(AccountCommerceL10n.cancelRequest),
-                  icon: Icons.undo_rounded,
+                  icon: PhosphorIconsLight.arrowUUpLeft,
                   compact: true,
                   variant: AtelierButtonVariant.danger,
                   onPressed: () => _withdraw(context),
@@ -272,7 +273,7 @@ class BuyerRefundCard extends ConsumerWidget {
         confirmLabel: 'Withdraw',
         cancelLabel: 'Keep it',
         destructive: true,
-        icon: Icons.undo_rounded,
+        icon: PhosphorIconsLight.arrowUUpLeft,
         onConfirm: (ref) => maisonOutcome(
           ref.read(refundMutationProvider.notifier).cancel(refund.id),
         ),
@@ -317,7 +318,7 @@ class _OrderLink extends StatelessWidget {
               style: AtelierType.figure(p.ink, size: 12),
             ),
             const SizedBox(width: 4),
-            Icon(Icons.arrow_outward_rounded, size: 14, color: p.gold),
+            Icon(PhosphorIconsLight.arrowUpRight, size: 14, color: p.gold),
           ],
         ),
       ),
@@ -421,9 +422,9 @@ class _TrackNode extends StatelessWidget {
     final p = context.atelier;
     final active = lit && state != _NodeState.upcoming;
     final (Color fill, Color edge, IconData? glyph) = switch (state) {
-      _NodeState.done => (p.gold, p.gold, Icons.check_rounded),
+      _NodeState.done => (p.gold, p.gold, PhosphorIconsLight.check),
       _NodeState.current => (p.goldSoft, p.gold, null),
-      _NodeState.failed => (p.sunken, p.ruby, Icons.close_rounded),
+      _NodeState.failed => (p.sunken, p.ruby, PhosphorIconsLight.x),
       _NodeState.upcoming => (p.sunken, p.hairline, null),
     };
     return SizedBox(

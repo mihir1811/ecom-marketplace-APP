@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../domain/models/auction_models.dart';
 import 'widgets/auction_card.dart';
@@ -13,13 +14,13 @@ AuctionSellerOutcome? auctionSellerOutcome(AuctionListing a) {
   switch (a.winPayment) {
     case AuctionWinPayment.paid:
       return (
-        icon: Icons.verified_rounded,
+        icon: PhosphorIconsFill.sealCheck,
         text: 'Paid by the winner. Ship it from your orders.',
         done: true,
       );
     case AuctionWinPayment.withGemworld:
       return (
-        icon: Icons.support_agent_outlined,
+        icon: PhosphorIconsLight.headset,
         text: 'Awaiting payment: GemWorld is arranging it with the winner.',
         done: false,
       );
@@ -27,7 +28,7 @@ AuctionSellerOutcome? auctionSellerOutcome(AuctionListing a) {
     case AuctionWinPayment.expired:
       final due = a.paymentDueAt;
       return (
-        icon: Icons.hourglass_top_rounded,
+        icon: PhosphorIconsLight.hourglassSimpleHigh,
         text: due == null
             ? 'Awaiting payment from the winner.'
             : 'Awaiting payment: the winner has until ${auctionWhen(due)} '
@@ -38,7 +39,7 @@ AuctionSellerOutcome? auctionSellerOutcome(AuctionListing a) {
       if (a.awaitingSellerDecision && a.declinedWinnerIds.isNotEmpty) {
         final next = a.eligibleBids().firstOrNull;
         return (
-          icon: Icons.replay_rounded,
+          icon: PhosphorIconsLight.arrowCounterClockwise,
           text: next == null
               ? 'The last winner declined or didn’t pay in time, and no '
                     'other bidders remain. Restart or remove the auction.'
@@ -51,7 +52,7 @@ AuctionSellerOutcome? auctionSellerOutcome(AuctionListing a) {
       if (a.awaitingSellerDecision) {
         final reserve = a.reservePrice;
         return (
-          icon: Icons.gavel_rounded,
+          icon: PhosphorIconsLight.gavel,
           text: a.highestBidAmount == null
               ? 'Ended without bids. Relist it or remove the listing.'
               : reserve != null && !a.isReserveMet

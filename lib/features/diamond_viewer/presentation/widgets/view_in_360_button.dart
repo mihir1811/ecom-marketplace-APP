@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/router/route_names.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -52,7 +53,7 @@ class ViewIn360Button extends StatelessWidget {
     if (compact) {
       return FilledButton.icon(
         onPressed: go,
-        icon: const Icon(Icons.threed_rotation_rounded, size: 18),
+        icon: const Icon(PhosphorIconsLight.cube, size: 18),
         label: Text(label, style: LuxeType.label(LuxeStage.ink)),
         style: FilledButton.styleFrom(
           foregroundColor: LuxeStage.gold,
@@ -78,13 +79,13 @@ class ViewIn360Button extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           child: Row(
             children: [
-              Icon(Icons.threed_rotation_rounded, color: LuxeStage.gold),
+              Icon(PhosphorIconsLight.cube, color: LuxeStage.gold),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(label, style: LuxeType.label(LuxeStage.ink)),
               ),
               Icon(
-                Icons.arrow_forward_rounded,
+                PhosphorIconsLight.arrowRight,
                 size: 16,
                 color: LuxeStage.gold,
               ),

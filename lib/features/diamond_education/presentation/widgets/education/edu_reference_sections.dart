@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/theme/luxe_tokens.dart';
@@ -397,7 +398,7 @@ class EduTipsSection extends StatelessWidget {
         const SizedBox(height: 6),
         EduCard(
           child: EduPoint(
-            icon: Icons.cleaning_services_outlined,
+            icon: PhosphorIconsLight.broom,
             title: context.tr(EducationL10n.careTitle),
             body: context.tr(EducationL10n.careBody),
           ),
@@ -445,7 +446,7 @@ class EduFinalCta extends StatelessWidget {
                   LuxeButton(
                     label: context.tr(EducationL10n.ctaBrowse),
                     variant: LuxeButtonVariant.accent,
-                    trailingIcon: Icons.arrow_forward_rounded,
+                    trailingIcon: PhosphorIconsLight.arrowRight,
                     onPressed: onBrowse,
                   ),
                 ],

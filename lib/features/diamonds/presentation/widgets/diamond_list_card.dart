@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -182,7 +183,7 @@ class DiamondCardList extends ConsumerWidget {
                             ),
                           ),
                         Icon(
-                          Icons.arrow_forward,
+                          PhosphorIconsLight.arrowRight,
                           size: 18,
                           color: AppColors.bronze,
                         ),

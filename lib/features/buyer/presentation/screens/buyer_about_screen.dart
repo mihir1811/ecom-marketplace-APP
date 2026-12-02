@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -23,17 +24,17 @@ class BuyerAboutScreen extends StatelessWidget {
 
     final promises = [
       (
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         context.tr(RemainingL10n.certifiedQuality),
         context.tr(RemainingL10n.giaIgiAndAgsGradedDiamonds),
       ),
       (
-        Icons.compare_arrows_rounded,
+        PhosphorIconsLight.arrowsLeftRight,
         context.tr(RemainingL10n.compareConfidence),
         context.tr(RemainingL10n.sideBySideToolsToEvaluate),
       ),
       (
-        Icons.lock_outline,
+        PhosphorIconsLight.lockSimple,
         context.tr(RemainingL10n.secureTransactions),
         context.tr(
           RemainingL10n.verifiedSellersProtectedPaymentsAndDedicatedSupport,
@@ -43,22 +44,22 @@ class BuyerAboutScreen extends StatelessWidget {
 
     final values = [
       (
-        Icons.verified_outlined,
+        PhosphorIconsLight.sealCheck,
         context.tr(RemainingL10n.qualityVerify),
         context.tr(RemainingL10n.everyListingHighlightsCertificationGradingAnd),
       ),
       (
-        Icons.visibility_outlined,
+        PhosphorIconsLight.eye,
         context.tr(RemainingL10n.transparencyEveryStep),
         context.tr(RemainingL10n.clearPricingDetailedSpecificationsAndRich),
       ),
       (
-        Icons.support_agent_outlined,
+        PhosphorIconsLight.headset,
         context.tr(RemainingL10n.expertGuidance),
         context.tr(RemainingL10n.fromComparingNaturalAndLabGrown),
       ),
       (
-        Icons.handshake_outlined,
+        PhosphorIconsLight.handshake,
         context.tr(RemainingL10n.builtForBuyersSellers),
         context.tr(RemainingL10n.weConnectVerifiedIndianSellersWith),
       ),
@@ -244,7 +245,7 @@ class BuyerAboutScreen extends StatelessWidget {
                         Row(
                           children: [
                             const AtelierIconBadge(
-                              icon: Icons.shopping_bag_outlined,
+                              icon: PhosphorIconsLight.handbag,
                             ),
                             const SizedBox(width: 8),
                             Expanded(
@@ -265,7 +266,7 @@ class BuyerAboutScreen extends StatelessWidget {
                                 Padding(
                                   padding: const EdgeInsets.only(top: 6),
                                   child: Icon(
-                                    Icons.circle,
+                                    PhosphorIconsFill.circle,
                                     size: 6,
                                     color: p.gold,
                                   ),
@@ -346,7 +347,7 @@ class BuyerAboutScreen extends StatelessWidget {
                           children: [
                             AtelierButton(
                               label: context.tr(RemainingL10n.helpCenter),
-                              icon: Icons.help_outline_rounded,
+                              icon: PhosphorIconsLight.question,
                               onPressed: () => context.openRoute(
                                 AppRouteNames.buyerHelpCenter,
                               ),
@@ -354,7 +355,7 @@ class BuyerAboutScreen extends StatelessWidget {
                             AtelierButton(
                               label: context.tr(RemainingL10n.policiesLegal),
                               variant: AtelierButtonVariant.secondary,
-                              icon: Icons.menu_book_outlined,
+                              icon: PhosphorIconsLight.bookOpen,
                               onPressed: () => context.openRoute(
                                 AppRouteNames.buyerPolicies,
                               ),

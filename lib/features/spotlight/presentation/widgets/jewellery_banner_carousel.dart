@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
@@ -445,7 +446,7 @@ class _Controls extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             button(
-              Icons.chevron_left_rounded,
+              PhosphorIconsLight.caretLeft,
               context.tr(SpotlightL10n.previous),
               onPrevious,
             ),
@@ -461,12 +462,12 @@ class _Controls extends StatelessWidget {
                 ),
               ),
             button(
-              paused ? Icons.play_arrow_rounded : Icons.pause_rounded,
+              paused ? PhosphorIconsFill.play : PhosphorIconsFill.pause,
               context.tr(paused ? SpotlightL10n.play : SpotlightL10n.pause),
               onPause,
             ),
             button(
-              Icons.chevron_right_rounded,
+              PhosphorIconsLight.caretRight,
               context.tr(SpotlightL10n.next),
               onNext,
             ),
@@ -512,7 +513,7 @@ class _ActionChip extends StatelessWidget {
               ),
               const SizedBox(width: 4),
               const Icon(
-                Icons.arrow_forward_rounded,
+                PhosphorIconsLight.arrowRight,
                 size: 14,
                 color: Color(0xFF16140F),
               ),

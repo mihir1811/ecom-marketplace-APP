@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
@@ -106,7 +107,7 @@ class SpotlightShopScreen extends ConsumerWidget {
                 SliverFillRemaining(
                   hasScrollBody: false,
                   child: LuxeStateView(
-                    icon: Icons.cloud_off_rounded,
+                    icon: PhosphorIconsLight.cloudSlash,
                     tone: LuxeTone.error,
                     title: context.tr(SpotlightL10n.shopTitle),
                     message: e.toString(),
@@ -119,7 +120,7 @@ class SpotlightShopScreen extends ConsumerWidget {
                         SliverFillRemaining(
                           hasScrollBody: false,
                           child: LuxeStateView(
-                            icon: Icons.storefront_outlined,
+                            icon: PhosphorIconsLight.storefront,
                             title: context.tr(SpotlightL10n.shopEmpty),
                             message: context.tr(SpotlightL10n.shopEmptyBody),
                           ),
@@ -219,7 +220,7 @@ class _ShopHeader extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Icon(
-                        Icons.location_on_outlined,
+                        PhosphorIconsLight.mapPin,
                         size: 15,
                         color: p.inkFaint,
                       ),
@@ -256,7 +257,7 @@ class _HouseCard extends StatelessWidget {
           padding: const EdgeInsets.all(10),
           child: Row(
             children: [
-              Icon(Icons.auto_awesome_outlined, color: p.accent),
+              Icon(PhosphorIconsLight.megaphoneSimple, color: p.accent),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(
@@ -281,7 +282,7 @@ class _HouseCard extends StatelessWidget {
                 style: LuxeType.label(p.accent),
               ),
               const SizedBox(width: 4),
-              Icon(Icons.arrow_forward_rounded, size: 16, color: p.accent),
+              Icon(PhosphorIconsLight.arrowRight, size: 16, color: p.accent),
             ],
           ),
         ),
@@ -364,7 +365,7 @@ class _ShopSectionRow extends StatelessWidget {
                       ),
                       const SizedBox(width: 4),
                       Icon(
-                        Icons.arrow_forward_rounded,
+                        PhosphorIconsLight.arrowRight,
                         size: 16,
                         color: p.accent,
                       ),

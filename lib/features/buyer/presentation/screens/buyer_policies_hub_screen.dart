@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -142,7 +143,7 @@ class _BuyerPoliciesHubScreenState extends State<BuyerPoliciesHubScreen> {
                               label: context.tr(
                                 AccountCommerceL10n.privacyPolicy,
                               ),
-                              icon: Icons.privacy_tip_outlined,
+                              icon: PhosphorIconsLight.shieldCheck,
                               variant: AtelierButtonVariant.gold,
                               onPressed: () =>
                                   context.openRoute(AppRouteNames.buyerPrivacy),
@@ -151,7 +152,7 @@ class _BuyerPoliciesHubScreenState extends State<BuyerPoliciesHubScreen> {
                               label: context.tr(
                                 AccountCommerceL10n.termsConditions,
                               ),
-                              icon: Icons.gavel_outlined,
+                              icon: PhosphorIconsLight.gavel,
                               variant: AtelierButtonVariant.secondary,
                               onPressed: () =>
                                   context.openRoute(AppRouteNames.buyerTerms),
@@ -202,7 +203,7 @@ class _BuyerPoliciesHubScreenState extends State<BuyerPoliciesHubScreen> {
                                   ),
                                 ),
                                 Icon(
-                                  Icons.chevron_right_rounded,
+                                  PhosphorIconsLight.caretRight,
                                   color: p.muted,
                                 ),
                               ],

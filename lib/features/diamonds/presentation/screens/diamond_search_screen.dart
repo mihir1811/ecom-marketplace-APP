@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -251,15 +252,15 @@ class _DiamondSearchScreenState extends ConsumerState<DiamondSearchScreen>
         s == DiamondFinderSection.colorClarity;
     final (icon, child) = switch (s) {
       DiamondFinderSection.shape => (
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         const DiamondShapePicker(),
       ),
       DiamondFinderSection.sizePrice => (
-        Icons.scale_outlined,
+        PhosphorIconsLight.scales,
         DiamondSizePriceFilters(isLabCatalog: _isLab),
       ),
       DiamondFinderSection.colorClarity => (
-        Icons.palette_outlined,
+        PhosphorIconsLight.palette,
         const Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -270,27 +271,27 @@ class _DiamondSearchScreenState extends ConsumerState<DiamondSearchScreen>
         ),
       ),
       DiamondFinderSection.grading => (
-        Icons.workspace_premium_outlined,
+        PhosphorIconsLight.medal,
         const DiamondGradingFilters(),
       ),
       DiamondFinderSection.inclusions => (
-        Icons.blur_on_rounded,
+        PhosphorIconsLight.dotsNine,
         const DiamondInclusionFilters(),
       ),
       DiamondFinderSection.listing => (
-        Icons.tune_rounded,
+        PhosphorIconsLight.slidersHorizontal,
         DiamondListingOptionsFilters(isLabCatalog: _isLab),
       ),
       DiamondFinderSection.seller => (
-        Icons.storefront_outlined,
+        PhosphorIconsLight.storefront,
         _buildPreferenceFilters(),
       ),
       DiamondFinderSection.measurements => (
-        Icons.straighten_rounded,
+        PhosphorIconsLight.ruler,
         _buildMeasurementFilters(),
       ),
       DiamondFinderSection.proportions => (
-        Icons.change_history_rounded,
+        PhosphorIconsLight.triangle,
         _buildAdvancedFilters(),
       ),
     };

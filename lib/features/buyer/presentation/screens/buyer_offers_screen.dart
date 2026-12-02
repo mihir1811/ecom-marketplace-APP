@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/account_access.dart';
 import '../../../../core/error/failure.dart';
@@ -50,14 +51,16 @@ AtelierTone buyerOfferTone(ProductOffer offer) {
 }
 
 IconData buyerOfferIcon(ProductOffer offer) {
-  if (offer.isPaid) return Icons.check_circle_rounded;
+  if (offer.isPaid) return PhosphorIconsFill.checkCircle;
   return switch (offer.status) {
     ProductOfferStatus.pending =>
-      offer.fromSeller ? Icons.swap_horiz_rounded : Icons.hourglass_top_rounded,
-    ProductOfferStatus.accepted => Icons.handshake_outlined,
-    ProductOfferStatus.rejected => Icons.cancel_outlined,
-    ProductOfferStatus.expired => Icons.history_toggle_off_rounded,
-    ProductOfferStatus.countered => Icons.swap_horiz_rounded,
+      offer.fromSeller
+          ? PhosphorIconsLight.arrowsLeftRight
+          : PhosphorIconsLight.hourglassSimpleHigh,
+    ProductOfferStatus.accepted => PhosphorIconsLight.handshake,
+    ProductOfferStatus.rejected => PhosphorIconsLight.xCircle,
+    ProductOfferStatus.expired => PhosphorIconsLight.clockCounterClockwise,
+    ProductOfferStatus.countered => PhosphorIconsLight.arrowsLeftRight,
   };
 }
 
@@ -135,20 +138,20 @@ class _BuyerOffersScreenState extends ConsumerState<BuyerOffersScreen>
         const AtelierOption(
           value: ProductOfferStatus.accepted,
           label: 'Accept & pay',
-          icon: Icons.lock_outline_rounded,
+          icon: PhosphorIconsLight.lockSimple,
           hint: 'You have 24 hours to pay at this price',
         ),
         if (!offer.attemptsExhausted)
           AtelierOption(
             value: ProductOfferStatus.countered,
             label: 'Counter',
-            icon: Icons.swap_horiz_rounded,
+            icon: PhosphorIconsLight.arrowsLeftRight,
             hint: offerAttemptsCaption(offer),
           ),
         const AtelierOption(
           value: ProductOfferStatus.rejected,
           label: 'Decline',
-          icon: Icons.close_rounded,
+          icon: PhosphorIconsLight.x,
           destructive: true,
         ),
       ],
@@ -202,7 +205,7 @@ class _BuyerOffersScreenState extends ConsumerState<BuyerOffersScreen>
           'The stone is held for you and you have 24 hours to pay at this '
           'price.',
       confirmLabel: 'Accept & pay',
-      icon: Icons.handshake_outlined,
+      icon: PhosphorIconsLight.handshake,
     );
     if (!ok || !mounted) return;
     final result = await _sendAnswer(offer, ProductOfferStatus.accepted);
@@ -223,7 +226,7 @@ class _BuyerOffersScreenState extends ConsumerState<BuyerOffersScreen>
           'You can make a new offer while you have attempts left.',
       confirmLabel: 'Decline',
       destructive: true,
-      icon: Icons.do_not_disturb_rounded,
+      icon: PhosphorIconsLight.prohibit,
     );
     if (!ok || !mounted) return;
     final result = await _sendAnswer(offer, ProductOfferStatus.rejected);
@@ -231,7 +234,9 @@ class _BuyerOffersScreenState extends ConsumerState<BuyerOffersScreen>
     AppHaptics.warning();
     showAtelierToast(
       context,
-      offer.privateOffer ? 'Private offer declined.' : 'Counter-offer declined.',
+      offer.privateOffer
+          ? 'Private offer declined.'
+          : 'Counter-offer declined.',
     );
   }
 
@@ -348,7 +353,7 @@ class _BuyerOffersScreenState extends ConsumerState<BuyerOffersScreen>
       palette,
       context.tr(DiamondFlowL10n.offerAddedToBag),
       tone: AtelierTone.emerald,
-      icon: Icons.shopping_bag_outlined,
+      icon: PhosphorIconsLight.handbag,
     );
     context.push(AppRouteNames.cart);
   }
@@ -462,11 +467,11 @@ class _BuyerOffersScreenState extends ConsumerState<BuyerOffersScreen>
                     'Stones that take offers show Make an offer on their '
                     'page. The seller has 24 hours to answer.',
                 actionLabel: 'Browse diamonds',
-                actionIcon: Icons.diamond_outlined,
+                actionIcon: PhosphorIconsLight.diamond,
                 onAction: () => context.go(AppRouteNames.home),
               )
             : AtelierEmptyState(
-                icon: Icons.filter_alt_off_outlined,
+                icon: PhosphorIconsLight.funnelX,
                 title: 'No ${_filter.label.toLowerCase()} offers',
                 message: 'Nothing in this view right now.',
                 actionLabel: 'Show all',
@@ -623,7 +628,7 @@ class BuyerOfferCard extends StatelessWidget {
                   'The seller offered you a lower price on an item in your '
                   'cart.',
               tone: AtelierTone.gold,
-              icon: Icons.local_offer_outlined,
+              icon: PhosphorIconsLight.tag,
               dense: true,
             ),
           ],
@@ -693,7 +698,7 @@ class BuyerOfferCard extends StatelessWidget {
                       label:
                           '${offer.privateOffer ? 'Answer private offer' : 'Answer counter-offer'}'
                           ' · ${maisonUsd(offer.amount)}',
-                      icon: Icons.swap_horiz_rounded,
+                      icon: PhosphorIconsLight.arrowsLeftRight,
                       variant: AtelierButtonVariant.gold,
                       loading: busy,
                       expand: true,
@@ -721,7 +726,7 @@ class BuyerOfferCard extends StatelessWidget {
                   'for you, with no time limit, until the order is paid or '
                   'cancelled.',
               tone: AtelierTone.gold,
-              icon: Icons.support_agent_outlined,
+              icon: PhosphorIconsLight.headset,
             ),
           ],
           AnimatedSize(
@@ -738,7 +743,7 @@ class BuyerOfferCard extends StatelessWidget {
                         children: [
                           AtelierButton(
                             label: context.tr(DiamondFlowL10n.offerPayNow),
-                            icon: Icons.lock_outline_rounded,
+                            icon: PhosphorIconsLight.lockSimple,
                             variant: AtelierButtonVariant.gold,
                             loading: busy,
                             expand: true,

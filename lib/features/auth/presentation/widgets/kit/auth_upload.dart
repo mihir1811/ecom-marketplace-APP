@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import 'auth_tokens.dart';
@@ -21,7 +22,7 @@ class AuthUploadTile extends StatelessWidget {
     this.required = false,
     this.enabled = true,
     this.error = false,
-    this.icon = Icons.add_photo_alternate_outlined,
+    this.icon = PhosphorIconsLight.imageSquare,
     this.compact = false,
   });
 
@@ -301,7 +302,7 @@ class AuthAvatarPicker extends StatelessWidget {
                                   color: p.surface,
                                   alignment: Alignment.center,
                                   child: Icon(
-                                    Icons.person_outline_rounded,
+                                    PhosphorIconsLight.user,
                                     size: 36,
                                     color: p.inkMuted,
                                   ),
@@ -327,8 +328,8 @@ class AuthAvatarPicker extends StatelessWidget {
                       ),
                       child: Icon(
                         picked == null
-                            ? Icons.add_rounded
-                            : Icons.photo_camera_outlined,
+                            ? PhosphorIconsLight.plus
+                            : PhosphorIconsLight.camera,
                         size: 16,
                         color: p.onCta,
                       ),
@@ -387,7 +388,7 @@ class _AuthXFileImageState extends State<AuthXFileImage> {
         if (data == null) {
           return ColoredBox(
             color: p.surface,
-            child: Icon(Icons.image_outlined, color: p.inkMuted, size: 20),
+            child: Icon(PhosphorIconsLight.image, color: p.inkMuted, size: 20),
           );
         }
         return Image.memory(
@@ -397,7 +398,7 @@ class _AuthXFileImageState extends State<AuthXFileImage> {
           cacheWidth: 240,
           errorBuilder: (_, _, _) => ColoredBox(
             color: p.surface,
-            child: Icon(Icons.broken_image_outlined, color: p.inkMuted),
+            child: Icon(PhosphorIconsLight.imageBroken, color: p.inkMuted),
           ),
         );
       },

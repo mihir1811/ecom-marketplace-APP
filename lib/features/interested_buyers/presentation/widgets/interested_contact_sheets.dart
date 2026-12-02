@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -175,7 +176,7 @@ class _MessageFormState extends ConsumerState<_MessageForm> {
         const SizedBox(height: 14),
         AtelierButton(
           label: 'Send message',
-          icon: Icons.send_rounded,
+          icon: PhosphorIconsLight.paperPlaneRight,
           variant: AtelierButtonVariant.gold,
           expand: true,
           loading: _busy,
@@ -354,7 +355,7 @@ class _OfferFormState extends ConsumerState<_OfferForm> {
         const SizedBox(height: 14),
         AtelierButton(
           label: 'Send private offer',
-          icon: Icons.sell_outlined,
+          icon: PhosphorIconsLight.tag,
           variant: AtelierButtonVariant.gold,
           expand: true,
           loading: _busy,

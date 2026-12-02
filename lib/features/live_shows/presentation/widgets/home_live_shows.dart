@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/router/app_navigation.dart';
 import '../../../../core/router/route_names.dart';
@@ -134,7 +135,7 @@ class _OffAirEntry extends StatelessWidget {
           child: Row(
             children: [
               const Icon(
-                Icons.live_tv_outlined,
+                PhosphorIconsLight.television,
                 size: 26,
                 color: LiveStage.champagne,
               ),
@@ -154,7 +155,7 @@ class _OffAirEntry extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               const Icon(
-                Icons.arrow_forward_rounded,
+                PhosphorIconsLight.arrowRight,
                 size: 18,
                 color: LiveStage.champagne,
               ),
@@ -189,7 +190,7 @@ class _SeeAll extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             const Icon(
-              Icons.arrow_forward_rounded,
+              PhosphorIconsLight.arrowRight,
               size: 15,
               color: LiveStage.champagne,
             ),

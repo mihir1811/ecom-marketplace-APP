@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/auth/auth_user.dart';
@@ -62,7 +63,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   Future<void> _copy(String label, String value) async {
     await atelierCopy(value);
     if (!mounted) return;
-    showAtelierToast(context, '$label copied', icon: Icons.copy_rounded);
+    showAtelierToast(context, '$label copied', icon: PhosphorIconsLight.copy);
   }
 
   Future<String?> _requestDeletion(String password) async {
@@ -93,7 +94,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         : '$base ${context.tr(RemainingL10n.recoverByDate, {'date': atelierDateTime(until.toLocal())})}';
 
     AppHaptics.heavy();
-    showAtelierToast(context, detail, icon: Icons.schedule_rounded);
+    showAtelierToast(context, detail, icon: PhosphorIconsLight.clock);
     context.resetTo(AppRouteNames.recoverAccount);
   }
 
@@ -106,7 +107,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         color: p.canvas,
         child: Center(
           child: AtelierEmptyState(
-            icon: Icons.lock_outline_rounded,
+            icon: PhosphorIconsLight.lockSimple,
             title: 'You’re signed out',
             message: context.tr(RemainingL10n.signInToViewYourProfile),
           ),
@@ -157,7 +158,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           Reveal(
             child: AtelierNotice(
               tone: AtelierTone.amber,
-              icon: Icons.cloud_off_rounded,
+              icon: PhosphorIconsLight.cloudSlash,
               text:
                   '${context.tr(RemainingL10n.showingSignedInAccountDetailsFullProfile)}$loadError',
               actionLabel: context.tr(RemainingL10n.retry),
@@ -202,7 +203,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         Reveal(
           index: 6,
           child: AtelierNotice(
-            icon: Icons.lock_outline_rounded,
+            icon: PhosphorIconsLight.lockSimple,
             text: context.tr(RemainingL10n.profileDetailsAreReadOnlyContact),
             actionLabel: 'Contact support',
             onAction: () => context.switchToRoute(
@@ -244,7 +245,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               trailing: facts.address.isEmpty
                   ? null
                   : AtelierIconButton(
-                      icon: Icons.copy_rounded,
+                      icon: PhosphorIconsLight.copy,
                       tooltip: 'Copy address',
                       filled: true,
                       onPressed: () => _copy('Address', facts.address),
@@ -253,32 +254,32 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 _Field(
                   tr(AccountCommerceL10n.addressLine1),
                   p.addressLine1,
-                  Icons.home_outlined,
+                  PhosphorIconsLight.house,
                 ),
                 _Field(
                   tr(AccountCommerceL10n.addressLine2),
                   p.addressLine2,
-                  Icons.home_work_outlined,
+                  PhosphorIconsLight.buildings,
                 ),
                 _Field(
                   tr(AccountCommerceL10n.city),
                   p.city,
-                  Icons.location_city_outlined,
+                  PhosphorIconsLight.city,
                 ),
                 _Field(
                   tr(AccountCommerceL10n.state),
                   p.state,
-                  Icons.map_outlined,
+                  PhosphorIconsLight.mapTrifold,
                 ),
                 _Field(
                   tr(AccountCommerceL10n.country),
                   p.country,
-                  Icons.public_outlined,
+                  PhosphorIconsLight.globeSimple,
                 ),
                 _Field(
                   tr(AccountCommerceL10n.postalCodeCaps),
                   p.zipCode,
-                  Icons.markunread_mailbox_outlined,
+                  PhosphorIconsLight.mailbox,
                   copyable: true,
                 ),
               ]),
@@ -291,24 +292,24 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 _Field(
                   'Phone 1',
                   p.businessPhone1,
-                  Icons.phone_outlined,
+                  PhosphorIconsLight.phone,
                   copyable: true,
                 ),
                 _Field(
                   'Phone 2',
                   p.businessPhone2,
-                  Icons.phone_outlined,
+                  PhosphorIconsLight.phone,
                   copyable: true,
                 ),
                 _Field(
                   'Representative 1',
                   p.representativeName1,
-                  Icons.person_outline_rounded,
+                  PhosphorIconsLight.user,
                 ),
                 _Field(
                   'Representative 2',
                   p.representativeName2,
-                  Icons.person_outline_rounded,
+                  PhosphorIconsLight.user,
                 ),
               ]),
             ),
@@ -335,33 +336,33 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 _Field(
                   'PAN',
                   p.panCardNumber,
-                  Icons.credit_card_outlined,
+                  PhosphorIconsLight.creditCard,
                   copyable: true,
                   sensitive: true,
                 ),
                 _Field(
                   'Aadhaar',
                   p.aadhaarNumber,
-                  Icons.fingerprint_rounded,
+                  PhosphorIconsLight.fingerprint,
                   copyable: true,
                   sensitive: true,
                 ),
                 _Field(
                   'GST',
                   p.gstNumber,
-                  Icons.receipt_long_outlined,
+                  PhosphorIconsLight.receipt,
                   copyable: true,
                 ),
                 _Field(
                   'IEC',
                   p.iecNumber,
-                  Icons.public_rounded,
+                  PhosphorIconsLight.globeSimple,
                   copyable: true,
                 ),
                 _Field.document(
                   'PAN document',
                   p.panCardUrl,
-                  Icons.upload_file_outlined,
+                  PhosphorIconsLight.fileArrowUp,
                 ),
               ]),
             ],
@@ -377,7 +378,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             if (bank.error != null && !bank.linked) ...[
               AtelierNotice(
                 tone: AtelierTone.ruby,
-                icon: Icons.error_outline_rounded,
+                icon: PhosphorIconsLight.warningCircle,
                 text: bank.error!,
                 actionLabel: context.tr(RemainingL10n.retry),
                 onAction: () =>
@@ -395,7 +396,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   ? const AtelierPill(
                       label: 'Linked',
                       tone: AtelierTone.emerald,
-                      icon: Icons.check_rounded,
+                      icon: PhosphorIconsLight.check,
                     )
                   : const AtelierPill(
                       label: 'Not linked',
@@ -419,35 +420,35 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                     _Field(
                       tr(RemainingL10n.accountHolder),
                       bank.holder,
-                      Icons.account_circle_outlined,
+                      PhosphorIconsLight.userCircle,
                     ),
                     _Field(
                       tr(RemainingL10n.accountNumber),
                       bank.number,
-                      Icons.pin_outlined,
+                      PhosphorIconsLight.pushPin,
                       copyable: true,
                       sensitive: true,
                     ),
                     _Field(
                       tr(RemainingL10n.ifscCode),
                       bank.ifsc,
-                      Icons.qr_code_2_rounded,
+                      PhosphorIconsLight.qrCode,
                       copyable: true,
                     ),
                     _Field(
                       tr(RemainingL10n.bankName),
                       bank.name,
-                      Icons.account_balance_outlined,
+                      PhosphorIconsLight.bank,
                     ),
                     _Field(
                       tr(RemainingL10n.accountType),
                       bank.type,
-                      Icons.savings_outlined,
+                      PhosphorIconsLight.piggyBank,
                     ),
                     _Field(
                       tr(RemainingL10n.upiId),
                       bank.upi,
-                      Icons.payments_outlined,
+                      PhosphorIconsLight.money,
                       copyable: true,
                     ),
                   ]),
@@ -662,8 +663,8 @@ class _IdentityHero extends StatelessWidget {
                           : context.tr(AccountCommerceL10n.verificationPending),
                       child: Icon(
                         profile.isVerified
-                            ? Icons.verified_rounded
-                            : Icons.schedule_rounded,
+                            ? PhosphorIconsFill.sealCheck
+                            : PhosphorIconsLight.clock,
                         size: 17,
                         color: profile.isVerified ? p.emerald : p.amber,
                       ),
@@ -772,25 +773,25 @@ class _SectionSwitcher extends StatelessWidget {
           AtelierSegment(
             value: _Section.account,
             label: 'Account',
-            icon: Icons.verified_user_outlined,
+            icon: PhosphorIconsLight.shieldCheck,
             count: _missingIn(_Section.account),
           ),
           AtelierSegment(
             value: _Section.business,
             label: 'Business',
-            icon: Icons.storefront_outlined,
+            icon: PhosphorIconsLight.storefront,
             count: _missingIn(_Section.business),
           ),
           AtelierSegment(
             value: _Section.compliance,
             label: 'Tax & KYC',
-            icon: Icons.shield_outlined,
+            icon: PhosphorIconsLight.shield,
             count: _missingIn(_Section.compliance),
           ),
           AtelierSegment(
             value: _Section.payouts,
             label: 'Payouts',
-            icon: Icons.account_balance_outlined,
+            icon: PhosphorIconsLight.bank,
             count: _missingIn(_Section.payouts),
           ),
         ],
@@ -940,7 +941,7 @@ class _FieldCell extends StatelessWidget {
         dense: true,
         label: empty ? notProvided : context.tr(AccountCommerceL10n.onFile),
         tone: empty ? AtelierTone.neutral : AtelierTone.emerald,
-        icon: empty ? Icons.remove_rounded : Icons.check_rounded,
+        icon: empty ? PhosphorIconsLight.minus : PhosphorIconsLight.check,
       );
     } else {
       valueWidget = AnimatedSwitcher(
@@ -970,16 +971,14 @@ class _FieldCell extends StatelessWidget {
     final actions = [
       if (field.sensitive && !empty)
         _MiniAction(
-          icon: revealed
-              ? Icons.visibility_off_outlined
-              : Icons.visibility_outlined,
+          icon: revealed ? PhosphorIconsLight.eyeSlash : PhosphorIconsLight.eye,
           tooltip: revealed ? 'Hide ${field.label}' : 'Show ${field.label}',
           onTap: onReveal,
           size: compact ? 30 : 36,
         ),
       if (canCopy)
         _MiniAction(
-          icon: Icons.copy_rounded,
+          icon: PhosphorIconsLight.copy,
           tooltip: 'Copy ${field.label}',
           onTap: () => onCopy(field.label, value),
           size: compact ? 30 : 36,
@@ -1142,7 +1141,7 @@ class _MissingPanel extends StatelessWidget {
               offset: 6,
               child: AtelierChoiceChip(
                 label: missing[i].label,
-                icon: Icons.add_rounded,
+                icon: PhosphorIconsLight.plus,
                 selected: false,
                 onTap: () => onSelect(missing[i].section),
               ),
@@ -1221,7 +1220,7 @@ class _CompanyPanel extends StatelessWidget {
                   child: AtelierThumb(
                     url: logo,
                     size: 60,
-                    icon: Icons.storefront_outlined,
+                    icon: PhosphorIconsLight.storefront,
                   ),
                 ),
                 const SizedBox(width: AtelierSpace.s16),
@@ -1266,14 +1265,14 @@ class _CompanyPanel extends StatelessWidget {
                   tone: logo == null
                       ? AtelierTone.neutral
                       : AtelierTone.emerald,
-                  icon: Icons.image_outlined,
+                  icon: PhosphorIconsLight.image,
                 ),
                 AtelierPill(
                   label: 'Banner · ${banner == null ? notProvided : onFile}',
                   tone: banner == null
                       ? AtelierTone.neutral
                       : AtelierTone.emerald,
-                  icon: Icons.panorama_outlined,
+                  icon: PhosphorIconsLight.panorama,
                 ),
               ],
             ),
@@ -1351,8 +1350,8 @@ class _PayoutCard extends StatelessWidget {
                             padding: const EdgeInsets.all(4),
                             child: Icon(
                               revealed
-                                  ? Icons.visibility_off_outlined
-                                  : Icons.visibility_outlined,
+                                  ? PhosphorIconsLight.eyeSlash
+                                  : PhosphorIconsLight.eye,
                               size: 18,
                               color: p.gold,
                             ),
@@ -1478,7 +1477,7 @@ class _DangerZone extends StatelessWidget {
     );
     final button = AtelierButton(
       label: context.tr(RemainingL10n.deleteAccount),
-      icon: Icons.delete_outline_rounded,
+      icon: PhosphorIconsLight.trash,
       variant: AtelierButtonVariant.danger,
       compact: true,
       onPressed: onDelete,
@@ -1577,7 +1576,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
     return PopScope(
       canPop: !_busy,
       child: AtelierDialogFrame(
-        icon: Icons.delete_outline_rounded,
+        icon: PhosphorIconsLight.trash,
         tone: AtelierTone.ruby,
         title: context.tr(AccountCommerceL10n.deleteAccountTitle),
         message:
@@ -1603,7 +1602,7 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.lock_outline_rounded, size: 16, color: p.muted),
+                  Icon(PhosphorIconsLight.lockSimple, size: 16, color: p.muted),
                   const SizedBox(width: 8),
                   Expanded(
                     child: TextField(
@@ -1637,8 +1636,8 @@ class _DeleteAccountDialogState extends State<_DeleteAccountDialog> {
                     onPressed: () => setState(() => _obscure = !_obscure),
                     icon: Icon(
                       _obscure
-                          ? Icons.visibility_outlined
-                          : Icons.visibility_off_outlined,
+                          ? PhosphorIconsLight.eye
+                          : PhosphorIconsLight.eyeSlash,
                       size: 18,
                       color: p.inkSoft,
                     ),

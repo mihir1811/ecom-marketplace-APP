@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../domain/models/auction_models.dart';
@@ -84,7 +85,11 @@ class _AuctionBidHistoryState extends State<AuctionBidHistory> {
                   padding: const EdgeInsets.symmetric(vertical: 14),
                   child: Row(
                     children: [
-                      Icon(Icons.gavel_rounded, size: 18, color: p.inkFaint),
+                      Icon(
+                        PhosphorIconsLight.gavel,
+                        size: 18,
+                        color: p.inkFaint,
+                      ),
                       const SizedBox(width: 8),
                       Text(
                         'No bids yet — be the first.',

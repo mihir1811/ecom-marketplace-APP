@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -22,17 +23,17 @@ class AboutUsScreen extends StatelessWidget {
 
     final promises = [
       (
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         context.tr(RemainingL10n.certifiedQuality),
         context.tr(RemainingL10n.giaIgiAndAgsGradedDiamonds),
       ),
       (
-        Icons.compare_arrows_rounded,
+        PhosphorIconsLight.arrowsLeftRight,
         context.tr(RemainingL10n.compareConfidence),
         context.tr(RemainingL10n.sideBySideToolsToEvaluate),
       ),
       (
-        Icons.lock_outline,
+        PhosphorIconsLight.lockSimple,
         context.tr(RemainingL10n.secureTransactions),
         context.tr(
           RemainingL10n.verifiedSellersProtectedPaymentsAndDedicatedSupport,
@@ -42,22 +43,22 @@ class AboutUsScreen extends StatelessWidget {
 
     final values = [
       (
-        Icons.verified_outlined,
+        PhosphorIconsLight.sealCheck,
         context.tr(RemainingL10n.qualityVerify),
         context.tr(RemainingL10n.everyListingHighlightsCertificationGradingAnd),
       ),
       (
-        Icons.visibility_outlined,
+        PhosphorIconsLight.eye,
         context.tr(RemainingL10n.transparencyEveryStep),
         context.tr(RemainingL10n.clearPricingDetailedSpecificationsAndRich),
       ),
       (
-        Icons.support_agent_outlined,
+        PhosphorIconsLight.headset,
         context.tr(RemainingL10n.expertGuidance),
         context.tr(RemainingL10n.fromComparingNaturalAndLabGrown),
       ),
       (
-        Icons.handshake_outlined,
+        PhosphorIconsLight.handshake,
         context.tr(RemainingL10n.builtForBuyersSellers),
         context.tr(RemainingL10n.weConnectVerifiedIndianSellersWith),
       ),
@@ -79,7 +80,7 @@ class AboutUsScreen extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: AtelierIconButton(
-          icon: Icons.arrow_back_rounded,
+          icon: PhosphorIconsLight.arrowLeft,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => context.goBack(fallbackLocation: AppRouteNames.home),
           filled: true,
@@ -317,21 +318,21 @@ class AboutUsScreen extends StatelessWidget {
                     children: [
                       AtelierButton(
                         label: context.tr(AccountCommerceL10n.privacyPolicy),
-                        icon: Icons.privacy_tip_outlined,
+                        icon: PhosphorIconsLight.shieldCheck,
                         onPressed: () =>
                             context.openRoute(AppRouteNames.privacyPolicy),
                       ),
                       AtelierButton(
                         label: context.tr(AccountCommerceL10n.termsConditions),
                         variant: AtelierButtonVariant.secondary,
-                        icon: Icons.gavel_outlined,
+                        icon: PhosphorIconsLight.gavel,
                         onPressed: () =>
                             context.openRoute(AppRouteNames.termsAndConditions),
                       ),
                       AtelierButton(
                         label: context.tr(RemainingL10n.sellOnGemWorld),
                         variant: AtelierButtonVariant.ghost,
-                        icon: Icons.storefront_outlined,
+                        icon: PhosphorIconsLight.storefront,
                         onPressed: () => context.openRoute(AppRouteNames.login),
                       ),
                     ],

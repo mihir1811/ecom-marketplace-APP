@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -107,7 +108,7 @@ class JewelryHouseRow extends StatelessWidget {
                       if (city != null) ...[
                         const SizedBox(width: 8),
                         Icon(
-                          Icons.place_outlined,
+                          PhosphorIconsLight.mapPin,
                           size: 12,
                           color: LuxeStage.inkMuted,
                         ),
@@ -163,7 +164,7 @@ class JewelryHouseLogo extends StatelessWidget {
         foregroundImage: logo == null ? null : NetworkImage(logo),
         onForegroundImageError: logo == null ? null : (_, _) {},
         child: Icon(
-          Icons.storefront_outlined,
+          PhosphorIconsLight.storefront,
           size: radius * 0.9,
           color: LuxeStage.gold,
         ),
@@ -188,7 +189,7 @@ class JewelryHouseArrow extends StatelessWidget {
         border: Border.all(color: LuxeStage.glassBorder),
       ),
       child: Icon(
-        Icons.arrow_outward_rounded,
+        PhosphorIconsLight.arrowUpRight,
         size: size * 0.45,
         color: LuxeStage.ink,
       ),

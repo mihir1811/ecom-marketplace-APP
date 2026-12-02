@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -367,7 +368,7 @@ class _RemoveDot extends StatelessWidget {
               color: v.ink,
               border: Border.all(color: v.paper, width: 2),
             ),
-            child: Icon(Icons.close_rounded, size: 12, color: v.paper),
+            child: Icon(PhosphorIconsLight.x, size: 12, color: v.paper),
           ),
         ),
       ),
@@ -407,7 +408,7 @@ class _AddSlot extends StatelessWidget {
               width: size,
               height: size,
               child: Icon(
-                Icons.add_rounded,
+                PhosphorIconsLight.plus,
                 size: _lerp(26, 16, t),
                 color: v.gold,
               ),
@@ -567,7 +568,7 @@ class _AddChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.add_rounded, size: 16, color: v.gold),
+              Icon(PhosphorIconsLight.plus, size: 16, color: v.gold),
               const SizedBox(width: 4),
               Text(
                 context.tr(AccountCommerceL10n.compareAddPiece),

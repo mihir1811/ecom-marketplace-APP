@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -99,7 +100,7 @@ class WishlistToggleButton extends ConsumerWidget {
           height: box,
           child: Center(
             child: Icon(
-              wishlisted ? Icons.favorite : Icons.favorite_border,
+              wishlisted ? PhosphorIconsFill.heart : PhosphorIconsLight.heart,
               size: size,
               color: wishlisted
                   ? AppColors.error

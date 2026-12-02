@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import 'live_stage_tokens.dart';
@@ -80,10 +81,19 @@ class _ToastState extends State<_Toast> with SingleTickerProviderStateMixin {
   @override
   Widget build(BuildContext context) {
     final (IconData icon, Color accent) = switch (widget.tone) {
-      LiveToastTone.success => (Icons.check_circle_rounded, LiveStage.leading),
-      LiveToastTone.error => (Icons.error_outline_rounded, LiveStage.urgent),
-      LiveToastTone.info => (Icons.info_outline_rounded, LiveStage.champagne),
-      LiveToastTone.neutral => (Icons.diamond_outlined, LiveStage.champagne),
+      LiveToastTone.success => (
+        PhosphorIconsFill.checkCircle,
+        LiveStage.leading,
+      ),
+      LiveToastTone.error => (
+        PhosphorIconsLight.warningCircle,
+        LiveStage.urgent,
+      ),
+      LiveToastTone.info => (PhosphorIconsLight.info, LiveStage.champagne),
+      LiveToastTone.neutral => (
+        PhosphorIconsLight.diamond,
+        LiveStage.champagne,
+      ),
     };
     final top = MediaQuery.paddingOf(context).top + 10;
     final still = MediaQuery.disableAnimationsOf(context);

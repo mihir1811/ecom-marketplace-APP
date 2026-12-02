@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -126,8 +127,8 @@ class DiamondProjectHero extends StatelessWidget {
                           Icon(
                             statusIcon ??
                                 (highlighted
-                                    ? Icons.cloud_done_outlined
-                                    : Icons.cloud_off_outlined),
+                                    ? PhosphorIconsLight.cloudCheck
+                                    : PhosphorIconsLight.cloudSlash),
                             size: 12,
                             color: highlighted
                                 ? const Color(0xFF7BC8A0)
@@ -310,7 +311,7 @@ class DiamondProjectTabView extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4, bottom: 8),
       child: Row(
         children: [
-          Icon(Icons.touch_app_outlined, size: 13, color: p.inkFaint),
+          Icon(PhosphorIconsLight.handTap, size: 13, color: p.inkFaint),
           const SizedBox(width: 5),
           Flexible(
             child: Text(

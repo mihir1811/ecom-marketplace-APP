@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/luxe_tokens.dart';
@@ -102,7 +103,7 @@ class _LuxeShapePickerState extends State<LuxeShapePicker> {
             icon: AnimatedRotation(
               turns: _showAll ? 0.5 : 0,
               duration: LuxeMotion.medium,
-              child: const Icon(Icons.expand_more_rounded, size: 18),
+              child: const Icon(PhosphorIconsLight.caretDown, size: 18),
             ),
             label: Text(
               _showAll ? widget.collapseLabel : widget.expandLabel,
@@ -278,7 +279,11 @@ class _ShapeTile extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: p.ink,
                     ),
-                    child: Icon(Icons.check_rounded, size: 12, color: p.canvas),
+                    child: Icon(
+                      PhosphorIconsLight.check,
+                      size: 12,
+                      color: p.canvas,
+                    ),
                   ),
                 ),
               ),

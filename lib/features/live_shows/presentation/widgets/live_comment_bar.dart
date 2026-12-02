@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import 'live_stage_tokens.dart';
@@ -76,7 +77,7 @@ class _LiveCommentBarState extends State<LiveCommentBar> {
         child: Row(
           children: [
             Icon(
-              Icons.speaker_notes_off_outlined,
+              PhosphorIconsLight.chatCircleSlash,
               size: 17,
               color: LiveStage.inkFaint,
             ),
@@ -175,7 +176,7 @@ class _LiveCommentBarState extends State<LiveCommentBar> {
                                 ),
                               )
                             : const Icon(
-                                Icons.arrow_upward_rounded,
+                                PhosphorIconsLight.arrowUp,
                                 size: 19,
                                 color: LiveStage.onChampagne,
                               ),
@@ -204,7 +205,7 @@ class _LiveCommentBarState extends State<LiveCommentBar> {
                   child: Row(
                     children: [
                       const Icon(
-                        Icons.error_outline_rounded,
+                        PhosphorIconsLight.warningCircle,
                         size: 14,
                         color: LiveStage.urgent,
                       ),
@@ -344,7 +345,7 @@ class _HeartButtonState extends State<_HeartButton>
                 end: Alignment.bottomRight,
                 colors: [Color(0xFFFF8FA3), Color(0xFFFF3D57)],
               ).createShader(r),
-              child: const Icon(Icons.favorite_rounded, size: 23),
+              child: const Icon(PhosphorIconsFill.heart, size: 23),
             ),
           ),
         ),

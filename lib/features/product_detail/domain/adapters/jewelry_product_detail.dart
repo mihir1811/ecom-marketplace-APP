@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_swatches.dart';
 import '../../../../core/utils/app_currency.dart';
@@ -11,6 +10,7 @@ import '../../../jewelry/domain/models/marketplace_listing.dart';
 import '../models/listing_seller_info.dart';
 import '../models/product_detail.dart';
 import '../models/product_jewelry_detail.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 /// Maps a marketplace jewellery piece onto the universal detail shape.
 ///
@@ -51,7 +51,7 @@ ProductDetail jewelryProductDetail(Jewelry j) {
     media: ProductMedia(
       images: [for (final url in images) ProductImage.network(url)],
       imageSlots: images.length,
-      fallbackIcon: Icons.workspace_premium_outlined,
+      fallbackIcon: PhosphorIconsLight.medal,
       fallbackTint: AppSwatches.jewelryMetal(j.metalColor),
     ),
     price: ProductPrice(

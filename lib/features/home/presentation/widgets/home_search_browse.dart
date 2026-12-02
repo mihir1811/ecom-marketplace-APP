@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -233,7 +234,11 @@ class _RecentSearchRow extends StatelessWidget {
         constraints: const BoxConstraints(minHeight: 44),
         child: Row(
           children: [
-            Icon(Icons.history_rounded, size: 19, color: palette.inkFaint),
+            Icon(
+              PhosphorIconsLight.clockCounterClockwise,
+              size: 19,
+              color: palette.inkFaint,
+            ),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -248,7 +253,7 @@ class _RecentSearchRow extends StatelessWidget {
               onPressed: onRemove,
               visualDensity: VisualDensity.compact,
               icon: Icon(
-                Icons.close_rounded,
+                PhosphorIconsLight.x,
                 size: 18,
                 color: palette.inkMuted,
               ),
@@ -269,27 +274,27 @@ class _SuggestionsCard extends StatelessWidget {
   static const _suggestions = <(String, IconData, String)>[
     (
       RemainingL10n.naturalDiamonds,
-      Icons.diamond_outlined,
+      PhosphorIconsLight.diamond,
       HomeL10n.searchSuggestDiamonds,
     ),
     (
       RemainingL10n.gemstones,
-      Icons.spa_outlined,
+      PhosphorIconsLight.flowerLotus,
       HomeL10n.searchSuggestGemstones,
     ),
     (
       RemainingL10n.jewelry,
-      Icons.workspace_premium_outlined,
+      PhosphorIconsLight.medal,
       HomeL10n.searchSuggestJewellery,
     ),
     (
       RemainingL10n.watches,
-      Icons.watch_outlined,
+      PhosphorIconsLight.watch,
       HomeL10n.searchSuggestWatches,
     ),
     (
       RemainingL10n.bullion,
-      Icons.view_module_outlined,
+      PhosphorIconsLight.squaresFour,
       HomeL10n.searchSuggestBullion,
     ),
   ];
@@ -471,7 +476,11 @@ class _NumberTip extends StatelessWidget {
               shape: BoxShape.circle,
               color: palette.surface,
             ),
-            child: Icon(Icons.tag_rounded, size: 20, color: palette.accent),
+            child: Icon(
+              PhosphorIconsLight.hash,
+              size: 20,
+              color: palette.accent,
+            ),
           ),
           const SizedBox(width: 10),
           Expanded(

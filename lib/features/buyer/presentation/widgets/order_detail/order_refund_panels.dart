@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/error/failure.dart';
 import '../../../../../core/error/result.dart';
@@ -71,7 +72,7 @@ Future<bool> showRefundRequestDialog(
     palette,
     submitted,
     tone: AtelierTone.emerald,
-    icon: Icons.replay_rounded,
+    icon: PhosphorIconsLight.arrowCounterClockwise,
   );
   return true;
 }
@@ -123,7 +124,7 @@ class _RefundRequestDialogState extends State<_RefundRequestDialog> {
           'Tell ${widget.sellerName} why. Approved refunds are credited to '
           'your GemWorld wallet.',
       confirmLabel: context.tr(CoreL10n.submit),
-      icon: Icons.replay_rounded,
+      icon: PhosphorIconsLight.arrowCounterClockwise,
       canConfirm: reason.isNotEmpty,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -231,7 +232,7 @@ class OrderRefundPanel extends ConsumerWidget {
       title: 'Need a refund?',
       subtitle: 'Available for paid orders until they are out for delivery.',
       trailing: AtelierIconButton(
-        icon: Icons.arrow_outward_rounded,
+        icon: PhosphorIconsLight.arrowUpRight,
         tooltip: context.tr(AccountCommerceL10n.viewRefunds),
         filled: true,
         size: 38,
@@ -247,7 +248,7 @@ class OrderRefundPanel extends ConsumerWidget {
         text:
             'Refunds open once the payment succeeds, and close when the '
             'order is out for delivery.',
-        icon: Icons.schedule_rounded,
+        icon: PhosphorIconsLight.clock,
       );
     }
     final shipmentsAsync = ref.watch(orderShipmentsProvider(order.id));
@@ -262,7 +263,7 @@ class OrderRefundPanel extends ConsumerWidget {
         text:
             'Refunds are no longer available once the order is out for '
             'delivery or delivered.',
-        icon: Icons.local_shipping_outlined,
+        icon: PhosphorIconsLight.truck,
       );
     }
     final targets = _targets;
@@ -352,7 +353,7 @@ class _SellerRefundRow extends StatelessWidget {
         else
           AtelierButton(
             label: 'Request',
-            icon: Icons.replay_rounded,
+            icon: PhosphorIconsLight.arrowCounterClockwise,
             compact: true,
             variant: AtelierButtonVariant.secondary,
             onPressed: busy ? null : onRequest,
@@ -387,7 +388,7 @@ class OrderRejectionPanel extends ConsumerWidget {
           Row(
             children: [
               const AtelierIconBadge(
-                icon: Icons.do_not_disturb_alt_rounded,
+                icon: PhosphorIconsLight.prohibit,
                 tone: AtelierTone.ruby,
                 size: 42,
               ),
@@ -490,7 +491,7 @@ class _RejectedSeller extends ConsumerWidget {
             AtelierNotice(
               text: 'Refunded to your GemWorld wallet.',
               tone: AtelierTone.emerald,
-              icon: Icons.account_balance_wallet_outlined,
+              icon: PhosphorIconsLight.wallet,
               actionLabel: 'View wallet',
               onAction: () => context.switchToRoute(AppRouteNames.buyerWallet),
             )
@@ -503,7 +504,7 @@ class _RejectedSeller extends ConsumerWidget {
                     ? error.message
                     : 'Could not load refund status.',
                 tone: AtelierTone.ruby,
-                icon: Icons.error_outline_rounded,
+                icon: PhosphorIconsLight.warningCircle,
                 actionLabel: 'Retry',
                 onAction: () => ref.invalidate(orderRefundsProvider(order.id)),
               ),
@@ -528,7 +529,9 @@ class _RejectedSeller extends ConsumerWidget {
             ? 'Refund requested — waiting for the seller.'
             : 'Refund approved — the amount is on its way back to you.',
         tone: pending ? AtelierTone.amber : AtelierTone.emerald,
-        icon: pending ? Icons.hourglass_top_rounded : Icons.sync_rounded,
+        icon: pending
+            ? PhosphorIconsLight.hourglassSimpleHigh
+            : PhosphorIconsLight.arrowsClockwise,
         actionLabel: 'View refunds',
         onAction: () => context.switchToRoute(AppRouteNames.buyerRefunds),
       );
@@ -556,7 +559,7 @@ class _RejectedSeller extends ConsumerWidget {
         ],
         AtelierButton(
           label: 'Request refund',
-          icon: Icons.replay_rounded,
+          icon: PhosphorIconsLight.arrowCounterClockwise,
           expand: true,
           loading: mutating,
           onPressed: mutating
@@ -655,7 +658,11 @@ class _OrderFeedbackFormState extends ConsumerState<OrderFeedbackForm> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(Icons.check_circle_rounded, size: 17, color: p.emerald),
+                  Icon(
+                    PhosphorIconsFill.checkCircle,
+                    size: 17,
+                    color: p.emerald,
+                  ),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Column(
@@ -711,7 +718,7 @@ class _OrderFeedbackFormState extends ConsumerState<OrderFeedbackForm> {
             alignment: Alignment.centerRight,
             child: AtelierButton(
               label: 'Send feedback',
-              icon: Icons.send_rounded,
+              icon: PhosphorIconsLight.paperPlaneRight,
               compact: true,
               loading: sending,
               onPressed: sending ? null : _submit,
@@ -754,7 +761,7 @@ class StarRow extends StatelessWidget {
       children: [
         for (var i = 1; i <= 5; i++)
           Icon(
-            i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
+            i <= rating ? PhosphorIconsFill.star : PhosphorIconsLight.star,
             size: size,
             color: i <= rating ? p.gold : p.muted,
           ),
@@ -798,7 +805,9 @@ class StarPicker extends StatelessWidget {
                 duration: Duration(milliseconds: 220 + i * 40),
                 curve: AtelierMotion.settle,
                 child: Icon(
-                  i <= rating ? Icons.star_rounded : Icons.star_outline_rounded,
+                  i <= rating
+                      ? PhosphorIconsFill.star
+                      : PhosphorIconsLight.star,
                   size: size,
                   color: i <= rating ? p.gold : p.muted,
                 ),

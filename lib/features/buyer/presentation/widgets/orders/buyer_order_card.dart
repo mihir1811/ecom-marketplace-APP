@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../seller/presentation/atelier/atelier_components.dart';
@@ -20,12 +21,12 @@ AtelierTone buyerStageTone(BuyerOrderStage stage) => switch (stage) {
 };
 
 IconData buyerStageIcon(BuyerOrderStage stage) => switch (stage) {
-  BuyerOrderStage.paymentPending => Icons.schedule_rounded,
-  BuyerOrderStage.awaitingSeller => Icons.hourglass_top_rounded,
-  BuyerOrderStage.confirmed => Icons.check_circle_rounded,
-  BuyerOrderStage.refunded => Icons.replay_rounded,
-  BuyerOrderStage.issue => Icons.error_outline_rounded,
-  BuyerOrderStage.other => Icons.info_outline_rounded,
+  BuyerOrderStage.paymentPending => PhosphorIconsLight.clock,
+  BuyerOrderStage.awaitingSeller => PhosphorIconsLight.hourglassSimpleHigh,
+  BuyerOrderStage.confirmed => PhosphorIconsFill.checkCircle,
+  BuyerOrderStage.refunded => PhosphorIconsLight.arrowCounterClockwise,
+  BuyerOrderStage.issue => PhosphorIconsLight.warningCircle,
+  BuyerOrderStage.other => PhosphorIconsLight.info,
 };
 
 /// One order in the buyer list: piece, seller, value, status and the
@@ -162,7 +163,7 @@ class BuyerOrderCard extends StatelessWidget {
                           const AtelierPill(
                             label: 'Purchased in live auction',
                             tone: AtelierTone.gold,
-                            icon: Icons.live_tv_rounded,
+                            icon: PhosphorIconsFill.television,
                             dense: true,
                           ),
                         ],
@@ -179,7 +180,7 @@ class BuyerOrderCard extends StatelessWidget {
                             ),
                             const SizedBox(width: 4),
                             Icon(
-                              Icons.arrow_forward_rounded,
+                              PhosphorIconsLight.arrowRight,
                               size: 13,
                               color: p.gold,
                             ),

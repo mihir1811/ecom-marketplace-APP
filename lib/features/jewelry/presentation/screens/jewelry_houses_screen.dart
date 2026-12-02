@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -98,7 +99,7 @@ class _JewelryHousesScreenState extends ConsumerState<JewelryHousesScreen> {
                     child: Row(
                       children: [
                         LuxeIconButton(
-                          icon: Icons.arrow_back_rounded,
+                          icon: PhosphorIconsLight.arrowLeft,
                           tooltip: MaterialLocalizations.of(
                             context,
                           ).backButtonTooltip,
@@ -134,7 +135,7 @@ class _JewelryHousesScreenState extends ConsumerState<JewelryHousesScreen> {
                       loading: () => const _ListSkeleton(),
                       error: (error, _) => _scrollable(
                         JewelryStageMessage(
-                          icon: Icons.cloud_off_rounded,
+                          icon: PhosphorIconsLight.cloudSlash,
                           title: context.tr(CatalogFlowL10n.errorTitle),
                           message: error is Failure
                               ? error.message
@@ -146,7 +147,7 @@ class _JewelryHousesScreenState extends ConsumerState<JewelryHousesScreen> {
                       data: (all) => all.isEmpty
                           ? _scrollable(
                               JewelryStageMessage(
-                                icon: Icons.storefront_outlined,
+                                icon: PhosphorIconsLight.storefront,
                                 title: context.tr(JewelryFlowL10n.housesEmpty),
                                 message: context.tr(
                                   JewelryFlowL10n.housesEmptyBody,
@@ -238,7 +239,7 @@ class _JewelryHousesScreenState extends ConsumerState<JewelryHousesScreen> {
                     if (filtering)
                       JewelryStageChip(
                         label: context.tr(CatalogL10n.clearAll),
-                        icon: Icons.close_rounded,
+                        icon: PhosphorIconsLight.x,
                         selected: false,
                         onTap: _clearFilters,
                       ),
@@ -253,7 +254,7 @@ class _JewelryHousesScreenState extends ConsumerState<JewelryHousesScreen> {
                       for (final city in cities)
                         JewelryStageChip(
                           label: city,
-                          icon: Icons.place_outlined,
+                          icon: PhosphorIconsLight.mapPin,
                           selected: _city == city,
                           onTap: () => setState(
                             () => _city = _city == city ? null : city,
@@ -269,7 +270,7 @@ class _JewelryHousesScreenState extends ConsumerState<JewelryHousesScreen> {
         if (visible.isEmpty)
           SliverToBoxAdapter(
             child: JewelryStageMessage(
-              icon: Icons.filter_alt_off_outlined,
+              icon: PhosphorIconsLight.funnelX,
               title: context.tr(JewelryFlowL10n.housesNoMatch),
               actionLabel: context.tr(CatalogL10n.clearAll),
               onAction: _clearFilters,

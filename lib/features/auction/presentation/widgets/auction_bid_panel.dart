@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../../../core/utils/app_currency.dart';
@@ -103,8 +104,8 @@ class AuctionBidPanel extends StatelessWidget {
                 children: [
                   Icon(
                     a.isUpcoming
-                        ? Icons.schedule_rounded
-                        : Icons.timer_outlined,
+                        ? PhosphorIconsLight.clock
+                        : PhosphorIconsLight.timer,
                     size: 20,
                     color: p.accent,
                   ),
@@ -142,26 +143,26 @@ class AuctionBidPanel extends StatelessWidget {
             runSpacing: 6,
             children: [
               if (a.isReserveMet)
-                pill('Reserve met', p.positive, Icons.check_circle_outline)
+                pill('Reserve met', p.positive, PhosphorIconsLight.checkCircle)
               else
-                pill('Reserve not met', p.caution, Icons.info_outline_rounded),
+                pill('Reserve not met', p.caution, PhosphorIconsLight.info),
               if (a.myHighestBid != null)
                 pill(
                   'Your bid ${auctionBidAmount(a.myHighestBid!)}',
                   p.accent,
-                  Icons.person_outline_rounded,
+                  PhosphorIconsLight.user,
                 ),
               if (auctionOutcomeLabel(a.userOutcome) != null)
                 pill(
                   auctionOutcomeLabel(a.userOutcome)!,
                   p.accent,
-                  Icons.emoji_events_outlined,
+                  PhosphorIconsLight.trophy,
                 ),
               if (a.catalogPrice != null && a.catalogPrice! > 0)
                 pill(
                   'Catalogue ${auctionBidAmount(a.catalogPrice!)}',
                   p.inkMuted,
-                  Icons.sell_outlined,
+                  PhosphorIconsLight.tag,
                 ),
             ],
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -116,7 +117,7 @@ class _BuyerOrderDetailScreenState
             Center(
               child: AtelierButton(
                 label: context.tr(AccountCommerceL10n.backToOrders),
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 variant: AtelierButtonVariant.ghost,
                 compact: true,
                 onPressed: () =>

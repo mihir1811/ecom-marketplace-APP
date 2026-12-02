@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../../../core/utils/format_catalog_price.dart';
@@ -33,7 +34,9 @@ Widget _thumb(BuildContext context, Watch w) {
   final url = w.renderableImageUrl;
   final fallback = ColoredBox(
     color: p.surfaceRaised,
-    child: Center(child: Icon(Icons.watch_outlined, size: 46, color: p.accent)),
+    child: Center(
+      child: Icon(PhosphorIconsLight.watch, size: 46, color: p.accent),
+    ),
   );
   return CatalogCardImagePager(
     imageUrls: url == null ? const [] : [url],

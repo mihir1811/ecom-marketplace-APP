@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -153,8 +154,8 @@ class _HomeSearchResultsListState extends ConsumerState<HomeSearchResultsList> {
                   children: [
                     Icon(
                       meta.isApproximate
-                          ? Icons.auto_awesome_outlined
-                          : Icons.spellcheck_rounded,
+                          ? PhosphorIconsLight.textAa
+                          : PhosphorIconsLight.textAa,
                       size: 18,
                       color: AppColors.bronze,
                     ),
@@ -309,7 +310,7 @@ class _Thumb extends StatelessWidget {
       return ColoredBox(
         color: AppColors.surface(context),
         child: Icon(
-          Icons.image_outlined,
+          PhosphorIconsLight.image,
           color: AppColors.textMuted(context),
           size: 22,
         ),
@@ -322,7 +323,7 @@ class _Thumb extends StatelessWidget {
       error: ColoredBox(
         color: AppColors.surface(context),
         child: Icon(
-          Icons.broken_image_outlined,
+          PhosphorIconsLight.imageBroken,
           color: AppColors.textMuted(context),
           size: 22,
         ),

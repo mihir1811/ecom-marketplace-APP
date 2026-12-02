@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -71,14 +72,14 @@ class _DiamondProjectStatsScreenState
         scrollOffset: _offset,
         actions: [
           LuxeIconButton(
-            icon: Icons.folder_open_outlined,
+            icon: PhosphorIconsLight.folderOpen,
             tooltip: context.tr(CatalogL10n.savedStatistics),
             size: 40,
             onPressed: () => context.push(AppRouteNames.savedDiamondProjects),
           ),
           const SizedBox(width: 6),
           LuxeIconButton(
-            icon: Icons.bookmark_add_outlined,
+            icon: PhosphorIconsLight.bookmarkSimple,
             tooltip: context.tr(CatalogL10n.saveNow),
             size: 40,
             loading: saving,
@@ -87,7 +88,7 @@ class _DiamondProjectStatsScreenState
           const SizedBox(width: 4),
           PopupMenuButton<String>(
             tooltip: context.tr(CatalogL10n.projectActions),
-            icon: Icon(Icons.more_vert_rounded, color: p.ink),
+            icon: Icon(PhosphorIconsLight.dotsThreeVertical, color: p.ink),
             onSelected: (value) {
               switch (value) {
                 case 'saved':
@@ -119,7 +120,7 @@ class _DiamondProjectStatsScreenState
         child: selection.isEmpty
             ? LuxeStateView(
                 key: const ValueKey('empty'),
-                icon: Icons.analytics_outlined,
+                icon: PhosphorIconsLight.chartBar,
                 title: context.tr(CatalogL10n.noDiamondsSelected),
                 message: context.tr(CatalogL10n.selectPageHelp),
                 actionLabel: context.tr(CatalogL10n.backToListings),

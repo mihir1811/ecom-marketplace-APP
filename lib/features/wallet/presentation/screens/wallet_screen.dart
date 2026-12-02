@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -89,15 +90,15 @@ class _WalletBodyState extends ConsumerState<WalletScreen> {
                 label: seller ? 'Business wallet' : 'Private wallet',
                 actions: [
                   WalletCardAction(
-                    icon: Icons.add_rounded,
+                    icon: PhosphorIconsLight.plus,
                     label: 'Add funds',
                     primary: true,
                     onTap: () => WalletTopUpSheet.show(context),
                   ),
                   WalletCardAction(
                     icon: seller
-                        ? Icons.receipt_long_outlined
-                        : Icons.replay_rounded,
+                        ? PhosphorIconsLight.receipt
+                        : PhosphorIconsLight.arrowCounterClockwise,
                     label: context.tr(
                       seller
                           ? RemainingL10n.orders

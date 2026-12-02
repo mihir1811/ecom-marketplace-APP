@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -346,7 +347,11 @@ class _TextLink extends StatelessWidget {
               ).copyWith(fontWeight: FontWeight.w600),
             ),
             const SizedBox(width: 6),
-            const Icon(Icons.arrow_forward, size: 14, color: _InfoFace.ink),
+            const Icon(
+              PhosphorIconsLight.arrowRight,
+              size: 14,
+              color: _InfoFace.ink,
+            ),
           ],
         ),
       ),

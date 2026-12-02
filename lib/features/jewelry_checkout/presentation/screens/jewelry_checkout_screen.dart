@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -488,7 +489,7 @@ class _JewelryCheckoutScreenState extends ConsumerState<JewelryCheckoutScreen> {
                   }),
             expand: true,
             variant: LuxeButtonVariant.accent,
-            icon: Icons.lock_outline_rounded,
+            icon: PhosphorIconsLight.lockSimple,
             loading: busy,
             onPressed: ready && !busy ? _pay : null,
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -146,7 +147,7 @@ class _BullionsFilterDrawerState extends ConsumerState<BullionsFilterDrawer>
 
     final (icon, child) = switch (s) {
       BullionsFilterSection.formWeight => (
-        Icons.view_in_ar_outlined,
+        PhosphorIconsLight.cube,
         _stack([
           _chips(
             context,
@@ -173,7 +174,7 @@ class _BullionsFilterDrawerState extends ConsumerState<BullionsFilterDrawer>
         ]),
       ),
       BullionsFilterSection.price => (
-        Icons.payments_outlined,
+        PhosphorIconsLight.money,
         range(
           min: d.priceMin,
           max: d.priceMax,
@@ -184,7 +185,7 @@ class _BullionsFilterDrawerState extends ConsumerState<BullionsFilterDrawer>
         ),
       ),
       BullionsFilterSection.quantity => (
-        Icons.inventory_2_outlined,
+        PhosphorIconsLight.package,
         range(
           min: d.quantityMin,
           max: d.quantityMax,
@@ -194,7 +195,7 @@ class _BullionsFilterDrawerState extends ConsumerState<BullionsFilterDrawer>
         ),
       ),
       BullionsFilterSection.provenance => (
-        Icons.verified_outlined,
+        PhosphorIconsLight.sealCheck,
         _stack([
           _chips(
             context,
@@ -220,7 +221,7 @@ class _BullionsFilterDrawerState extends ConsumerState<BullionsFilterDrawer>
         ]),
       ),
       BullionsFilterSection.listing => (
-        Icons.tune_rounded,
+        PhosphorIconsLight.slidersHorizontal,
         Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -239,7 +240,7 @@ class _BullionsFilterDrawerState extends ConsumerState<BullionsFilterDrawer>
         ),
       ),
       BullionsFilterSection.dimensions => (
-        Icons.straighten_rounded,
+        PhosphorIconsLight.ruler,
         _stack([
           range(
             title: context.tr(CatalogL10n.length),

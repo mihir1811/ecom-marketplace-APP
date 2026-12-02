@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/account_access.dart';
 import '../../../../core/error/failure.dart';
@@ -334,7 +335,7 @@ class CartCheckoutBar extends ConsumerWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                Icons.lock_outline_rounded,
+                                PhosphorIconsLight.lockSimple,
                                 size: 13,
                                 color: p.positive,
                               ),
@@ -366,13 +367,13 @@ class CartCheckoutBar extends ConsumerWidget {
                       expand: true,
                       loading: busy,
                       icon: !m.hasAddress
-                          ? Icons.add_location_alt_outlined
+                          ? PhosphorIconsLight.mapPinPlus
                           : (m.hasUnavailable
-                                ? Icons.error_outline_rounded
+                                ? PhosphorIconsLight.warningCircle
                                 : null),
                       trailingIcon: blocked
                           ? null
-                          : Icons.arrow_forward_rounded,
+                          : PhosphorIconsLight.arrowRight,
                       onPressed: busy ? null : onPressed,
                     ),
                   ],
@@ -400,7 +401,7 @@ class CartPaymentOptions extends ConsumerWidget {
 
     return CartSectionCard(
       title: context.tr(ExperienceL10n.cartPaymentOptions),
-      icon: Icons.tune_rounded,
+      icon: PhosphorIconsLight.slidersHorizontal,
       padding: const EdgeInsets.fromLTRB(12, 12, 8, 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -414,7 +415,7 @@ class CartPaymentOptions extends ConsumerWidget {
                   : 'Adds verification commission to the total',
               value: verificationOn,
               enabled: !m.busy,
-              icon: Icons.verified_outlined,
+              icon: PhosphorIconsLight.sealCheck,
               onChanged: (v) => ref
                   .read(paymentCheckoutProvider.notifier)
                   .setWantGemworldVerification(v),
@@ -674,7 +675,7 @@ class _WalletPayOption extends StatelessWidget {
       subtitle: subtitle,
       value: useWallet,
       enabled: enabled,
-      icon: Icons.account_balance_wallet_outlined,
+      icon: PhosphorIconsLight.wallet,
       onChanged: onChanged,
       onSubtitleTap: hasError && !busy ? onRetryWallet : null,
     );
@@ -730,7 +731,7 @@ class _PointsPayOption extends StatelessWidget {
       subtitle: subtitle,
       value: usePoints && !locked,
       enabled: !busy && !locked,
-      icon: Icons.auto_awesome_outlined,
+      icon: PhosphorIconsLight.coins,
       onChanged: onChanged,
     );
   }

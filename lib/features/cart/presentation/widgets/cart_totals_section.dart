@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -94,7 +95,7 @@ class CartTotalsSection extends ConsumerWidget {
 
     return CartSectionCard(
       title: context.tr(AccountCommerceL10n.orderSummary),
-      icon: Icons.receipt_long_outlined,
+      icon: PhosphorIconsLight.receipt,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -295,7 +296,7 @@ class CartTotalsSection extends ConsumerWidget {
               ),
               child: Row(
                 children: [
-                  Icon(Icons.auto_awesome_outlined, size: 15, color: p.accent),
+                  Icon(PhosphorIconsLight.coins, size: 15, color: p.accent),
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(

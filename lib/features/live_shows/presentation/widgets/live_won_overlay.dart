@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../domain/live_format.dart';
 import '../../domain/models/live_show_models.dart';
@@ -108,7 +109,7 @@ class LiveWonOverlay extends StatelessWidget {
             child: LiveButton(
               key: ValueKey(hasOrder),
               label: hasOrder ? 'View order' : 'Creating your order…',
-              icon: hasOrder ? Icons.receipt_long_outlined : null,
+              icon: hasOrder ? PhosphorIconsLight.receipt : null,
               busy: !hasOrder,
               onTap: hasOrder ? () => onViewOrder(orderId!) : null,
             ),

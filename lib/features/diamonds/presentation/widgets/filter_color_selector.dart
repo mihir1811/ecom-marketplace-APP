@@ -8,6 +8,7 @@ import '../../../../core/theme/app_typography.dart';
 import '../../../../core/theme/app_shadows.dart';
 import 'package:gemworld/core/widgets/filters/filter_group_card.dart';
 import 'package:gemworld/core/widgets/filters/filter_section_divider.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import '../../application/diamond_search_provider.dart';
 import '../../domain/models/diamond_catalog_type.dart';
 import '../../domain/models/diamond_filter_state.dart';
@@ -253,8 +254,8 @@ class _ColorTabsSelectorState extends ConsumerState<ColorTabsSelector> {
                     },
                     icon: Icon(
                       _isStandardExpanded
-                          ? Icons.keyboard_arrow_up
-                          : Icons.keyboard_arrow_down,
+                          ? PhosphorIconsLight.caretUp
+                          : PhosphorIconsLight.caretDown,
                       color: AppColors.bronze,
                       size: 18,
                     ),
@@ -374,8 +375,8 @@ class _ColorTabsSelectorState extends ConsumerState<ColorTabsSelector> {
                 },
                 icon: Icon(
                   _isOvertonesExpanded
-                      ? Icons.keyboard_arrow_up
-                      : Icons.keyboard_arrow_down,
+                      ? PhosphorIconsLight.caretUp
+                      : PhosphorIconsLight.caretDown,
                   color: AppColors.bronze,
                   size: 18,
                 ),
@@ -565,7 +566,7 @@ class FancyColorDiamondButton extends StatelessWidget {
                             ),
                           ),
                           child: Icon(
-                            Icons.check_rounded,
+                            PhosphorIconsLight.check,
                             size: 11,
                             color: AppColors.warmWhite,
                           ),

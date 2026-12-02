@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../features/cart/application/cart_provider.dart';
 import '../../../../features/chat/application/chat_providers.dart';
@@ -79,9 +80,7 @@ List<ResolvedTopBarAction> resolveTopBarActions(
           ResolvedTopBarAction(
             action: action,
             // Outlined at rest, solid on its own screen (same for all below).
-            icon: on(route)
-                ? Icons.notifications_rounded
-                : Icons.notifications_none_rounded,
+            icon: on(route) ? PhosphorIconsFill.bell : PhosphorIconsLight.bell,
             tooltip: context.tr(NavL10n.notifications),
             badge: unread,
             active: on(route),
@@ -93,8 +92,8 @@ List<ResolvedTopBarAction> resolveTopBarActions(
           ResolvedTopBarAction(
             action: action,
             icon: on(AppRouteNames.cart)
-                ? Icons.shopping_cart_rounded
-                : Icons.shopping_cart_outlined,
+                ? PhosphorIconsFill.shoppingCartSimple
+                : PhosphorIconsLight.shoppingCartSimple,
             tooltip: context.tr(CoreL10n.cart),
             badge: ref.watch(cartItemCountProvider),
             active: on(AppRouteNames.cart),
@@ -106,8 +105,8 @@ List<ResolvedTopBarAction> resolveTopBarActions(
           ResolvedTopBarAction(
             action: action,
             icon: on(AppRouteNames.jewelryBag)
-                ? Icons.shopping_bag_rounded
-                : Icons.shopping_bag_outlined,
+                ? PhosphorIconsFill.handbag
+                : PhosphorIconsLight.handbag,
             tooltip: context.tr(JewelryMarketL10n.bagTitle),
             badge: ref.watch(jewelryBagCountProvider),
             active: on(AppRouteNames.jewelryBag),
@@ -123,8 +122,8 @@ List<ResolvedTopBarAction> resolveTopBarActions(
           ResolvedTopBarAction(
             action: action,
             icon: on(route)
-                ? Icons.receipt_long_rounded
-                : Icons.receipt_long_outlined,
+                ? PhosphorIconsFill.receipt
+                : PhosphorIconsLight.receipt,
             tooltip: context.tr(RemainingL10n.orders),
             badge: seller
                 ? ref.watch(sellerPendingOrdersProvider).asData?.value.total ??
@@ -140,8 +139,8 @@ List<ResolvedTopBarAction> resolveTopBarActions(
           ResolvedTopBarAction(
             action: action,
             icon: on(AppRouteNames.sellerChat)
-                ? Icons.chat_bubble_rounded
-                : Icons.chat_bubble_outline_rounded,
+                ? PhosphorIconsFill.chatCircle
+                : PhosphorIconsLight.chatCircle,
             tooltip: context.tr(CoreL10n.messages),
             dot: ref.watch(chatHasUnreadProvider),
             active: on(AppRouteNames.sellerChat),
@@ -202,7 +201,7 @@ class TopBarActions extends ConsumerWidget {
       if (search)
         _button(
           context,
-          icon: Icons.search_rounded,
+          icon: PhosphorIconsLight.magnifyingGlass,
           tooltip: context.tr(HomeL10n.searchPrefix),
           onPressed: () => showHomeSearch(context),
         ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../l10n/app_localizations.dart';
 import '../../../router/route_names.dart';
@@ -50,22 +51,22 @@ abstract final class AppBottomNav {
       tab: AppBottomNavTab.home,
       route: AppRouteNames.home,
       labelKey: NavL10n.home,
-      icon: Icons.home_outlined,
-      selectedIcon: Icons.home_rounded,
+      icon: PhosphorIconsLight.house,
+      selectedIcon: PhosphorIconsFill.house,
     ),
     AppBottomNavDestination(
       tab: AppBottomNavTab.wishlist,
       route: AppRouteNames.buyerWishlist,
       labelKey: HomeL10n.wishlist,
-      icon: Icons.favorite_border_rounded,
-      selectedIcon: Icons.favorite_rounded,
+      icon: PhosphorIconsLight.heart,
+      selectedIcon: PhosphorIconsFill.heart,
     ),
     AppBottomNavDestination(
       tab: AppBottomNavTab.profile,
       route: AppRouteNames.buyerProfile,
       labelKey: RemainingL10n.profile,
-      icon: Icons.person_outline_rounded,
-      selectedIcon: Icons.person_rounded,
+      icon: PhosphorIconsLight.user,
+      selectedIcon: PhosphorIconsFill.user,
     ),
   ];
 
@@ -102,9 +103,11 @@ abstract final class AppBottomNav {
     bool selected = false,
   }) => switch (action) {
     AppBottomNavAction.agent =>
-      selected ? Icons.auto_awesome_rounded : Icons.auto_awesome_outlined,
+      selected ? PhosphorIconsFill.sparkle : PhosphorIconsLight.sparkle,
     AppBottomNavAction.categories =>
-      selected ? Icons.grid_view_rounded : Icons.grid_view_outlined,
+      selected
+          ? PhosphorIconsLight.squaresFour
+          : PhosphorIconsLight.squaresFour,
   };
 
   /// Maps a position along the bar (0 = centre of the first slot) onto tab

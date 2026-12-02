@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../refunds/domain/models/refund_request.dart';
 import '../../domain/models/seller_order.dart';
@@ -135,7 +136,11 @@ class SellerOrderSummaryCard extends StatelessWidget {
                     ),
                     child: Row(
                       children: [
-                        Icon(Icons.diamond_outlined, size: 15, color: p.gold),
+                        Icon(
+                          PhosphorIconsLight.diamond,
+                          size: 15,
+                          color: p.gold,
+                        ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -161,12 +166,12 @@ class SellerOrderSummaryCard extends StatelessWidget {
                       SellerOrderStatusBadge(order: order),
                       if ((order.paymentStatus ?? '').isNotEmpty)
                         SellerOrderTag(
-                          icon: Icons.payments_outlined,
+                          icon: PhosphorIconsLight.money,
                           text: _humanize(order.paymentStatus!),
                         ),
                       if (latestRefund != null)
                         SellerOrderTag(
-                          icon: Icons.replay_rounded,
+                          icon: PhosphorIconsLight.arrowCounterClockwise,
                           text:
                               'Refund ${latestRefund!.status.label.toLowerCase()}',
                           tone: switch (latestRefund!.status) {
@@ -186,7 +191,7 @@ class SellerOrderSummaryCard extends StatelessWidget {
                       child: Row(
                         children: [
                           Icon(
-                            Icons.local_shipping_outlined,
+                            PhosphorIconsLight.truck,
                             size: 17,
                             color: p.gold,
                           ),
@@ -197,7 +202,7 @@ class SellerOrderSummaryCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Icon(
-                            Icons.arrow_forward_rounded,
+                            PhosphorIconsLight.arrowRight,
                             size: 15,
                             color: p.gold,
                           ),

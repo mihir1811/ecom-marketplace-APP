@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -836,7 +837,7 @@ class _SheetPageState extends ConsumerState<_SheetPage> {
                               offset: _offset,
                               solidAfter: 260,
                               actions: s.headerActions,
-                              leadingIcon: Icons.keyboard_arrow_down_rounded,
+                              leadingIcon: PhosphorIconsLight.caretDown,
                             ),
                           );
                         },

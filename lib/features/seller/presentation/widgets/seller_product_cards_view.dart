@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/utils/app_currency.dart';
@@ -115,17 +116,17 @@ class _ProductCard extends StatelessWidget {
         AtelierOption(
           value: _CardAction.quickView,
           label: context.tr(RemainingL10n.quickView),
-          icon: Icons.visibility_outlined,
+          icon: PhosphorIconsLight.eye,
         ),
         AtelierOption(
           value: _CardAction.edit,
           label: context.tr(RemainingL10n.editProduct),
-          icon: Icons.edit_outlined,
+          icon: PhosphorIconsLight.pencilSimple,
         ),
         AtelierOption(
           value: _CardAction.delete,
           label: context.tr(RemainingL10n.deleteProduct),
-          icon: Icons.delete_outline_rounded,
+          icon: PhosphorIconsLight.trash,
           destructive: true,
         ),
       ],
@@ -176,7 +177,7 @@ class _ProductCard extends StatelessWidget {
                     top: 6,
                     right: 6,
                     child: AtelierIconButton(
-                      icon: Icons.more_horiz_rounded,
+                      icon: PhosphorIconsLight.dotsThree,
                       tooltip: context.tr(RemainingL10n.actions),
                       size: 36,
                       filled: true,
@@ -195,7 +196,7 @@ class _ProductCard extends StatelessWidget {
                           AtelierPill(
                             label: context.tr(RemainingL10n.onAuction),
                             tone: AtelierTone.sapphire,
-                            icon: Icons.gavel_rounded,
+                            icon: PhosphorIconsLight.gavel,
                             filled: true,
                             dense: true,
                           ),
@@ -302,7 +303,7 @@ class _MissingImage extends StatelessWidget {
     final p = context.atelier;
     return Center(
       child: Icon(
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         size: 38,
         color: p.gold.withValues(alpha: 0.45),
       ),
@@ -491,7 +492,7 @@ Future<void> showSellerProductQuickView(
                 Expanded(
                   child: AtelierButton(
                     label: sheetContext.tr(RemainingL10n.delete),
-                    icon: Icons.delete_outline_rounded,
+                    icon: PhosphorIconsLight.trash,
                     variant: AtelierButtonVariant.danger,
                     onPressed: () {
                       Navigator.of(sheetContext).pop();
@@ -504,7 +505,7 @@ Future<void> showSellerProductQuickView(
                 Expanded(
                   child: AtelierButton(
                     label: sheetContext.tr(RemainingL10n.editProduct),
-                    icon: Icons.edit_outlined,
+                    icon: PhosphorIconsLight.pencilSimple,
                     onPressed: () {
                       Navigator.of(sheetContext).pop();
                       onEdit();

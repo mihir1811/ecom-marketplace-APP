@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -30,11 +31,11 @@ enum _Reply {
 }
 
 IconData _categoryIcon(InquiryCategory c) => switch (c) {
-  InquiryCategory.diamond => Icons.diamond_outlined,
-  InquiryCategory.gemstone => Icons.auto_awesome_outlined,
-  InquiryCategory.bullion => Icons.toll_outlined,
-  InquiryCategory.watch => Icons.watch_outlined,
-  InquiryCategory.jewelry => Icons.workspace_premium_outlined,
+  InquiryCategory.diamond => PhosphorIconsLight.diamond,
+  InquiryCategory.gemstone => PhosphorIconsLight.hexagon,
+  InquiryCategory.bullion => PhosphorIconsLight.coins,
+  InquiryCategory.watch => PhosphorIconsLight.watch,
+  InquiryCategory.jewelry => PhosphorIconsLight.medal,
 };
 
 /// Buyer inquiries: requests sent to the Gemworld team, per category, with
@@ -223,7 +224,7 @@ class _BuyerInquiriesScreenState extends ConsumerState<BuyerInquiriesScreen> {
               'Ask for a stone, piece or price you cannot find and our team '
               'will get back to you.',
           actionLabel: context.tr(AccountCommerceL10n.newInquiry),
-          actionIcon: Icons.add_rounded,
+          actionIcon: PhosphorIconsLight.plus,
           onAction: _newInquiry,
         ),
       );
@@ -231,7 +232,7 @@ class _BuyerInquiriesScreenState extends ConsumerState<BuyerInquiriesScreen> {
     if (visible.isEmpty) {
       return SliverToBoxAdapter(
         child: AtelierEmptyState(
-          icon: Icons.filter_alt_off_outlined,
+          icon: PhosphorIconsLight.funnelX,
           title: 'No matches',
           message: 'No inquiries match your search.',
           actionLabel: 'Clear filters',
@@ -328,8 +329,8 @@ class _InquiryCard extends StatelessWidget {
                     label: replied ? 'Replied' : 'Awaiting reply',
                     tone: tone,
                     icon: replied
-                        ? Icons.check_circle_rounded
-                        : Icons.hourglass_top_rounded,
+                        ? PhosphorIconsFill.checkCircle
+                        : PhosphorIconsLight.hourglassSimpleHigh,
                   ),
                 ],
               ),
@@ -348,7 +349,7 @@ class _InquiryCard extends StatelessWidget {
                     style: AtelierType.title(p.gold, size: 13),
                   ),
                   const SizedBox(width: 4),
-                  Icon(Icons.arrow_forward_rounded, size: 16, color: p.gold),
+                  Icon(PhosphorIconsLight.arrowRight, size: 16, color: p.gold),
                 ],
               ),
             ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -163,19 +164,19 @@ class _SellerSpotlightDetailScreenState
             AtelierStatTile(
               label: 'Views',
               value: '${ad.views}',
-              icon: Icons.visibility_outlined,
+              icon: PhosphorIconsLight.eye,
               dense: true,
             ),
             AtelierStatTile(
               label: 'Clicks',
               value: '${ad.clicks}',
-              icon: Icons.ads_click_rounded,
+              icon: PhosphorIconsLight.cursorClick,
               dense: true,
             ),
             AtelierStatTile(
               label: 'CTR',
               value: ctr == null ? '—' : '${ctr.toStringAsFixed(1)}%',
-              icon: Icons.percent_rounded,
+              icon: PhosphorIconsLight.percent,
               tone: AtelierTone.emerald,
               dense: true,
             ),
@@ -277,7 +278,7 @@ class _SellerSpotlightDetailScreenState
         const SizedBox(height: AtelierSpace.s24),
         AtelierButton(
           label: 'Cancel ad',
-          icon: Icons.close_rounded,
+          icon: PhosphorIconsLight.x,
           variant: AtelierButtonVariant.danger,
           expand: true,
           loading: _cancelling,
@@ -324,7 +325,9 @@ class _SellerSpotlightDetailScreenState
         AtelierNotice(
           text: 'GemWorld: $note',
           tone: bad ? AtelierTone.ruby : AtelierTone.neutral,
-          icon: bad ? Icons.report_gmailerrorred_rounded : Icons.info_outline,
+          icon: bad
+              ? PhosphorIconsLight.warningOctagon
+              : PhosphorIconsLight.info,
         ),
       ],
     ];

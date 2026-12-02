@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/widgets/app_network_image.dart';
 import '../../../../diamonds/presentation/widgets/diamond_svg_data.dart';
@@ -239,8 +240,8 @@ class VitrinePieceImage extends StatelessWidget {
           ? renderShapeSvg(shape, size: glyphSize, color: v.gold)
           : Icon(
               item.category == CompareCategory.watch
-                  ? Icons.watch_outlined
-                  : Icons.diamond_outlined,
+                  ? PhosphorIconsLight.watch
+                  : PhosphorIconsLight.diamond,
               size: glyphSize,
               color: v.gold,
             ),

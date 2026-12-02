@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -33,11 +34,11 @@ WalletTxnKind walletTxnKind(WalletTransaction t) {
 }
 
 IconData walletTxnIcon(WalletTxnKind kind) => switch (kind) {
-  WalletTxnKind.topUp => Icons.add_rounded,
-  WalletTxnKind.refund => Icons.replay_rounded,
-  WalletTxnKind.payment => Icons.shopping_bag_outlined,
-  WalletTxnKind.otherIn => Icons.south_west_rounded,
-  WalletTxnKind.otherOut => Icons.north_east_rounded,
+  WalletTxnKind.topUp => PhosphorIconsLight.plus,
+  WalletTxnKind.refund => PhosphorIconsLight.arrowCounterClockwise,
+  WalletTxnKind.payment => PhosphorIconsLight.handbag,
+  WalletTxnKind.otherIn => PhosphorIconsLight.arrowDownLeft,
+  WalletTxnKind.otherOut => PhosphorIconsLight.arrowUpRight,
 };
 
 String _time(DateTime? date) {
@@ -73,18 +74,23 @@ class WalletFlow extends StatelessWidget {
     }
     final total = added + refunds + spent;
     final parts = [
-      (label: 'Added', value: added, color: p.gold, icon: Icons.add_rounded),
+      (
+        label: 'Added',
+        value: added,
+        color: p.gold,
+        icon: PhosphorIconsLight.plus,
+      ),
       (
         label: 'Refunds in',
         value: refunds,
         color: p.emerald,
-        icon: Icons.replay_rounded,
+        icon: PhosphorIconsLight.arrowCounterClockwise,
       ),
       (
         label: 'Spent',
         value: spent,
         color: p.inkSoft,
-        icon: Icons.shopping_bag_outlined,
+        icon: PhosphorIconsLight.handbag,
       ),
     ];
 
@@ -240,7 +246,7 @@ class WalletLedger extends StatelessWidget {
     } else if (visible.isEmpty) {
       body = AtelierEmptyState(
         compact: true,
-        icon: Icons.receipt_long_outlined,
+        icon: PhosphorIconsLight.receipt,
         title: txns.items.isEmpty ? 'No activity yet' : 'Nothing to show',
         message: txns.items.isEmpty
             ? context.tr(RemainingL10n.noWalletTransactions)
@@ -304,13 +310,13 @@ class WalletLedger extends StatelessWidget {
             AtelierSegment(
               value: WalletLedgerFilter.credits,
               label: 'Money in',
-              icon: Icons.south_west_rounded,
+              icon: PhosphorIconsLight.arrowDownLeft,
               count: credits,
             ),
             AtelierSegment(
               value: WalletLedgerFilter.debits,
               label: 'Money out',
-              icon: Icons.north_east_rounded,
+              icon: PhosphorIconsLight.arrowUpRight,
               count: txns.items.length - credits,
             ),
           ],
@@ -509,7 +515,7 @@ Future<void> showWalletTransactionSheet(
                         ),
                       ),
                       AtelierIconButton(
-                        icon: Icons.copy_rounded,
+                        icon: PhosphorIconsLight.copy,
                         tooltip: 'Copy ${refs[i].$1}',
                         size: 34,
                         onPressed: () async {
@@ -531,7 +537,7 @@ Future<void> showWalletTransactionSheet(
             const SizedBox(height: 8),
             AtelierButton(
               label: 'Open order ${maisonShortId(orderId)}',
-              icon: Icons.local_mall_outlined,
+              icon: PhosphorIconsLight.handbag,
               variant: AtelierButtonVariant.secondary,
               expand: true,
               onPressed: () {

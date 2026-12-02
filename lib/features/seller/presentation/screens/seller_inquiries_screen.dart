@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -15,11 +16,11 @@ import '../atelier/atelier_theme.dart';
 enum _ReplyFilter { all, replied, awaiting }
 
 IconData _iconFor(InquiryCategory c) => switch (c) {
-  InquiryCategory.diamond => Icons.diamond_outlined,
-  InquiryCategory.gemstone => Icons.auto_awesome_outlined,
-  InquiryCategory.bullion => Icons.monetization_on_outlined,
-  InquiryCategory.watch => Icons.watch_outlined,
-  InquiryCategory.jewelry => Icons.workspace_premium_outlined,
+  InquiryCategory.diamond => PhosphorIconsLight.diamond,
+  InquiryCategory.gemstone => PhosphorIconsLight.hexagon,
+  InquiryCategory.bullion => PhosphorIconsLight.coin,
+  InquiryCategory.watch => PhosphorIconsLight.watch,
+  InquiryCategory.jewelry => PhosphorIconsLight.medal,
 };
 
 AtelierTone _toneFor(InquiryCategory c) => switch (c) {
@@ -129,7 +130,7 @@ class _SellerInquiriesScreenState extends ConsumerState<SellerInquiriesScreen> {
         AtelierNotice(
           text: listState.errorMessage!,
           tone: AtelierTone.ruby,
-          icon: Icons.error_outline_rounded,
+          icon: PhosphorIconsLight.warningCircle,
           actionLabel: context.tr(RemainingL10n.retry),
           onAction: () =>
               ref.read(inquiryListProvider(_category).notifier).refresh(),
@@ -302,8 +303,8 @@ class _InquiryCard extends StatelessWidget {
                           : context.tr(RemainingL10n.awaitingAdmin),
                       tone: replied ? AtelierTone.gold : AtelierTone.neutral,
                       icon: replied
-                          ? Icons.mark_chat_read_outlined
-                          : Icons.schedule_rounded,
+                          ? PhosphorIconsLight.chatCircleText
+                          : PhosphorIconsLight.clock,
                       dense: true,
                     ),
                     const Spacer(),
@@ -311,7 +312,11 @@ class _InquiryCard extends StatelessWidget {
                       context.tr(RemainingL10n.viewDetails),
                       style: AtelierType.label(p.gold, size: 12),
                     ),
-                    Icon(Icons.chevron_right_rounded, size: 18, color: p.gold),
+                    Icon(
+                      PhosphorIconsLight.caretRight,
+                      size: 18,
+                      color: p.gold,
+                    ),
                   ],
                 ),
               ],

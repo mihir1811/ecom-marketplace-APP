@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -304,9 +305,9 @@ class _SpotlightProductImage extends StatelessWidget {
   }
 
   static IconData _iconFor(String productType) => switch (productType) {
-    'watch' => Icons.watch_outlined,
-    'bullion' => Icons.view_agenda_outlined,
-    'jewellery' => Icons.auto_awesome_outlined,
-    _ => Icons.diamond_outlined,
+    'watch' => PhosphorIconsLight.watch,
+    'bullion' => PhosphorIconsLight.rows,
+    'jewellery' => PhosphorIconsLight.crownSimple,
+    _ => PhosphorIconsLight.diamond,
   };
 }

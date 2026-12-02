@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/theme/luxe_tokens.dart';
@@ -31,14 +32,18 @@ class _EduFourCsOverviewState extends State<EduFourCsOverview> {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (Icons.diamond_outlined, EducationL10n.cut, EducationL10n.cutLead),
-      (Icons.palette_outlined, EducationL10n.color, EducationL10n.colorLead),
+      (PhosphorIconsLight.diamond, EducationL10n.cut, EducationL10n.cutLead),
       (
-        Icons.blur_on_outlined,
+        PhosphorIconsLight.palette,
+        EducationL10n.color,
+        EducationL10n.colorLead,
+      ),
+      (
+        PhosphorIconsLight.dotsNine,
         EducationL10n.clarity,
         EducationL10n.clarityLead,
       ),
-      (Icons.scale_outlined, EducationL10n.carat, EducationL10n.caratLead),
+      (PhosphorIconsLight.scales, EducationL10n.carat, EducationL10n.caratLead),
     ];
     final p = LuxePalette.of(context);
     return Column(
@@ -195,19 +200,19 @@ class EduCutSection extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         EduPoint(
-          icon: Icons.wb_sunny_outlined,
+          icon: PhosphorIconsLight.sun,
           title: context.tr(EducationL10n.brightness),
           body: context.tr(EducationL10n.brightnessBody),
         ),
         const SizedBox(height: 10),
         EduPoint(
-          icon: Icons.local_fire_department_outlined,
+          icon: PhosphorIconsLight.fire,
           title: context.tr(EducationL10n.fire),
           body: context.tr(EducationL10n.fireBody),
         ),
         const SizedBox(height: 10),
         EduPoint(
-          icon: Icons.auto_awesome_outlined,
+          icon: PhosphorIconsLight.starFour,
           title: context.tr(EducationL10n.sparkle),
           body: context.tr(EducationL10n.sparkleBody),
         ),
@@ -341,7 +346,7 @@ class EduColorSection extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(right: 5),
                   child: Icon(
-                    Icons.diamond,
+                    PhosphorIconsFill.diamond,
                     size: 22,
                     color: Color.fromRGBO(
                       (f.swatch.r * 255).round(),
@@ -412,12 +417,12 @@ class EduClaritySection extends StatelessWidget {
       ('I1–I3', ClarityGrade.i1),
     ];
     final traits = [
-      (Icons.circle, EducationL10n.incCrystal),
-      (Icons.gesture, EducationL10n.incFeather),
-      (Icons.grain, EducationL10n.incCloud),
-      (Icons.fiber_manual_record_outlined, EducationL10n.incPinpoint),
-      (Icons.horizontal_rule, EducationL10n.incNeedle),
-      (Icons.texture, EducationL10n.incBlemish),
+      (PhosphorIconsFill.circle, EducationL10n.incCrystal),
+      (PhosphorIconsLight.scribble, EducationL10n.incFeather),
+      (PhosphorIconsLight.dotsNine, EducationL10n.incCloud),
+      (PhosphorIconsLight.circle, EducationL10n.incPinpoint),
+      (PhosphorIconsLight.minus, EducationL10n.incNeedle),
+      (PhosphorIconsLight.gridFour, EducationL10n.incBlemish),
     ];
     return EduSection(
       children: [
@@ -561,7 +566,7 @@ class EduCaratSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         EduPoint(
-          icon: Icons.lightbulb_outline,
+          icon: PhosphorIconsLight.lightbulb,
           title: context.tr(EducationL10n.caratWeight),
           body: context.tr(EducationL10n.caratTip),
         ),

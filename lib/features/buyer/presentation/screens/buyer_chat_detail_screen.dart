@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -165,7 +166,7 @@ class _BuyerChatDetailScreenState extends ConsumerState<BuyerChatDetailScreen> {
         color: p.canvas,
         child: Center(
           child: AtelierEmptyState(
-            icon: Icons.link_off_rounded,
+            icon: PhosphorIconsLight.linkBreak,
             title: context.tr(RemainingL10n.conversationNotFound),
             message: context.tr(RemainingL10n.threadInvalid),
             actionLabel: context.tr(RemainingL10n.backToMessages),
@@ -281,7 +282,7 @@ class _BuyerChatDetailScreenState extends ConsumerState<BuyerChatDetailScreen> {
       return Center(
         child: SingleChildScrollView(
           child: AtelierEmptyState(
-            icon: Icons.chat_bubble_outline_rounded,
+            icon: PhosphorIconsLight.chatCircle,
             title: context.tr(RemainingL10n.startConversation),
             message: context.tr(
               RemainingL10n.keepItShortAskAboutAvailabilitySpecs,
@@ -634,7 +635,7 @@ class _PieceStrip extends ConsumerWidget {
               ),
             ),
             const SizedBox(width: 6),
-            Icon(Icons.chevron_right_rounded, size: 20, color: p.muted),
+            Icon(PhosphorIconsLight.caretRight, size: 20, color: p.muted),
           ],
         ),
       ),
@@ -696,7 +697,9 @@ class _MessageBubble extends StatelessWidget {
           Tooltip(
             message: message.isRead ? 'Read' : 'Delivered',
             child: Icon(
-              message.isRead ? Icons.done_all_rounded : Icons.check_rounded,
+              message.isRead
+                  ? PhosphorIconsLight.checks
+                  : PhosphorIconsLight.check,
               size: 13,
               color: message.isRead ? p.gold : meta,
             ),
@@ -956,7 +959,10 @@ class _ImageViewerState extends State<_ImageViewer>
                         color: Colors.white.withValues(alpha: 0.18),
                       ),
                     ),
-                    child: const Icon(Icons.close_rounded, color: Colors.white),
+                    child: const Icon(
+                      PhosphorIconsLight.x,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
@@ -1183,10 +1189,7 @@ class _JumpToLatest extends StatelessWidget {
                         border: Border.all(color: p.hairline),
                         boxShadow: p.floatShadow,
                       ),
-                      child: Icon(
-                        Icons.keyboard_arrow_down_rounded,
-                        color: p.ink,
-                      ),
+                      child: Icon(PhosphorIconsLight.caretDown, color: p.ink),
                     ),
                     if (missed > 0)
                       Positioned(
@@ -1295,8 +1298,8 @@ class _ComposerState extends State<_Composer> {
                               ? AtelierTone.amber
                               : AtelierTone.ruby,
                           icon: widget.sendBlocked
-                              ? Icons.hourglass_top_rounded
-                              : Icons.error_outline_rounded,
+                              ? PhosphorIconsLight.hourglassSimpleHigh
+                              : PhosphorIconsLight.warningCircle,
                         ),
                       ),
               ),
@@ -1360,7 +1363,7 @@ class _ComposerState extends State<_Composer> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   AtelierIconButton(
-                    icon: Icons.add_photo_alternate_outlined,
+                    icon: PhosphorIconsLight.imageSquare,
                     tooltip: context.tr(RemainingL10n.sendPhoto),
                     onPressed: widget.isSending ? null : widget.onPickImage,
                     filled: true,
@@ -1486,7 +1489,7 @@ class _SendButton extends StatelessWidget {
                     duration: AtelierMotion.slow,
                     curve: AtelierMotion.settle,
                     child: Icon(
-                      Icons.arrow_upward_rounded,
+                      PhosphorIconsLight.arrowUp,
                       size: 20,
                       color: enabled ? p.onGold : p.muted,
                     ),

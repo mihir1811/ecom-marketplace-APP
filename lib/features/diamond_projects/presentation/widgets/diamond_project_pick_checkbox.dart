@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -67,7 +68,7 @@ class DiamondProjectPickCheckbox extends ConsumerWidget {
                 ),
                 child: picked
                     ? Icon(
-                        Icons.check,
+                        PhosphorIconsLight.check,
                         size: size * 0.55,
                         color: AppColors.warmWhite,
                       )

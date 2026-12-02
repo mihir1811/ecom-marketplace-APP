@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -28,7 +29,7 @@ class VerificationPendingBanner extends ConsumerWidget {
         child: Row(
           children: [
             Icon(
-              Icons.hourglass_top_rounded,
+              PhosphorIconsLight.hourglassSimpleHigh,
               size: 18,
               color: dark ? AppColors.bronzeLight : AppColors.warning,
             ),

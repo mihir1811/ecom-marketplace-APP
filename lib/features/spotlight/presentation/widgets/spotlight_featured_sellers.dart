@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -208,7 +209,7 @@ class SpotlightSellerCard extends StatelessWidget {
                   children: [
                     if (place != null) ...[
                       Icon(
-                        Icons.location_on_outlined,
+                        PhosphorIconsLight.mapPin,
                         size: 13,
                         color: p.inkFaint,
                       ),
@@ -321,7 +322,7 @@ class SellerRating extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.star_rounded, size: 14, color: Color(0xFFE0A526)),
+        const Icon(PhosphorIconsFill.star, size: 14, color: Color(0xFFE0A526)),
         const SizedBox(width: 2),
         Text(
           seller.rating!.toStringAsFixed(1),

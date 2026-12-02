@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -173,7 +174,7 @@ class _LuxeDetailGalleryState extends State<LuxeDetailGallery> {
                       children: [
                         if (videoUrl != null)
                           _GlassPill(
-                            icon: Icons.threed_rotation_rounded,
+                            icon: PhosphorIconsLight.cube,
                             label: context.tr(DiamondFlowL10n.view360),
                             onTap: () => ViewIn360Button.open(
                               context,
@@ -183,7 +184,7 @@ class _LuxeDetailGalleryState extends State<LuxeDetailGallery> {
                           ),
                         if (widget.media.hasCertificate)
                           _GlassPill(
-                            icon: Icons.verified_outlined,
+                            icon: PhosphorIconsLight.sealCheck,
                             label: context.tr(DiamondFlowL10n.viewCertificate),
                             onTap: () => openCertificateViewer(
                               context,
@@ -333,8 +334,8 @@ class _VideoFrame extends StatelessWidget {
               ),
               child: Icon(
                 videoUrl != null
-                    ? Icons.threed_rotation_rounded
-                    : Icons.play_arrow_rounded,
+                    ? PhosphorIconsLight.cube
+                    : PhosphorIconsFill.play,
                 size: 34,
                 color: Colors.white,
               ),
@@ -381,7 +382,7 @@ class _Thumb extends StatelessWidget {
         clipBehavior: Clip.antiAlias,
         child: image != null
             ? _Picture(image: image, fit: BoxFit.cover)
-            : Icon(Icons.threed_rotation_rounded, color: p.inkMuted),
+            : Icon(PhosphorIconsLight.cube, color: p.inkMuted),
       ),
     );
   }
@@ -503,7 +504,7 @@ class _ZoomView extends StatelessWidget {
             child: IconButton(
               tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
               onPressed: () => Navigator.of(context).pop(),
-              icon: const Icon(Icons.close_rounded, color: Colors.white),
+              icon: const Icon(PhosphorIconsLight.x, color: Colors.white),
             ),
           ),
         ],

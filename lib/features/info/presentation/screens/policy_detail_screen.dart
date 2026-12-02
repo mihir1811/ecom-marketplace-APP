@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -86,7 +87,7 @@ class _PolicyDetailScreenState extends State<PolicyDetailScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: AtelierIconButton(
-          icon: Icons.arrow_back_rounded,
+          icon: PhosphorIconsLight.arrowLeft,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () =>
               context.goBack(fallbackLocation: AppRouteNames.policies),
@@ -113,7 +114,7 @@ class _PolicyDetailScreenState extends State<PolicyDetailScreen> {
                 action: AtelierButton(
                   label: context.tr(RemainingL10n.allPolicies),
                   variant: AtelierButtonVariant.secondary,
-                  icon: Icons.menu_book_outlined,
+                  icon: PhosphorIconsLight.bookOpen,
                   onPressed: () => context.openRoute(AppRouteNames.policies),
                 ),
               ),
@@ -156,7 +157,7 @@ class _PolicyDetailScreenState extends State<PolicyDetailScreen> {
                         children: [
                           AtelierButton(
                             label: context.tr(RemainingL10n.aboutGemWorld),
-                            icon: Icons.diamond_outlined,
+                            icon: PhosphorIconsLight.diamond,
                             onPressed: () =>
                                 context.openRoute(AppRouteNames.aboutUs),
                           ),

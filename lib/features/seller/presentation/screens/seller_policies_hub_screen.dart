@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -88,14 +89,14 @@ class _SellerPoliciesHubScreenState extends State<SellerPoliciesHubScreen> {
                 children: [
                   AtelierButton(
                     label: context.tr(AccountCommerceL10n.privacyPolicy),
-                    icon: Icons.privacy_tip_outlined,
+                    icon: PhosphorIconsLight.shieldCheck,
                     variant: AtelierButtonVariant.gold,
                     onPressed: () =>
                         context.openRoute(AppRouteNames.sellerPrivacy),
                   ),
                   AtelierButton(
                     label: context.tr(AccountCommerceL10n.termsConditions),
-                    icon: Icons.gavel_outlined,
+                    icon: PhosphorIconsLight.gavel,
                     variant: AtelierButtonVariant.secondary,
                     onPressed: () =>
                         context.openRoute(AppRouteNames.sellerTerms),
@@ -130,7 +131,7 @@ class _SellerPoliciesHubScreenState extends State<SellerPoliciesHubScreen> {
               const AtelierEmptyState(
                 title: 'No matching policies',
                 message: 'Try a different search term.',
-                icon: Icons.search_off_rounded,
+                icon: PhosphorIconsLight.magnifyingGlass,
               )
             else
               for (final policy in visible) ...[
@@ -165,7 +166,7 @@ class _SellerPoliciesHubScreenState extends State<SellerPoliciesHubScreen> {
                             ],
                           ),
                         ),
-                        Icon(Icons.chevron_right_rounded, color: p.muted),
+                        Icon(PhosphorIconsLight.caretRight, color: p.muted),
                       ],
                     ),
                   ),

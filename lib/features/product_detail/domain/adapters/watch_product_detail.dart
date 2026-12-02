@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/catalog/catalog_purchase_policy.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -41,7 +42,7 @@ ProductDetail watchProductDetail(Watch w) {
       images: [if (imageUrl != null) ProductImage.network(imageUrl)],
       imageSlots: imageUrl != null ? 1 : 0,
       certificateLabel: null,
-      fallbackIcon: Icons.watch_outlined,
+      fallbackIcon: PhosphorIconsLight.watch,
       fallbackTint: AppColors.bronze,
       fit: BoxFit.cover,
       hasVideo: false,

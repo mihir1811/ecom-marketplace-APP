@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -89,7 +90,7 @@ class SpotlightSponsoredPill extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.auto_awesome, size: 10, color: Colors.white),
+            const Icon(PhosphorIconsFill.star, size: 10, color: Colors.white),
             const SizedBox(width: 3),
             Text(
               label.toUpperCase(),

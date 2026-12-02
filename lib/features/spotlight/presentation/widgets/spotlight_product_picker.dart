@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../buyer/presentation/maison/maison_kit.dart';
@@ -171,7 +172,7 @@ class _ProductPickerState extends ConsumerState<_ProductPicker> {
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: AtelierEmptyState(
                       compact: true,
-                      icon: Icons.inventory_2_outlined,
+                      icon: PhosphorIconsLight.package,
                       title: _error == null
                           ? 'Nothing to sponsor here'
                           : 'Couldn’t load products',
@@ -225,11 +226,11 @@ class _ProductPickerState extends ConsumerState<_ProductPicker> {
                             Icon(
                               widget.max == 1
                                   ? (on
-                                        ? Icons.radio_button_checked_rounded
-                                        : Icons.radio_button_off_rounded)
+                                        ? PhosphorIconsFill.radioButton
+                                        : PhosphorIconsLight.circle)
                                   : (on
-                                        ? Icons.check_circle_rounded
-                                        : Icons.circle_outlined),
+                                        ? PhosphorIconsFill.checkCircle
+                                        : PhosphorIconsLight.circle),
                               color: on ? p.gold : p.muted,
                             ),
                           ],

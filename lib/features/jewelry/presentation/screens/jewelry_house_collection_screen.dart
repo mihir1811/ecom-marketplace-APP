@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/pagination/paginated_list_state.dart';
@@ -306,7 +307,7 @@ class _JewelryHouseCollectionScreenState
             ),
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.diamond_outlined,
+        icon: PhosphorIconsLight.diamond,
         title: context.tr(CatalogL10n.noProducts),
         message: context.tr(
           filtered
@@ -317,7 +318,7 @@ class _JewelryHouseCollectionScreenState
         onAction: filtered ? _clearFilters : null,
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(CatalogFlowL10n.errorTitle),
         message: message,

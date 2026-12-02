@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../cart/domain/models/delivery_address.dart';
@@ -58,7 +59,7 @@ Future<LiveAddressPick?> showLiveAddressPicker(
             const SizedBox(height: 8),
             LiveButton(
               label: 'Add a new address',
-              icon: Icons.add_location_alt_outlined,
+              icon: PhosphorIconsLight.mapPinPlus,
               kind: LiveButtonKind.secondary,
               onTap: () =>
                   Navigator.of(context).pop(const LiveAddressPick.addNew()),
@@ -119,7 +120,7 @@ class _AddressTile extends StatelessWidget {
                 ),
                 child: selected
                     ? const Icon(
-                        Icons.check_rounded,
+                        PhosphorIconsLight.check,
                         size: 14,
                         color: LiveStage.onChampagne,
                       )

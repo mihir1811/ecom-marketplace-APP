@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -330,7 +331,7 @@ class _Banner extends StatelessWidget {
                       onPressed: onClose,
                       visualDensity: VisualDensity.compact,
                       icon: Icon(
-                        Icons.close,
+                        PhosphorIconsLight.x,
                         size: 20,
                         color: AppColors.textMuted(context),
                         semanticLabel: context.tr(CoreL10n.close),

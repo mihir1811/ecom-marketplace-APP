@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -182,7 +183,7 @@ class _Tile extends StatelessWidget {
                           border: Border.all(color: const Color(0x40FFFFFF)),
                         ),
                         child: const Icon(
-                          Icons.arrow_outward_rounded,
+                          PhosphorIconsLight.arrowUpRight,
                           size: 16,
                           color: Colors.white,
                         ),

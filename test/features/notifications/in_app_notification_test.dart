@@ -9,6 +9,7 @@ import 'package:gemworld/features/notifications/application/in_app_notification_
 import 'package:gemworld/features/notifications/data/mappers/notification_mapper.dart';
 import 'package:gemworld/features/notifications/domain/models/app_notification.dart';
 import 'package:gemworld/features/notifications/presentation/widgets/in_app_notification_host.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 AppNotification _push(String id, {String? thread, String title = 'Title'}) {
   return NotificationMapper.fromPush(
@@ -170,7 +171,7 @@ void main() {
           .show(_push('a', title: 'New bid'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byIcon(PhosphorIconsLight.x));
       await tester.pumpAndSettle();
       expect(find.text('New bid'), findsNothing);
     });
@@ -184,7 +185,7 @@ void main() {
       expect(find.text('First'), findsOneWidget);
       expect(find.text('Second'), findsNothing);
 
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byIcon(PhosphorIconsLight.x));
       await tester.pumpAndSettle();
       expect(find.text('First'), findsNothing);
       expect(find.text('Second'), findsOneWidget);
@@ -207,7 +208,7 @@ void main() {
       expect(field.focusNode.hasFocus, isTrue);
       expect(find.text('bid 150'), findsOneWidget);
 
-      await tester.tap(find.byIcon(Icons.close));
+      await tester.tap(find.byIcon(PhosphorIconsLight.x));
       await tester.pumpAndSettle();
       expect(field.focusNode.hasFocus, isTrue);
     });

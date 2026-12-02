@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/account_nav.dart';
@@ -243,7 +244,7 @@ class _Inbox extends StatelessWidget {
       AtelierSegment(
         value: const _UnreadFilter(),
         label: 'Unread',
-        icon: Icons.mark_chat_unread_outlined,
+        icon: PhosphorIconsLight.chatCircleDots,
         count: firstLoad ? null : unreadThreads,
       ),
       if (types.length > 1)
@@ -323,7 +324,7 @@ class _Inbox extends StatelessWidget {
       return [
         boxed(
           AtelierEmptyState(
-            icon: Icons.forum_outlined,
+            icon: PhosphorIconsLight.chats,
             title: context.tr(RemainingL10n.noMessages),
             message:
                 'Ask a seller about any piece from its page — your '
@@ -339,8 +340,8 @@ class _Inbox extends StatelessWidget {
           AtelierEmptyState(
             compact: true,
             icon: unreadOnly
-                ? Icons.mark_chat_read_outlined
-                : Icons.search_off_rounded,
+                ? PhosphorIconsLight.chatCircleText
+                : PhosphorIconsLight.magnifyingGlass,
             title: unreadOnly
                 ? 'You’re all caught up'
                 : context.tr(RemainingL10n.noMatches),
@@ -369,7 +370,7 @@ class _Inbox extends StatelessWidget {
             child: AtelierNotice(
               text: state.errorMessage!,
               tone: AtelierTone.ruby,
-              icon: Icons.cloud_off_rounded,
+              icon: PhosphorIconsLight.cloudSlash,
               actionLabel: context.tr(RemainingL10n.retry),
               onAction: onRefresh,
             ),
@@ -776,13 +777,13 @@ class _ConversationPlaceholder extends StatelessWidget {
 }
 
 IconData _typeIcon(ChatProductType type) => switch (type) {
-  ChatProductType.diamond => Icons.diamond_outlined,
-  ChatProductType.meleeDiamond => Icons.grain_rounded,
-  ChatProductType.gemstone => Icons.hexagon_outlined,
-  ChatProductType.jewellery => Icons.auto_awesome_outlined,
-  ChatProductType.watch => Icons.watch_outlined,
-  ChatProductType.bullion => Icons.view_module_outlined,
-  ChatProductType.roughDiamond => Icons.landscape_outlined,
+  ChatProductType.diamond => PhosphorIconsLight.diamond,
+  ChatProductType.meleeDiamond => PhosphorIconsLight.dotsNine,
+  ChatProductType.gemstone => PhosphorIconsLight.hexagon,
+  ChatProductType.jewellery => PhosphorIconsLight.crownSimple,
+  ChatProductType.watch => PhosphorIconsLight.watch,
+  ChatProductType.bullion => PhosphorIconsLight.squaresFour,
+  ChatProductType.roughDiamond => PhosphorIconsLight.mountains,
 };
 
 String _relativeTime(BuildContext context, DateTime date) {

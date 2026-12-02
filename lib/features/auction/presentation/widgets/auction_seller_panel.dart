@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -49,7 +50,7 @@ class AuctionSellerPanel extends ConsumerWidget {
         children: [
           Expanded(
             child: note(
-              Icons.storefront_outlined,
+              PhosphorIconsLight.storefront,
               'Your auction is live. When bidding closes you decide whether '
               'to sell.',
             ),
@@ -57,7 +58,7 @@ class AuctionSellerPanel extends ConsumerWidget {
           const SizedBox(width: 8),
           LuxeButton(
             label: 'End now',
-            icon: Icons.stop_circle_outlined,
+            icon: PhosphorIconsLight.stopCircle,
             variant: LuxeButtonVariant.secondary,
             loading: submitting,
             onPressed: submitting ? null : actions.end,
@@ -68,7 +69,7 @@ class AuctionSellerPanel extends ConsumerWidget {
 
     if (a.isUpcoming) {
       return note(
-        Icons.schedule_rounded,
+        PhosphorIconsLight.clock,
         a.startTime == null
             ? 'Your auction has not started yet.'
             : 'Your auction starts ${auctionWhen(a.startTime!)}.',
@@ -119,7 +120,7 @@ class AuctionSellerPanel extends ConsumerWidget {
                     label: hasDeclined
                         ? 'Accept next bidder'
                         : 'Accept ${auctionBidAmount(next.amount)}',
-                    icon: Icons.handshake_outlined,
+                    icon: PhosphorIconsLight.handshake,
                     expand: true,
                     loading: submitting,
                     onPressed: submitting ? null : () => actions.accept(next),
@@ -135,7 +136,7 @@ class AuctionSellerPanel extends ConsumerWidget {
                 onPressed: submitting
                     ? null
                     : () => actions.chooseBidder(eligible),
-                icon: const Icon(Icons.people_outline_rounded, size: 16),
+                icon: const Icon(PhosphorIconsLight.users, size: 16),
                 label: Text(
                   'Choose another bidder',
                   style: LuxeType.label(p.accent, size: 12.5),
@@ -178,12 +179,12 @@ class AuctionSellerPanel extends ConsumerWidget {
       // Ended by the clock; the backend closes it for review within a
       // minute and the socket update reloads this screen.
       return note(
-        Icons.hourglass_top_rounded,
+        PhosphorIconsLight.hourglassSimpleHigh,
         'Bidding has closed. Your decision opens in a moment.',
       );
     }
 
-    return note(Icons.lock_clock_outlined, switch (a.closureStatus
+    return note(PhosphorIconsLight.lockSimple, switch (a.closureStatus
         .toUpperCase()) {
       'ENDED_NO_BIDS' => 'Your auction ended without bids.',
       'REMOVED' => 'You removed this auction listing.',
@@ -304,13 +305,13 @@ class _SellerActions {
           children: [
             option(
               'restart',
-              Icons.restart_alt_rounded,
+              PhosphorIconsLight.arrowCounterClockwise,
               'Restart auction',
               'Relists in 5 minutes for 7 days with the same bid floor',
             ),
             option(
               'remove',
-              Icons.remove_circle_outline_rounded,
+              PhosphorIconsLight.minusCircle,
               'Remove listing',
               'Takes the item off auction',
             ),

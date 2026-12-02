@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/account_deletion_errors.dart';
 import '../../../../core/auth/auth_providers.dart';
@@ -328,12 +329,12 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     AuthSegment(
                       value: RegistrationAccountType.individual,
                       label: context.tr(AuthL10n.individual),
-                      icon: Icons.person_outline_rounded,
+                      icon: PhosphorIconsLight.user,
                     ),
                     AuthSegment(
                       value: RegistrationAccountType.business,
                       label: context.tr(AuthL10n.business),
-                      icon: Icons.storefront_outlined,
+                      icon: PhosphorIconsLight.storefront,
                     ),
                   ],
                 ),
@@ -453,7 +454,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               )) ...[
                 AuthSecondaryButton(
                   label: context.tr(AccountCommerceL10n.recoverDeletedAccount),
-                  icon: Icons.history_rounded,
+                  icon: PhosphorIconsLight.clockCounterClockwise,
                   onPressed: authState.isLoading
                       ? null
                       : () => context.push(
@@ -477,7 +478,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                                 width: 112,
                                 child: AuthSecondaryButton(
                                   label: context.tr(AuthL10n.back),
-                                  icon: Icons.arrow_back_rounded,
+                                  icon: PhosphorIconsLight.arrowLeft,
                                   onPressed: loading ? null : _backSeller,
                                 ),
                               ),
@@ -492,8 +493,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                               : AuthL10n.continueAction,
                         ),
                         icon: _isLastSellerStep
-                            ? Icons.check_rounded
-                            : Icons.arrow_forward_rounded,
+                            ? PhosphorIconsLight.check
+                            : PhosphorIconsLight.arrowRight,
                         loading: loading,
                         onPressed: _continueSeller,
                       ),
@@ -599,7 +600,7 @@ class _BasicDetailsFields extends StatelessWidget {
         AuthTextField(
           controller: fullNameController,
           label: context.tr(AccountCommerceL10n.fullName),
-          icon: Icons.person_outline_rounded,
+          icon: PhosphorIconsLight.user,
           textCapitalization: TextCapitalization.words,
           autofillHints: const [AutofillHints.name],
           enabled: !isLoading,
@@ -615,7 +616,7 @@ class _BasicDetailsFields extends StatelessWidget {
         AuthTextField(
           controller: usernameController,
           label: context.tr(AccountCommerceL10n.username),
-          icon: Icons.alternate_email_rounded,
+          icon: PhosphorIconsLight.at,
           autofillHints: const [AutofillHints.newUsername],
           enabled: !isLoading,
           validator: (value) {
@@ -630,7 +631,7 @@ class _BasicDetailsFields extends StatelessWidget {
         AuthTextField(
           controller: emailController,
           label: context.tr(AccountCommerceL10n.emailAddress),
-          icon: Icons.mail_outline_rounded,
+          icon: PhosphorIconsLight.envelopeSimple,
           keyboardType: TextInputType.emailAddress,
           autofillHints: const [AutofillHints.email],
           enabled: !isLoading,
@@ -695,13 +696,13 @@ class _BasicDetailsFields extends StatelessWidget {
         AuthCollapsible(
           title: context.tr(AuthL10n.referralToggle),
           trailing: context.tr(AuthL10n.optional),
-          icon: Icons.card_giftcard_outlined,
+          icon: PhosphorIconsLight.gift,
           open: referralOpen,
           onToggle: onToggleReferral,
           child: AuthTextField(
             controller: referralController,
             label: context.tr(AccountCommerceL10n.referralEmailOrCode),
-            icon: Icons.card_giftcard_outlined,
+            icon: PhosphorIconsLight.gift,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.done,
             enabled: !isLoading,

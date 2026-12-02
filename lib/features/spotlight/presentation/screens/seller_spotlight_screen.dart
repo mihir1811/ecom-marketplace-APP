@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
@@ -53,7 +54,7 @@ class SellerSpotlightScreen extends ConsumerWidget {
       create: TopBarCreate(
         label: 'Book',
         tooltip: 'Book a spotlight',
-        icon: Icons.campaign_outlined,
+        icon: PhosphorIconsLight.megaphoneSimple,
         onPressed: canBook ? book : null,
       ),
       child: AtelierPage(
@@ -90,7 +91,7 @@ class SellerSpotlightScreen extends ConsumerWidget {
             error: (e, _) => AtelierNotice(
               text: spotlightErrorText(e),
               tone: AtelierTone.ruby,
-              icon: Icons.error_outline_rounded,
+              icon: PhosphorIconsLight.warningCircle,
               actionLabel: 'Retry',
               onAction: () => ref.invalidate(spotlightOverviewProvider),
             ),
@@ -101,7 +102,7 @@ class SellerSpotlightScreen extends ConsumerWidget {
                         o.blockedReason ??
                         'Advertising opens once your seller account is verified.',
                     tone: AtelierTone.amber,
-                    icon: Icons.lock_outline_rounded,
+                    icon: PhosphorIconsLight.lockSimple,
                   ),
           ),
           const SizedBox(height: AtelierSpace.s24),
@@ -118,7 +119,7 @@ class SellerSpotlightScreen extends ConsumerWidget {
             data: (items) => items.isEmpty
                 ? [
                     AtelierEmptyState(
-                      icon: Icons.campaign_outlined,
+                      icon: PhosphorIconsLight.megaphoneSimple,
                       title: 'No ads yet',
                       message:
                           'Put your shop or your best pieces in front of '
@@ -175,7 +176,7 @@ class _BookCard extends StatelessWidget {
     return AtelierCard(
       child: Row(
         children: [
-          const AtelierIconBadge(icon: Icons.campaign_outlined),
+          const AtelierIconBadge(icon: PhosphorIconsLight.megaphoneSimple),
           const SizedBox(width: AtelierSpace.s12),
           Expanded(
             child: Column(
@@ -280,7 +281,10 @@ class SpotlightAdTile extends StatelessWidget {
               child: image == null
                   ? ColoredBox(
                       color: p.sunken,
-                      child: Icon(Icons.campaign_outlined, color: p.gold),
+                      child: Icon(
+                        PhosphorIconsLight.megaphoneSimple,
+                        color: p.gold,
+                      ),
                     )
                   : AppNetworkImage(url: image, memCacheWidth: 220),
             ),
@@ -323,14 +327,18 @@ class SpotlightAdTile extends StatelessWidget {
                 const SizedBox(height: 5),
                 Row(
                   children: [
-                    Icon(Icons.visibility_outlined, size: 14, color: p.muted),
+                    Icon(PhosphorIconsLight.eye, size: 14, color: p.muted),
                     const SizedBox(width: 4),
                     Text(
                       '${ad.views}',
                       style: AtelierType.figure(p.inkSoft, size: 12.5),
                     ),
                     const SizedBox(width: 8),
-                    Icon(Icons.ads_click_rounded, size: 14, color: p.muted),
+                    Icon(
+                      PhosphorIconsLight.cursorClick,
+                      size: 14,
+                      color: p.muted,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       '${ad.clicks}',

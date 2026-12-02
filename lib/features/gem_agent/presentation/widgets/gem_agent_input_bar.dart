@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -84,14 +85,16 @@ class _GemAgentInputBarState extends ConsumerState<GemAgentInputBar> {
           const SizedBox(width: 5),
           if (typed)
             _RoundButton(
-              icon: Icons.arrow_upward_rounded,
+              icon: PhosphorIconsLight.arrowUp,
               label: 'Send',
               filled: true,
               onTap: busy ? null : _send,
             )
           else if (voice)
             _RoundButton(
-              icon: listening ? Icons.stop_rounded : Icons.mic_none_rounded,
+              icon: listening
+                  ? PhosphorIconsFill.stop
+                  : PhosphorIconsLight.microphone,
               label: listening ? 'Stop' : 'Voice',
               filled: listening,
               onTap: busy

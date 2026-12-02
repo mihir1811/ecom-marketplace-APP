@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/auth/auth_validators.dart';
@@ -71,7 +72,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         AuthToast.show(
           context,
           after.errorMessage!,
-          icon: Icons.error_outline_rounded,
+          icon: PhosphorIconsLight.warningCircle,
         );
       }
     }
@@ -115,7 +116,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         child: sent
             ? AuthResultView(
                 key: const ValueKey('sent'),
-                icon: Icons.mark_email_read_outlined,
+                icon: PhosphorIconsLight.envelopeSimpleOpen,
                 title: context.tr(AuthL10n.inboxTitle),
                 body: context.tr(AuthL10n.inboxBody, {
                   'email': _emailController.text.trim(),
@@ -127,7 +128,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                   ),
                   AuthSecondaryButton(
                     label: context.tr(AuthL10n.resendLink),
-                    icon: Icons.refresh_rounded,
+                    icon: PhosphorIconsLight.arrowClockwise,
                     onPressed: loading ? null : () => _send(resend: true),
                   ),
                   Center(
@@ -164,7 +165,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                             AuthTextField(
                               controller: _emailController,
                               label: context.tr(AccountCommerceL10n.email),
-                              icon: Icons.mail_outline_rounded,
+                              icon: PhosphorIconsLight.envelopeSimple,
                               keyboardType: TextInputType.emailAddress,
                               textInputAction: TextInputAction.done,
                               autofillHints: const [AutofillHints.email],
@@ -205,7 +206,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       index: 5,
                       child: Center(
                         child: AuthTextLink(
-                          icon: Icons.arrow_back_rounded,
+                          icon: PhosphorIconsLight.arrowLeft,
                           label: context.tr(AccountCommerceL10n.backToLogin),
                           onPressed: loading
                               ? null

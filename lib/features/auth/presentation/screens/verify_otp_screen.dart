@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -99,7 +100,7 @@ class _VerifyOtpScreenState extends ConsumerState<VerifyOtpScreen> {
       AuthToast.show(
         context,
         context.tr(AccountCommerceL10n.otpSent),
-        icon: Icons.mark_email_read_outlined,
+        icon: PhosphorIconsLight.envelopeSimpleOpen,
       );
     } else {
       AppHaptics.error();
@@ -206,7 +207,7 @@ class _VerifyOtpScreenState extends ConsumerState<VerifyOtpScreen> {
                 Text(context.tr(AuthL10n.noCode), style: AuthType.caption(p)),
                 AuthTextLink(
                   emphasis: canResend,
-                  icon: _resendBusy ? null : Icons.refresh_rounded,
+                  icon: _resendBusy ? null : PhosphorIconsLight.arrowClockwise,
                   label: _resendBusy
                       ? context.tr(AuthL10n.pleaseWait)
                       : _cooldown > 0
@@ -224,7 +225,7 @@ class _VerifyOtpScreenState extends ConsumerState<VerifyOtpScreen> {
             index: 7,
             child: Center(
               child: AuthTextLink(
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 label: context.tr(AccountCommerceL10n.backToLogin),
                 onPressed: loading
                     ? null

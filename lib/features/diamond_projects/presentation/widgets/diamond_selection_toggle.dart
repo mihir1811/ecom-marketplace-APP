@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -57,7 +58,7 @@ class DiamondSelectionToggle extends ConsumerWidget {
       active: picked,
       onTap: () => _toggle(context, ref),
       child: Icon(
-        picked ? Icons.check_rounded : Icons.compare_arrows_rounded,
+        picked ? PhosphorIconsLight.check : PhosphorIconsLight.arrowsLeftRight,
         size: 17,
         color: picked
             ? p.canvas

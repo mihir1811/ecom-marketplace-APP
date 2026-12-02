@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../application/live_show_room.dart';
 import 'live_stage_tokens.dart';
@@ -211,7 +212,7 @@ class _Moment extends StatelessWidget {
               gradient: LiveStage.champagneGradient,
             ),
             child: const Icon(
-              Icons.gavel_rounded,
+              PhosphorIconsLight.gavel,
               size: 11,
               color: LiveStage.onChampagne,
             ),

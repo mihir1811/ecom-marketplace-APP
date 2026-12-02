@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -314,7 +315,7 @@ class _ActionChip extends StatelessWidget {
             ),
             const SizedBox(width: 4),
             const Icon(
-              Icons.arrow_forward_rounded,
+              PhosphorIconsLight.arrowRight,
               size: 14,
               color: Color(0xFF16140F),
             ),

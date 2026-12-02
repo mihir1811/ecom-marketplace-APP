@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -403,7 +404,10 @@ class _Idle extends StatelessWidget {
                   ),
                 ),
                 if (browsable)
-                  Icon(Icons.chevron_right_rounded, color: LiveStage.inkMuted),
+                  Icon(
+                    PhosphorIconsLight.caretRight,
+                    color: LiveStage.inkMuted,
+                  ),
               ],
             ),
           ),
@@ -526,7 +530,7 @@ class _Expanded extends ConsumerWidget {
                           ),
                           const SizedBox(width: 4),
                           Icon(
-                            Icons.north_east_rounded,
+                            PhosphorIconsLight.arrowUpRight,
                             size: 12,
                             color: LiveStage.inkFaint,
                           ),
@@ -629,20 +633,20 @@ class _Controls extends ConsumerWidget {
     if (!signedIn) {
       return LiveButton(
         label: 'Sign in to bid',
-        icon: Icons.login_rounded,
+        icon: PhosphorIconsLight.signIn,
         onTap: () => openLiveSignIn(context),
       );
     }
     if (state.me?.isSeller ?? false) {
       return _Banner(
-        icon: Icons.storefront_outlined,
+        icon: PhosphorIconsLight.storefront,
         color: LiveStage.inkMuted,
         text: 'This is your show, so bidding is off.',
       );
     }
     if (closed) {
       return const _Banner(
-        icon: Icons.gavel_rounded,
+        icon: PhosphorIconsLight.gavel,
         color: LiveStage.urgent,
         text: 'Going, going… closing this piece',
         pulse: true,
@@ -650,7 +654,7 @@ class _Controls extends ConsumerWidget {
     }
     if (leading != null) {
       return _Banner(
-        icon: Icons.workspace_premium_rounded,
+        icon: PhosphorIconsLight.medal,
         color: LiveStage.leading,
         text: "You're the highest bidder at ${liveInr(leading!)}",
         strong: true,
@@ -754,7 +758,11 @@ class _CustomButton extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(Icons.tune_rounded, size: 18, color: accent),
+              Icon(
+                PhosphorIconsLight.slidersHorizontal,
+                size: 18,
+                color: accent,
+              ),
               const SizedBox(height: 3),
               Text('Custom', style: LiveType.label(10.5, color: accent)),
             ],
@@ -892,10 +900,7 @@ class _Collapsed extends StatelessWidget {
                   ),
                 )
               else
-                Icon(
-                  Icons.keyboard_arrow_up_rounded,
-                  color: LiveStage.inkMuted,
-                ),
+                Icon(PhosphorIconsLight.caretUp, color: LiveStage.inkMuted),
             ],
           ),
         ),
@@ -935,7 +940,7 @@ class _AccountStrip extends ConsumerWidget {
         children: [
           Expanded(
             child: _StripHalf(
-              icon: Icons.account_balance_wallet_outlined,
+              icon: PhosphorIconsLight.wallet,
               text: held ? '$free free · $hold held' : '$free free to bid',
               action: 'Add',
               semanticLabel: held
@@ -949,8 +954,8 @@ class _AccountStrip extends ConsumerWidget {
           Expanded(
             child: _StripHalf(
               icon: hasAddress
-                  ? Icons.local_shipping_outlined
-                  : Icons.error_outline_rounded,
+                  ? PhosphorIconsLight.truck
+                  : PhosphorIconsLight.warningCircle,
               warn: !hasAddress,
               text: !hasAddress
                   ? 'No delivery address'

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -180,11 +181,11 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
   ) {
     final (icon, child) = switch (s) {
       WatchFilterSection.brandModel => (
-        Icons.workspace_premium_outlined,
+        PhosphorIconsLight.medal,
         _brandModel(context, d),
       ),
       WatchFilterSection.style => (
-        Icons.style_outlined,
+        PhosphorIconsLight.swatches,
         _stack([
           _scrollChips(
             null,
@@ -201,7 +202,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ]),
       ),
       WatchFilterSection.price => (
-        Icons.payments_outlined,
+        PhosphorIconsLight.money,
         LuxeRangeFields(
           min: d.priceMin,
           max: d.priceMax,
@@ -213,7 +214,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ),
       ),
       WatchFilterSection.movement => (
-        Icons.settings_outlined,
+        PhosphorIconsLight.gear,
         _stack([
           _dropdown(
             context,
@@ -253,7 +254,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ]),
       ),
       WatchFilterSection.caseBezel => (
-        Icons.crop_square_rounded,
+        PhosphorIconsLight.square,
         _stack([
           _scrollChips(
             'Case Shape',
@@ -294,7 +295,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ]),
       ),
       WatchFilterSection.dial => (
-        Icons.watch_outlined,
+        PhosphorIconsLight.watch,
         _stack([
           _swatches(
             'Dial Color',
@@ -330,7 +331,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ]),
       ),
       WatchFilterSection.strap => (
-        Icons.link_rounded,
+        PhosphorIconsLight.link,
         _stack([
           _swatches(
             'Strap Material',
@@ -367,7 +368,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ]),
       ),
       WatchFilterSection.condition => (
-        Icons.verified_outlined,
+        PhosphorIconsLight.sealCheck,
         _stack([
           _chips(
             context,
@@ -422,7 +423,7 @@ class _WatchFilterDrawerState extends ConsumerState<WatchFilterDrawer>
         ]),
       ),
       WatchFilterSection.listing => (
-        Icons.tune_rounded,
+        PhosphorIconsLight.slidersHorizontal,
         _stack([
           Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

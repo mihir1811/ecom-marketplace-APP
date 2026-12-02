@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -45,43 +46,43 @@ class BuyerDrawer extends ConsumerWidget {
             item(
               AppRouteNames.buyerOrders,
               AccountCommerceL10n.orders,
-              Icons.local_shipping_outlined,
+              PhosphorIconsLight.truck,
             ),
             item(
               AppRouteNames.jewelryOrders,
               JewelryMarketL10n.ordersTitle,
-              Icons.diamond_outlined,
+              PhosphorIconsLight.diamond,
             ),
             item(
               AppRouteNames.buyerWallet,
               CoreL10n.wallet,
-              Icons.account_balance_wallet_outlined,
+              PhosphorIconsLight.wallet,
             ),
             item(
               AppRouteNames.buyerRewards,
               CoreL10n.rewards,
-              Icons.auto_awesome_outlined,
+              PhosphorIconsLight.gift,
             ),
             item(
               AppRouteNames.buyerOffers,
               DiamondFlowL10n.myOffers,
-              Icons.local_offer_outlined,
+              PhosphorIconsLight.tag,
             ),
             item(
               AppRouteNames.buyerRefunds,
               AccountCommerceL10n.refunds,
-              Icons.replay_outlined,
+              PhosphorIconsLight.arrowCounterClockwise,
             ),
           ],
           item(
             AppRouteNames.buyerRecentlyViewed,
             AccountCommerceL10n.recentlyViewed,
-            Icons.history,
+            PhosphorIconsLight.clockCounterClockwise,
           ),
           item(
             AppRouteNames.buyerReviews,
             AccountCommerceL10n.myReviews,
-            Icons.star_outline,
+            PhosphorIconsLight.star,
           ),
         ],
       ),
@@ -91,23 +92,23 @@ class BuyerDrawer extends ConsumerWidget {
           item(
             AppRouteNames.liveShows,
             NavL10n.liveShows,
-            Icons.live_tv_outlined,
+            PhosphorIconsLight.television,
           ),
           item(
             AppRouteNames.auctions,
             NavL10n.liveAuctions,
-            Icons.gavel_outlined,
+            PhosphorIconsLight.gavel,
           ),
           if (auth.verified) ...[
             item(
               AppRouteNames.auctionActivity,
               HomeL10n.myBids,
-              Icons.price_change_outlined,
+              PhosphorIconsLight.tag,
             ),
             item(
               AppRouteNames.auctionWins,
               NavL10n.myWins,
-              Icons.emoji_events_outlined,
+              PhosphorIconsLight.trophy,
             ),
           ],
         ],
@@ -118,14 +119,14 @@ class BuyerDrawer extends ConsumerWidget {
           item(
             AppRouteNames.diamondEducation,
             EducationL10n.navEducation,
-            Icons.school_outlined,
+            PhosphorIconsLight.graduationCap,
           ),
           // Hidden for now; the route and page stay in place.
           if (_showJewelryEducation)
             item(
               AppRouteNames.jewelryEducation,
               JewelryEduL10n.navEducation,
-              Icons.diamond_outlined,
+              PhosphorIconsLight.diamond,
             ),
         ],
       ),
@@ -136,17 +137,17 @@ class BuyerDrawer extends ConsumerWidget {
             item(
               AppRouteNames.buyerMessages,
               CoreL10n.messages,
-              Icons.chat_bubble_outline_rounded,
+              PhosphorIconsLight.chatCircle,
             ),
           item(
             AppRouteNames.buyerInquiries,
             RemainingL10n.inquiries,
-            Icons.forum_outlined,
+            PhosphorIconsLight.chats,
           ),
           item(
             AppRouteNames.buyerHelpCenter,
             AccountCommerceL10n.helpCenterCaps,
-            Icons.support_agent_outlined,
+            PhosphorIconsLight.headset,
           ),
         ],
       ),
@@ -156,12 +157,12 @@ class BuyerDrawer extends ConsumerWidget {
           item(
             AppRouteNames.buyerReferences,
             RemainingL10n.references,
-            Icons.diversity_3_outlined,
+            PhosphorIconsLight.usersThree,
           ),
           item(
             AppRouteNames.buyerSettings,
             CoreL10n.settings,
-            Icons.settings_outlined,
+            PhosphorIconsLight.gear,
           ),
         ],
       ),

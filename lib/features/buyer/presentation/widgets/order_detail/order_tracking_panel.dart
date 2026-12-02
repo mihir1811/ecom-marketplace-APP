@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/error/failure.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -52,7 +53,7 @@ class OrderTrackingPanel extends ConsumerWidget {
               ? e.message
               : context.tr(AccountCommerceL10n.trackingLoadFailed),
           tone: AtelierTone.ruby,
-          icon: Icons.error_outline_rounded,
+          icon: PhosphorIconsLight.warningCircle,
           actionLabel: context.tr(AccountCommerceL10n.retry),
           onAction: () => ref.invalidate(orderShipmentsProvider(orderId)),
         ),
@@ -61,7 +62,7 @@ class OrderTrackingPanel extends ConsumerWidget {
             return Row(
               children: [
                 const AtelierIconBadge(
-                  icon: Icons.local_shipping_outlined,
+                  icon: PhosphorIconsLight.truck,
                   tone: AtelierTone.neutral,
                   size: 44,
                 ),
@@ -136,7 +137,7 @@ class _ShipmentCard extends ConsumerWidget {
               AtelierPill(
                 label: _titleCase(detail.status),
                 tone: _shipmentTone(detail.status),
-                icon: Icons.local_shipping_outlined,
+                icon: PhosphorIconsLight.truck,
               ),
               const Spacer(),
               if (detail.carrier != null && detail.carrier!.trim().isNotEmpty)
@@ -170,7 +171,7 @@ class _ShipmentCard extends ConsumerWidget {
                           messenger,
                           palette,
                           'Tracking number copied',
-                          icon: Icons.copy_rounded,
+                          icon: PhosphorIconsLight.copy,
                         );
                       },
                       semanticLabel: 'Copy tracking number',
@@ -187,7 +188,11 @@ class _ShipmentCard extends ConsumerWidget {
                             ),
                           ),
                           const SizedBox(width: 5),
-                          Icon(Icons.copy_rounded, size: 13, color: p.gold),
+                          Icon(
+                            PhosphorIconsLight.copy,
+                            size: 13,
+                            color: p.gold,
+                          ),
                         ],
                       ),
                     ),

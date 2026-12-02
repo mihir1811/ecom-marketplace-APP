@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -114,11 +115,11 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen>
             label: s.label,
             selected: s == _filters.sort,
             icon: switch (s) {
-              SellerOrderSort.newest => Icons.south_rounded,
-              SellerOrderSort.oldest => Icons.north_rounded,
-              SellerOrderSort.highestValue => Icons.trending_up_rounded,
-              SellerOrderSort.lowestValue => Icons.trending_down_rounded,
-              SellerOrderSort.customerName => Icons.sort_by_alpha_rounded,
+              SellerOrderSort.newest => PhosphorIconsLight.arrowDown,
+              SellerOrderSort.oldest => PhosphorIconsLight.arrowUp,
+              SellerOrderSort.highestValue => PhosphorIconsLight.trendUp,
+              SellerOrderSort.lowestValue => PhosphorIconsLight.trendDown,
+              SellerOrderSort.customerName => PhosphorIconsLight.sortAscending,
             },
           ),
       ],
@@ -170,13 +171,13 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen>
                         AtelierSegment(
                           value: false,
                           label: context.tr(RemainingL10n.orders),
-                          icon: Icons.receipt_long_outlined,
+                          icon: PhosphorIconsLight.receipt,
                           count: orderTotal,
                         ),
                         AtelierSegment(
                           value: true,
                           label: 'Refunds',
-                          icon: Icons.replay_rounded,
+                          icon: PhosphorIconsLight.arrowCounterClockwise,
                           count: refundTotal,
                         ),
                       ],
@@ -227,7 +228,7 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen>
                         ),
                         const SizedBox(width: AtelierSpace.s8),
                         AtelierIconButton(
-                          icon: Icons.swap_vert_rounded,
+                          icon: PhosphorIconsLight.arrowsDownUp,
                           tooltip: 'Sort: ${_filters.sort.label}',
                           filled: true,
                           size: 44,
@@ -236,7 +237,7 @@ class _SellerOrdersScreenState extends ConsumerState<SellerOrdersScreen>
                         ),
                         const SizedBox(width: AtelierSpace.s6),
                         AtelierIconButton(
-                          icon: Icons.tune_rounded,
+                          icon: PhosphorIconsLight.slidersHorizontal,
                           tooltip: 'Filters',
                           filled: true,
                           size: 44,
@@ -471,7 +472,7 @@ class _FilterSheetState extends State<_FilterSheet> {
             ),
             child: Row(
               children: [
-                Icon(Icons.date_range_rounded, size: 18, color: p.gold),
+                Icon(PhosphorIconsLight.calendarBlank, size: 18, color: p.gold),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -487,7 +488,7 @@ class _FilterSheetState extends State<_FilterSheet> {
                 ),
                 if (_draft.hasDateRange)
                   AtelierIconButton(
-                    icon: Icons.close_rounded,
+                    icon: PhosphorIconsLight.x,
                     tooltip: 'Clear dates',
                     size: 32,
                     onPressed: () => setState(
@@ -623,10 +624,10 @@ class _CategoryList extends StatelessWidget {
         children: [
           AtelierEmptyState(
             icon: filtered
-                ? Icons.filter_alt_off_outlined
+                ? PhosphorIconsLight.funnelX
                 : category.isRefund
-                ? Icons.replay_rounded
-                : Icons.receipt_long_outlined,
+                ? PhosphorIconsLight.arrowCounterClockwise
+                : PhosphorIconsLight.receipt,
             title: filtered ? 'No matches' : 'Nothing here yet',
             message: filtered
                 ? 'No ${category.label.toLowerCase()} match these filters.'
@@ -642,7 +643,7 @@ class _CategoryList extends StatelessWidget {
           AtelierNotice(
             text: errorMessage!,
             tone: AtelierTone.ruby,
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsLight.warningCircle,
             actionLabel: context.tr(RemainingL10n.retry),
             onAction: onRefresh,
           ),
@@ -706,10 +707,10 @@ class _RefundCard extends ConsumerWidget {
       RefundStatus.cancelled => AtelierTone.neutral,
     };
     final statusIcon = switch (refund.status) {
-      RefundStatus.pending => Icons.schedule_rounded,
-      RefundStatus.accepted => Icons.check_circle_rounded,
-      RefundStatus.rejected => Icons.cancel_outlined,
-      RefundStatus.cancelled => Icons.block_rounded,
+      RefundStatus.pending => PhosphorIconsLight.clock,
+      RefundStatus.accepted => PhosphorIconsFill.checkCircle,
+      RefundStatus.rejected => PhosphorIconsLight.xCircle,
+      RefundStatus.cancelled => PhosphorIconsLight.prohibit,
     };
     final statusLabel = switch (refund.status) {
       RefundStatus.pending => 'Refund requested',
@@ -804,7 +805,7 @@ class _RefundCard extends ConsumerWidget {
                       ),
                       const SizedBox(width: 4),
                       Icon(
-                        Icons.arrow_outward_rounded,
+                        PhosphorIconsLight.arrowUpRight,
                         size: 14,
                         color: p.gold,
                       ),
@@ -864,7 +865,7 @@ class _RefundCard extends ConsumerWidget {
                 Expanded(
                   child: AtelierButton(
                     label: context.tr(RemainingL10n.reject),
-                    icon: Icons.close_rounded,
+                    icon: PhosphorIconsLight.x,
                     compact: true,
                     variant: AtelierButtonVariant.danger,
                     onPressed: mutating
@@ -876,7 +877,7 @@ class _RefundCard extends ConsumerWidget {
                 Expanded(
                   child: AtelierButton(
                     label: context.tr(RemainingL10n.accept),
-                    icon: Icons.check_rounded,
+                    icon: PhosphorIconsLight.check,
                     compact: true,
                     loading: mutating,
                     variant: AtelierButtonVariant.gold,
@@ -915,7 +916,7 @@ class _RefundCard extends ConsumerWidget {
         title: ctx.tr(RemainingL10n.acceptRefund),
         message: ctx.tr(RemainingL10n.thisTriggersARazorpayRefundForThe),
         confirmLabel: ctx.tr(RemainingL10n.accept),
-        icon: Icons.currency_exchange_rounded,
+        icon: PhosphorIconsLight.arrowsLeftRight,
         onConfirm: (ref) => _outcome(
           ref.read(refundMutationProvider.notifier).accept(refund.id),
         ),

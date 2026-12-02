@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -190,7 +191,7 @@ class GemstoneHueOrb extends StatelessWidget {
         ),
       ),
       child: Icon(
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         size: size * 0.45,
         color: Colors.white.withValues(alpha: 0.55),
       ),

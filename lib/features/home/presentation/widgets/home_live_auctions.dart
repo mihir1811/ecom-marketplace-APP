@@ -18,6 +18,7 @@ import 'home_section.dart';
 import '../../../../core/widgets/luxe/press_tilt.dart';
 import '../../../../core/widgets/luxe/scroll_reveal.dart';
 import 'package:flutter/foundation.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import '../../../../core/theme/app_palette.dart';
 
 const _liveQuery = AuctionFeedQuery(kind: AuctionFeedKind.live);
@@ -229,7 +230,7 @@ class _AuctionCard extends StatelessWidget {
                         color: palette.surfaceRaised,
                         child: image == null || image.isEmpty
                             ? Icon(
-                                Icons.diamond_outlined,
+                                PhosphorIconsLight.diamond,
                                 size: 40,
                                 color: palette.inkFaint,
                               )

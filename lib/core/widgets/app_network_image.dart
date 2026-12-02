@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:octo_image/octo_image.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../utils/cdn_image_url.dart';
@@ -173,7 +174,7 @@ class AppNetworkImage extends StatelessWidget {
     color: AppColors.surface(context),
     child: Center(
       child: Icon(
-        Icons.image_not_supported_outlined,
+        PhosphorIconsLight.imageBroken,
         color: AppColors.bronzeLight,
         size: 28,
       ),

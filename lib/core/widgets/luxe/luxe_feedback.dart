@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/luxe_scope.dart';
@@ -163,7 +164,9 @@ class LuxeStateView extends StatelessWidget {
                 LuxeButton(
                   label: actionLabel!,
                   onPressed: onAction,
-                  icon: tone == LuxeTone.error ? Icons.refresh_rounded : null,
+                  icon: tone == LuxeTone.error
+                      ? PhosphorIconsLight.arrowClockwise
+                      : null,
                 ),
               ],
               if (secondaryLabel != null) ...[
@@ -263,7 +266,7 @@ Future<T?> showLuxeSheet<T>(
                           sheetContext,
                         ).closeButtonTooltip,
                         onPressed: () => Navigator.of(sheetContext).pop(),
-                        icon: Icon(Icons.close_rounded, color: p.inkMuted),
+                        icon: Icon(PhosphorIconsLight.x, color: p.inkMuted),
                       ),
                     ],
                   ),

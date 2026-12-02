@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -82,7 +83,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
       message: context.tr(RemainingL10n.thisWillMarkTheTicketAsClosed),
       confirmLabel: context.tr(RemainingL10n.close),
       cancelLabel: context.tr(RemainingL10n.cancel),
-      icon: Icons.lock_outline_rounded,
+      icon: PhosphorIconsLight.lockSimple,
     );
     if (!confirmed || !mounted) return;
 
@@ -163,19 +164,19 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
                 AtelierSegment(
                   value: HelpQuestionStatus.open,
                   label: HelpQuestionStatus.open.label,
-                  icon: Icons.schedule_rounded,
+                  icon: PhosphorIconsLight.clock,
                   count: openCount,
                 ),
                 AtelierSegment(
                   value: HelpQuestionStatus.answered,
                   label: HelpQuestionStatus.answered.label,
-                  icon: Icons.mark_email_read_outlined,
+                  icon: PhosphorIconsLight.envelopeSimpleOpen,
                   count: answeredCount,
                 ),
                 AtelierSegment(
                   value: HelpQuestionStatus.closed,
                   label: HelpQuestionStatus.closed.label,
-                  icon: Icons.lock_outline_rounded,
+                  icon: PhosphorIconsLight.lockSimple,
                   count: closedCount,
                 ),
               ],
@@ -193,7 +194,9 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
         tooltip: hasDraft
             ? 'Continue your draft'
             : context.tr(RemainingL10n.newQuestion),
-        icon: hasDraft ? Icons.edit_note_rounded : Icons.add_rounded,
+        icon: hasDraft
+            ? PhosphorIconsLight.notePencil
+            : PhosphorIconsLight.plus,
         onPressed: _compose,
       ),
       child: ColoredBox(color: p.canvas, child: page),
@@ -219,7 +222,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
         AtelierCard(
           child: AtelierEmptyState(
             compact: true,
-            icon: Icons.forum_outlined,
+            icon: PhosphorIconsLight.chats,
             title: 'No questions yet',
             message: context.tr(RemainingL10n.noQuestionsYetSubmitOneAboveAnd),
             actionLabel: context.tr(RemainingL10n.newQuestion),
@@ -232,7 +235,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
       if (visible.isEmpty)
         AtelierEmptyState(
           compact: true,
-          icon: Icons.filter_alt_off_outlined,
+          icon: PhosphorIconsLight.funnelX,
           title: 'Nothing here',
           message:
               'No ${_filter?.label.toLowerCase() ?? ''} questions right now.',
@@ -261,7 +264,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
         AtelierNotice(
           text: s.errorMessage!,
           tone: AtelierTone.ruby,
-          icon: Icons.cloud_off_rounded,
+          icon: PhosphorIconsLight.cloudSlash,
           actionLabel: context.tr(RemainingL10n.retry),
           onAction: () =>
               ref.read(helpQuestionListProvider.notifier).loadMore(),
@@ -289,7 +292,7 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
                   : AtelierButton(
                       key: const ValueKey('more'),
                       label: context.tr(RemainingL10n.loadMore),
-                      icon: Icons.expand_more_rounded,
+                      icon: PhosphorIconsLight.caretDown,
                       variant: AtelierButtonVariant.secondary,
                       compact: true,
                       onPressed: () => ref
@@ -304,12 +307,12 @@ class _HelpCenterScreenState extends ConsumerState<HelpCenterScreen> {
 }
 
 IconData _issueIcon(HelpIssueType type) => switch (type) {
-  HelpIssueType.accountIssues => Icons.manage_accounts_outlined,
-  HelpIssueType.billingPayments => Icons.payments_outlined,
-  HelpIssueType.technicalIssues => Icons.build_circle_outlined,
-  HelpIssueType.featureRequests => Icons.lightbulb_outline_rounded,
-  HelpIssueType.generalInquiry => Icons.help_outline_rounded,
-  HelpIssueType.others => Icons.more_horiz_rounded,
+  HelpIssueType.accountIssues => PhosphorIconsLight.userGear,
+  HelpIssueType.billingPayments => PhosphorIconsLight.money,
+  HelpIssueType.technicalIssues => PhosphorIconsLight.wrench,
+  HelpIssueType.featureRequests => PhosphorIconsLight.lightbulb,
+  HelpIssueType.generalInquiry => PhosphorIconsLight.question,
+  HelpIssueType.others => PhosphorIconsLight.dotsThree,
 };
 
 String _issueHint(HelpIssueType type, {required bool seller}) => switch (type) {
@@ -325,14 +328,14 @@ String _issueHint(HelpIssueType type, {required bool seller}) => switch (type) {
 };
 
 (AtelierTone, IconData) _statusLook(HelpQuestionStatus s) => switch (s) {
-  HelpQuestionStatus.open => (AtelierTone.amber, Icons.schedule_rounded),
+  HelpQuestionStatus.open => (AtelierTone.amber, PhosphorIconsLight.clock),
   HelpQuestionStatus.answered => (
     AtelierTone.emerald,
-    Icons.mark_email_read_outlined,
+    PhosphorIconsLight.envelopeSimpleOpen,
   ),
   HelpQuestionStatus.closed => (
     AtelierTone.neutral,
-    Icons.lock_outline_rounded,
+    PhosphorIconsLight.lockSimple,
   ),
 };
 
@@ -366,7 +369,7 @@ class _TopicDropdownState extends State<_TopicDropdown> {
               padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
               child: Row(
                 children: [
-                  Icon(Icons.support_agent_rounded, size: 20, color: p.gold),
+                  Icon(PhosphorIconsLight.headset, size: 20, color: p.gold),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -377,7 +380,7 @@ class _TopicDropdownState extends State<_TopicDropdown> {
                   AnimatedRotation(
                     turns: _open ? 0.5 : 0,
                     duration: AtelierMotion.base,
-                    child: Icon(Icons.expand_more_rounded, color: p.muted),
+                    child: Icon(PhosphorIconsLight.caretDown, color: p.muted),
                   ),
                 ],
               ),
@@ -435,7 +438,7 @@ class _TopicDropdownState extends State<_TopicDropdown> {
                                   ),
                                 ),
                                 Icon(
-                                  Icons.chevron_right_rounded,
+                                  PhosphorIconsLight.caretRight,
                                   size: 18,
                                   color: p.gold,
                                 ),
@@ -541,7 +544,7 @@ class _TicketCard extends StatelessWidget {
                           Row(
                             children: [
                               Icon(
-                                Icons.support_agent_rounded,
+                                PhosphorIconsLight.headset,
                                 size: 14,
                                 color: p.emerald,
                               ),
@@ -574,7 +577,7 @@ class _TicketCard extends StatelessWidget {
                         duration: AtelierMotion.base,
                         curve: AtelierMotion.emphasized,
                         child: Icon(
-                          Icons.keyboard_arrow_down_rounded,
+                          PhosphorIconsLight.caretDown,
                           size: 20,
                           color: p.muted,
                         ),
@@ -645,7 +648,7 @@ class _TicketCard extends StatelessWidget {
                               label: context.tr(
                                 RemainingL10n.closeQuestionAction,
                               ),
-                              icon: Icons.lock_outline_rounded,
+                              icon: PhosphorIconsLight.lockSimple,
                               variant: AtelierButtonVariant.secondary,
                               compact: true,
                               loading: closing,
@@ -685,7 +688,7 @@ class _ReplyPanel extends StatelessWidget {
           Row(
             children: [
               const AtelierIconBadge(
-                icon: Icons.support_agent_rounded,
+                icon: PhosphorIconsLight.headset,
                 tone: AtelierTone.emerald,
                 size: 30,
               ),
@@ -896,8 +899,8 @@ class _QuestionComposerState extends ConsumerState<_QuestionComposer> {
                           ? AtelierTone.ruby
                           : AtelierTone.amber,
                       icon: _failure != null
-                          ? Icons.cloud_off_rounded
-                          : Icons.info_outline_rounded,
+                          ? PhosphorIconsLight.cloudSlash
+                          : PhosphorIconsLight.info,
                     ),
                   ),
           ),
@@ -906,7 +909,7 @@ class _QuestionComposerState extends ConsumerState<_QuestionComposer> {
             index: 4,
             child: AtelierButton(
               label: context.tr(RemainingL10n.submitQuestion),
-              icon: Icons.send_rounded,
+              icon: PhosphorIconsLight.paperPlaneRight,
               variant: AtelierButtonVariant.gold,
               loading: _submitting,
               expand: true,

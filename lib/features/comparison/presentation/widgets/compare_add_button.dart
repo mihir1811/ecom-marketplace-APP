@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 
@@ -48,7 +49,7 @@ class CompareAddButton extends StatelessWidget {
               color: fill,
               border: Border.all(color: border),
             ),
-            child: Icon(Icons.add, size: size * 0.55, color: ink),
+            child: Icon(PhosphorIconsLight.plus, size: size * 0.55, color: ink),
           ),
         ),
       ),

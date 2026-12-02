@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -219,7 +220,7 @@ class _Bar extends StatelessWidget {
                 width: 12,
                 child: Text('$star', style: LuxeType.label(tone, size: 12)),
               ),
-              Icon(Icons.star_rounded, size: 12, color: p.accent),
+              Icon(PhosphorIconsFill.star, size: 12, color: p.accent),
               const SizedBox(width: 6),
               Expanded(
                 child: ClipRRect(
@@ -307,13 +308,17 @@ class JewelryReviewListBar extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.sort_rounded, size: 16, color: p.inkMuted),
+                Icon(
+                  PhosphorIconsLight.sortAscending,
+                  size: 16,
+                  color: p.inkMuted,
+                ),
                 const SizedBox(width: 4),
                 Text(
                   sortLabel(context, sort),
                   style: LuxeType.label(p.ink, size: 12.5),
                 ),
-                Icon(Icons.arrow_drop_down_rounded, color: p.inkMuted),
+                Icon(PhosphorIconsLight.caretDown, color: p.inkMuted),
               ],
             ),
           ),

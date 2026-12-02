@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -90,11 +91,7 @@ class _CartPromoSectionState extends ConsumerState<CartPromoSection> {
                 shape: BoxShape.circle,
                 color: p.positive.withValues(alpha: 0.12),
               ),
-              child: Icon(
-                Icons.local_offer_rounded,
-                size: 16,
-                color: p.positive,
-              ),
+              child: Icon(PhosphorIconsFill.tag, size: 16, color: p.positive),
             ),
             const SizedBox(width: 8),
             Expanded(
@@ -131,7 +128,7 @@ class _CartPromoSectionState extends ConsumerState<CartPromoSection> {
               padding: const EdgeInsets.fromLTRB(12, 10, 10, 10),
               child: Row(
                 children: [
-                  Icon(Icons.local_offer_outlined, size: 18, color: p.accent),
+                  Icon(PhosphorIconsLight.tag, size: 18, color: p.accent),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -143,7 +140,10 @@ class _CartPromoSectionState extends ConsumerState<CartPromoSection> {
                     turns: _expanded ? 0.5 : 0,
                     duration: LuxeMotion.medium,
                     curve: LuxeMotion.settle,
-                    child: Icon(Icons.expand_more_rounded, color: p.inkMuted),
+                    child: Icon(
+                      PhosphorIconsLight.caretDown,
+                      color: p.inkMuted,
+                    ),
                   ),
                 ],
               ),

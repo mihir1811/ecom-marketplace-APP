@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../features/seller/presentation/atelier/atelier_components.dart';
 import '../../../features/seller/presentation/atelier/atelier_motion.dart';
@@ -137,7 +138,7 @@ class AppNavDrawer extends ConsumerWidget {
                       ),
                     ),
                     AtelierIconButton(
-                      icon: Icons.close_rounded,
+                      icon: PhosphorIconsLight.x,
                       tooltip: context.tr(CoreL10n.close),
                       onPressed: () => closeAppDrawer(context),
                     ),
@@ -158,7 +159,7 @@ class AppNavDrawer extends ConsumerWidget {
                 child: AtelierPill(
                   label: context.tr(NavL10n.pendingLocked),
                   tone: AtelierTone.amber,
-                  icon: Icons.lock_clock_outlined,
+                  icon: PhosphorIconsLight.lockSimple,
                 ),
               ),
             const AtelierHairline(),
@@ -201,7 +202,7 @@ class AppNavDrawer extends ConsumerWidget {
                     Expanded(
                       child: AtelierButton(
                         label: context.tr(NavL10n.home),
-                        icon: Icons.home_outlined,
+                        icon: PhosphorIconsLight.house,
                         variant: AtelierButtonVariant.secondary,
                         compact: true,
                         onPressed: () => _go(context, AppRouteNames.home),
@@ -211,7 +212,7 @@ class AppNavDrawer extends ConsumerWidget {
                     Expanded(
                       child: AtelierButton(
                         label: context.tr(AccountCommerceL10n.signOut),
-                        icon: Icons.logout_rounded,
+                        icon: PhosphorIconsLight.signOut,
                         variant: AtelierButtonVariant.danger,
                         compact: true,
                         onPressed: () => _signOut(context, ref),

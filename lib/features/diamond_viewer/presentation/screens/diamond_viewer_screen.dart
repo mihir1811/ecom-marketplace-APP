@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -101,7 +102,7 @@ class _DiamondViewerScreenState extends State<DiamondViewerScreen> {
               child: Row(
                 children: [
                   LuxeIconButton(
-                    icon: Icons.close_rounded,
+                    icon: PhosphorIconsLight.x,
                     tooltip: context.tr(CatalogL10n.close),
                     glass: true,
                     size: 42,
@@ -138,7 +139,7 @@ class _DiamondViewerScreenState extends State<DiamondViewerScreen> {
                   ),
                   const SizedBox(width: 6),
                   LuxeIconButton(
-                    icon: Icons.refresh_rounded,
+                    icon: PhosphorIconsLight.arrowClockwise,
                     tooltip: context.tr(CatalogL10n.tryAgain),
                     glass: true,
                     size: 42,
@@ -201,9 +202,9 @@ class _GestureHints extends StatelessWidget {
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                hint(Icons.swipe_rounded, 'Drag to rotate'),
+                hint(PhosphorIconsLight.handSwipeLeft, 'Drag to rotate'),
                 const SizedBox(width: 14),
-                hint(Icons.pinch_rounded, 'Pinch to zoom'),
+                hint(PhosphorIconsLight.handGrabbing, 'Pinch to zoom'),
               ],
             ),
             const SizedBox(height: 5),

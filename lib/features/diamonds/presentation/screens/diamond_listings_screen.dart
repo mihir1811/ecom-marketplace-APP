@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -272,7 +273,7 @@ class _DiamondListingsScreenState extends ConsumerState<DiamondListingsScreen>
       cardOf: card,
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.diamond_outlined,
+        icon: PhosphorIconsLight.diamond,
         title: context.tr(DiamondFlowL10n.emptyTitle),
         message: context.tr(DiamondFlowL10n.emptyBody),
         actionLabel: context.tr(DiamondFlowL10n.editFilters),
@@ -282,7 +283,7 @@ class _DiamondListingsScreenState extends ConsumerState<DiamondListingsScreen>
             ref.read(diamondListProvider.notifier).resetFiltersAndReload(),
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(DiamondFlowL10n.errorTitle),
         message: message,

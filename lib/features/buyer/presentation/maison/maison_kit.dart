@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -211,7 +212,7 @@ class MaisonSearchRow extends StatelessWidget {
         ),
         const SizedBox(width: AtelierSpace.s8),
         AtelierIconButton(
-          icon: Icons.swap_vert_rounded,
+          icon: PhosphorIconsLight.arrowsDownUp,
           tooltip: 'Sort: $sortLabel',
           filled: true,
           size: 46,
@@ -344,7 +345,7 @@ class MaisonListFooter extends StatelessWidget {
         child: AtelierNotice(
           text: errorMessage!,
           tone: AtelierTone.ruby,
-          icon: Icons.error_outline_rounded,
+          icon: PhosphorIconsLight.warningCircle,
           actionLabel: 'Retry',
           onAction: onLoadMore,
         ),
@@ -354,7 +355,7 @@ class MaisonListFooter extends StatelessWidget {
         key: const ValueKey('more'),
         child: AtelierButton(
           label: 'Show more',
-          icon: Icons.expand_more_rounded,
+          icon: PhosphorIconsLight.caretDown,
           compact: true,
           variant: AtelierButtonVariant.ghost,
           onPressed: onLoadMore,
@@ -369,7 +370,7 @@ class MaisonListFooter extends StatelessWidget {
           children: [
             Container(width: 24, height: 1, color: p.hairline),
             const SizedBox(width: 8),
-            Icon(Icons.diamond_outlined, size: 12, color: p.gold),
+            Icon(PhosphorIconsLight.diamond, size: 12, color: p.gold),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
@@ -529,7 +530,7 @@ class _MaisonActionDialogState extends ConsumerState<MaisonActionDialog> {
                       child: AtelierNotice(
                         text: _error!,
                         tone: AtelierTone.ruby,
-                        icon: Icons.error_outline_rounded,
+                        icon: PhosphorIconsLight.warningCircle,
                       ),
                     ),
             ),
@@ -601,7 +602,7 @@ void showMaisonToast(
           ),
           child: Row(
             children: [
-              Icon(icon ?? Icons.auto_awesome_rounded, size: 18, color: accent),
+              Icon(icon ?? PhosphorIconsLight.info, size: 18, color: accent),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

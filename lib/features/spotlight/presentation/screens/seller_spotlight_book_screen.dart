@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -56,7 +57,7 @@ class SellerSpotlightBookScreen extends ConsumerWidget {
                       o.blockedReason ??
                       'Advertising opens once your seller account is verified.',
                   tone: AtelierTone.amber,
-                  icon: Icons.lock_outline_rounded,
+                  icon: PhosphorIconsLight.lockSimple,
                 ),
               ],
             ),
@@ -422,7 +423,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
           'approves it; if it is rejected or not reviewed in time, the '
           'payment comes back.',
       confirmLabel: 'Pay and book',
-      icon: Icons.campaign_outlined,
+      icon: PhosphorIconsLight.megaphoneSimple,
     );
     if (!ok || !mounted) return;
 
@@ -496,7 +497,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
               '${e.message}\n\nAdd ${maisonInr(need > 0 ? need : 0)} to book '
               'this ad.',
           confirmLabel: 'Top up',
-          icon: Icons.account_balance_wallet_outlined,
+          icon: PhosphorIconsLight.wallet,
         );
         if (topUp && mounted) context.push(AppRouteNames.sellerWallet);
       case SpotlightError.placementClosed:
@@ -583,7 +584,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
             AtelierNotice(
               text: _serverError!,
               tone: AtelierTone.ruby,
-              icon: Icons.error_outline_rounded,
+              icon: PhosphorIconsLight.warningCircle,
             ),
           ],
           if (_submitted && blocker != null && _serverError == null) ...[
@@ -595,7 +596,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
             label: _booking
                 ? 'Booking…'
                 : 'Pay ${maisonInr(_expected)} and book',
-            icon: Icons.lock_outline_rounded,
+            icon: PhosphorIconsLight.lockSimple,
             expand: true,
             loading: _booking,
             onPressed: _booking ? null : _book,
@@ -667,7 +668,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
                 ),
               ),
               AtelierIconButton(
-                icon: Icons.remove_rounded,
+                icon: PhosphorIconsLight.minus,
                 tooltip: 'Fewer days',
                 onPressed: _days > rate.minDays
                     ? () => _setDays(_days - 1)
@@ -682,7 +683,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
                 ),
               ),
               AtelierIconButton(
-                icon: Icons.add_rounded,
+                icon: PhosphorIconsLight.plus,
                 tooltip: 'More days',
                 onPressed: _days < rate.maxDays
                     ? () => _setDays(_days + 1)
@@ -800,7 +801,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
                       ),
                     ),
                     AtelierIconButton(
-                      icon: Icons.close_rounded,
+                      icon: PhosphorIconsLight.x,
                       tooltip: 'Remove',
                       size: 32,
                       onPressed: () => setState(() {
@@ -816,7 +817,7 @@ class _BookingFormState extends ConsumerState<_BookingForm> {
               ),
             AtelierButton(
               label: _products.isEmpty ? 'Choose products' : 'Change products',
-              icon: Icons.inventory_2_outlined,
+              icon: PhosphorIconsLight.package,
               variant: AtelierButtonVariant.secondary,
               onPressed: _category == null ? null : _pickProducts,
             ),
@@ -1002,8 +1003,8 @@ class _RateCard extends StatelessWidget {
         children: [
           Icon(
             selected
-                ? Icons.radio_button_checked_rounded
-                : Icons.radio_button_off_rounded,
+                ? PhosphorIconsFill.radioButton
+                : PhosphorIconsLight.circle,
             color: selected ? p.gold : p.muted,
             size: 20,
           ),
@@ -1102,7 +1103,7 @@ class _ImageSlot extends StatelessWidget {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Icon(
-                                  Icons.add_photo_alternate_outlined,
+                                  PhosphorIconsLight.imageSquare,
                                   color: p.muted,
                                 ),
                                 const SizedBox(height: 4),
@@ -1118,7 +1119,7 @@ class _ImageSlot extends StatelessWidget {
                       top: 6,
                       right: 6,
                       child: AtelierIconButton(
-                        icon: Icons.close_rounded,
+                        icon: PhosphorIconsLight.x,
                         tooltip: 'Remove',
                         size: 30,
                         filled: true,

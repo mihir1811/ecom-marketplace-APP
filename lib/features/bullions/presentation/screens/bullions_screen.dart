@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
@@ -270,7 +271,7 @@ class _BullionsScreenState extends ConsumerState<BullionsScreen>
             ),
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.account_balance_wallet_outlined,
+        icon: PhosphorIconsLight.wallet,
         title: context.tr(CatalogL10n.noBullions),
         message: context.tr(CatalogL10n.adjustBullionFilters),
         actionLabel: context.tr(DiamondFlowL10n.editFilters),
@@ -279,7 +280,7 @@ class _BullionsScreenState extends ConsumerState<BullionsScreen>
         onSecondary: _clearAll,
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(CatalogFlowL10n.errorTitle),
         message: message,

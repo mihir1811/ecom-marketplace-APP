@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
@@ -242,7 +243,7 @@ class _WatchesScreenState extends ConsumerState<WatchesScreen>
             ),
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.watch_outlined,
+        icon: PhosphorIconsLight.watch,
         title: context.tr(CatalogL10n.noWatches),
         message: context.tr(CatalogL10n.adjustWatchFilters),
         actionLabel: context.tr(DiamondFlowL10n.editFilters),
@@ -251,7 +252,7 @@ class _WatchesScreenState extends ConsumerState<WatchesScreen>
         onSecondary: _clearAll,
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(CatalogFlowL10n.errorTitle),
         message: message,

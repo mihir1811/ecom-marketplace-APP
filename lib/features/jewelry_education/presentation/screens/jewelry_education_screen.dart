@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -165,24 +166,20 @@ class _Pieces extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      (
-        JewelryType.ring,
-        Icons.radio_button_unchecked_rounded,
-        JewelryEduL10n.ringBody,
-      ),
+      (JewelryType.ring, PhosphorIconsLight.circle, JewelryEduL10n.ringBody),
       (
         JewelryType.earrings,
-        Icons.water_drop_outlined,
+        PhosphorIconsLight.drop,
         JewelryEduL10n.earringsBody,
       ),
       (
         JewelryType.necklace,
-        Icons.diamond_outlined,
+        PhosphorIconsLight.diamond,
         JewelryEduL10n.necklaceBody,
       ),
       (
         JewelryType.bracelet,
-        Icons.all_inclusive_rounded,
+        PhosphorIconsLight.infinity,
         JewelryEduL10n.braceletBody,
       ),
     ];
@@ -330,20 +327,28 @@ class _Settings extends StatelessWidget {
   Widget build(BuildContext context) {
     final points = [
       (
-        Icons.front_hand_outlined,
+        PhosphorIconsLight.hand,
         JewelryEduL10n.prong6,
         JewelryEduL10n.prongBody,
       ),
-      (Icons.circle_outlined, JewelryEduL10n.bezel, JewelryEduL10n.bezelBody),
-      (Icons.flare_outlined, JewelryEduL10n.halo, JewelryEduL10n.haloBody),
       (
-        Icons.more_horiz_rounded,
+        PhosphorIconsLight.circle,
+        JewelryEduL10n.bezel,
+        JewelryEduL10n.bezelBody,
+      ),
+      (PhosphorIconsLight.sunDim, JewelryEduL10n.halo, JewelryEduL10n.haloBody),
+      (
+        PhosphorIconsLight.dotsThree,
         JewelryEduL10n.threeStone,
         JewelryEduL10n.threeStoneBody,
       ),
-      (Icons.grain_rounded, JewelryEduL10n.pave, JewelryEduL10n.paveBody),
       (
-        Icons.architecture_rounded,
+        PhosphorIconsLight.dotsNine,
+        JewelryEduL10n.pave,
+        JewelryEduL10n.paveBody,
+      ),
+      (
+        PhosphorIconsLight.compassTool,
         JewelryEduL10n.cathedral,
         JewelryEduL10n.cathedralBody,
       ),
@@ -448,17 +453,9 @@ class _Earrings extends StatelessWidget {
   Widget build(BuildContext context) => const _PointsSection(
     title: JewelryEduL10n.earTitle,
     points: [
-      (
-        Icons.fiber_manual_record_outlined,
-        JewelryEduL10n.stud,
-        JewelryEduL10n.studBody,
-      ),
-      (Icons.water_drop_outlined, JewelryEduL10n.drop, JewelryEduL10n.dropBody),
-      (
-        Icons.radio_button_unchecked_rounded,
-        JewelryEduL10n.hoop,
-        JewelryEduL10n.hoopBody,
-      ),
+      (PhosphorIconsLight.circle, JewelryEduL10n.stud, JewelryEduL10n.studBody),
+      (PhosphorIconsLight.drop, JewelryEduL10n.drop, JewelryEduL10n.dropBody),
+      (PhosphorIconsLight.circle, JewelryEduL10n.hoop, JewelryEduL10n.hoopBody),
     ],
   );
 }
@@ -527,13 +524,17 @@ class _Bracelets extends StatelessWidget {
     title: JewelryEduL10n.braceletTitle,
     points: [
       (
-        Icons.auto_awesome_outlined,
+        PhosphorIconsLight.circlesThree,
         JewelryEduL10n.tennis,
         JewelryEduL10n.tennisBody,
       ),
-      (Icons.circle_outlined, JewelryEduL10n.bangle, JewelryEduL10n.bangleBody),
       (
-        Icons.link_rounded,
+        PhosphorIconsLight.circle,
+        JewelryEduL10n.bangle,
+        JewelryEduL10n.bangleBody,
+      ),
+      (
+        PhosphorIconsLight.link,
         JewelryEduL10n.chainBracelet,
         JewelryEduL10n.chainBraceletBody,
       ),
@@ -549,10 +550,10 @@ class _Care extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = LuxePalette.of(context);
     const tips = [
-      (Icons.wash_outlined, JewelryEduL10n.careClean),
-      (Icons.inventory_2_outlined, JewelryEduL10n.careStore),
-      (Icons.search_rounded, JewelryEduL10n.careProngs),
-      (Icons.auto_fix_high_outlined, JewelryEduL10n.careRhodium),
+      (PhosphorIconsLight.drop, JewelryEduL10n.careClean),
+      (PhosphorIconsLight.package, JewelryEduL10n.careStore),
+      (PhosphorIconsLight.magnifyingGlass, JewelryEduL10n.careProngs),
+      (PhosphorIconsLight.dropHalf, JewelryEduL10n.careRhodium),
     ];
     return EduSection(
       children: [
@@ -667,7 +668,7 @@ class _FinalCta extends StatelessWidget {
                   LuxeButton(
                     label: context.tr(JewelryEduL10n.browseJewelry),
                     variant: LuxeButtonVariant.accent,
-                    trailingIcon: Icons.arrow_forward_rounded,
+                    trailingIcon: PhosphorIconsLight.arrowRight,
                     onPressed: onBrowse,
                   ),
                 ],

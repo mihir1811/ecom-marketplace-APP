@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../l10n/app_localizations.dart';
@@ -149,8 +150,8 @@ class _CatalogSearchAddFieldState extends State<CatalogSearchAddField> {
                     prefixIcon: widget.supportsExclude
                         ? Icon(
                             excluding
-                                ? Icons.block_rounded
-                                : Icons.add_circle_outline_rounded,
+                                ? PhosphorIconsLight.prohibit
+                                : PhosphorIconsLight.plusCircle,
                             size: 16,
                             color: excluding
                                 ? AppColors.terracotta
@@ -232,7 +233,7 @@ class _CatalogSearchAddFieldState extends State<CatalogSearchAddField> {
                   side: BorderSide(color: fill),
                   visualDensity: VisualDensity.compact,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  deleteIcon: const Icon(Icons.close, size: 16),
+                  deleteIcon: const Icon(PhosphorIconsLight.x, size: 16),
                   onDeleted: widget.onRemove == null
                       ? null
                       : () => widget.onRemove!(value),
@@ -254,7 +255,7 @@ class _CatalogSearchAddFieldState extends State<CatalogSearchAddField> {
                 InputChip(
                   key: ValueKey('x-$value'),
                   avatar: const Icon(
-                    Icons.block_rounded,
+                    PhosphorIconsLight.prohibit,
                     size: 14,
                     color: AppColors.terracotta,
                   ),
@@ -278,7 +279,7 @@ class _CatalogSearchAddFieldState extends State<CatalogSearchAddField> {
                   ),
                   visualDensity: VisualDensity.compact,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                  deleteIcon: const Icon(Icons.close, size: 16),
+                  deleteIcon: const Icon(PhosphorIconsLight.x, size: 16),
                   onDeleted: widget.onRemove == null
                       ? null
                       : () => widget.onRemove!(value),

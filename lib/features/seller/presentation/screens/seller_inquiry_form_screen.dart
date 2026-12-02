@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -313,7 +314,7 @@ class _SellerInquiryFormScreenState
                                   ),
                                   const SizedBox(width: 4),
                                   Icon(
-                                    Icons.arrow_forward_rounded,
+                                    PhosphorIconsLight.arrowRight,
                                     size: 16,
                                     color: p.gold,
                                   ),
@@ -434,7 +435,7 @@ class _SellerInquiryFormScreenState
                 children: [
                   AtelierButton(
                     label: context.tr(RemainingL10n.resetForm),
-                    icon: Icons.restart_alt_rounded,
+                    icon: PhosphorIconsLight.arrowCounterClockwise,
                     variant: AtelierButtonVariant.secondary,
                     onPressed: _submitting ? null : _reset,
                   ),
@@ -442,7 +443,7 @@ class _SellerInquiryFormScreenState
                   Expanded(
                     child: AtelierButton(
                       label: category.submitLabel,
-                      icon: Icons.send_rounded,
+                      icon: PhosphorIconsLight.paperPlaneRight,
                       variant: AtelierButtonVariant.gold,
                       expand: true,
                       loading: _submitting,
@@ -640,7 +641,7 @@ class _StepHeader extends StatelessWidget {
             transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
             child: done
                 ? Icon(
-                    Icons.check_rounded,
+                    PhosphorIconsLight.check,
                     key: const ValueKey('done'),
                     size: 15,
                     color: p.gold,

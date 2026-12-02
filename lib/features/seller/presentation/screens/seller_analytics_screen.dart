@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/utils/app_currency.dart';
@@ -111,7 +112,7 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
                   value: r,
                   label: _rangeShort(r),
                   icon: r == AnalyticsRange.custom
-                      ? Icons.date_range_rounded
+                      ? PhosphorIconsLight.calendarBlank
                       : null,
                 ),
             ],
@@ -157,7 +158,7 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          Icons.edit_calendar_rounded,
+                          PhosphorIconsLight.calendarPlus,
                           size: 13,
                           color: p.gold,
                         ),
@@ -179,7 +180,7 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
           AtelierNotice(
             text: state.errorMessage!,
             tone: AtelierTone.ruby,
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsLight.warningCircle,
             actionLabel: context.tr(RemainingL10n.retry),
             onAction: _refresh,
           ),
@@ -228,7 +229,7 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
       child: snapshot.categorySlices.isEmpty
           ? AtelierEmptyState(
               compact: true,
-              icon: Icons.donut_large_rounded,
+              icon: PhosphorIconsLight.chartDonut,
               title: 'No category data',
               message: context.tr(RemainingL10n.noCategorySales),
             )
@@ -251,7 +252,7 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
       child: snapshot.orderStatus.isEmpty
           ? AtelierEmptyState(
               compact: true,
-              icon: Icons.stacked_bar_chart_rounded,
+              icon: PhosphorIconsLight.chartBar,
               title: 'No orders to break down',
               message: context.tr(RemainingL10n.noOrdersPeriod),
             )
@@ -295,7 +296,7 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
             child: !hasRevenue
                 ? AtelierEmptyState(
                     compact: true,
-                    icon: Icons.show_chart_rounded,
+                    icon: PhosphorIconsLight.chartLine,
                     title: 'No revenue yet',
                     message: context.tr(RemainingL10n.noRevenuePeriod),
                   )
@@ -362,21 +363,21 @@ class _SellerAnalyticsScreenState extends ConsumerState<SellerAnalyticsScreen> {
 
   static IconData _kpiIcon(String title) {
     final t = title.toLowerCase();
-    if (t.contains('order value')) return Icons.payments_outlined;
-    if (t.contains('order')) return Icons.receipt_long_outlined;
-    if (t.contains('unit')) return Icons.inventory_2_outlined;
-    if (t.contains('revenue')) return Icons.attach_money_rounded;
-    return Icons.insights_outlined;
+    if (t.contains('order value')) return PhosphorIconsLight.money;
+    if (t.contains('order')) return PhosphorIconsLight.receipt;
+    if (t.contains('unit')) return PhosphorIconsLight.package;
+    if (t.contains('revenue')) return PhosphorIconsLight.currencyInr;
+    return PhosphorIconsLight.chartLineUp;
   }
 
   static IconData _engagementIcon(String label) {
     final t = label.toLowerCase();
-    if (t.contains('refund')) return Icons.replay_rounded;
-    if (t.contains('live')) return Icons.storefront_outlined;
-    if (t.contains('sold')) return Icons.sell_outlined;
-    if (t.contains('unit')) return Icons.inventory_2_outlined;
-    if (t.contains('rate')) return Icons.percent_rounded;
-    return Icons.insights_outlined;
+    if (t.contains('refund')) return PhosphorIconsLight.arrowCounterClockwise;
+    if (t.contains('live')) return PhosphorIconsLight.storefront;
+    if (t.contains('sold')) return PhosphorIconsLight.tag;
+    if (t.contains('unit')) return PhosphorIconsLight.package;
+    if (t.contains('rate')) return PhosphorIconsLight.percent;
+    return PhosphorIconsLight.chartLineUp;
   }
 
   static AtelierTone _engagementTone(String label) {

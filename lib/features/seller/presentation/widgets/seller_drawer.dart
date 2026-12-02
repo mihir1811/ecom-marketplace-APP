@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -41,28 +42,28 @@ class SellerDrawer extends ConsumerWidget {
             item(
               AppRouteNames.sellerDashboard,
               RemainingL10n.dashboard,
-              Icons.space_dashboard_outlined,
+              PhosphorIconsLight.layout,
             ),
             item(
               AppRouteNames.sellerProducts,
               RemainingL10n.products,
-              Icons.diamond_outlined,
+              PhosphorIconsLight.diamond,
             ),
             item(
               AppRouteNames.sellerOrders,
               RemainingL10n.orders,
-              Icons.receipt_long_outlined,
+              PhosphorIconsLight.receipt,
             ),
             item(
               AppRouteNames.sellerWallet,
               RemainingL10n.wallet,
-              Icons.account_balance_wallet_outlined,
+              PhosphorIconsLight.wallet,
             ),
           ],
           item(
             AppRouteNames.sellerInquiries,
             RemainingL10n.inquiries,
-            Icons.forum_outlined,
+            PhosphorIconsLight.chats,
           ),
         ],
       ),
@@ -73,38 +74,38 @@ class SellerDrawer extends ConsumerWidget {
             item(
               AppRouteNames.sellerOffers,
               RemainingL10n.offers,
-              Icons.local_offer_outlined,
+              PhosphorIconsLight.tag,
             ),
             item(
               AppRouteNames.sellerInterestedBuyers,
               InterestedBuyersL10n.menu,
-              Icons.shopping_cart_checkout_outlined,
+              PhosphorIconsLight.shoppingCartSimple,
             ),
             item(
               AppRouteNames.sellerAuctions,
               RemainingL10n.auctions,
-              Icons.gavel_outlined,
+              PhosphorIconsLight.gavel,
             ),
             item(
               AppRouteNames.sellerAnalytics,
               RemainingL10n.analytics,
-              Icons.insights_outlined,
+              PhosphorIconsLight.chartLineUp,
             ),
             item(
               AppRouteNames.sellerPromotions,
               RemainingL10n.promotions,
-              Icons.card_giftcard_outlined,
+              PhosphorIconsLight.gift,
             ),
             item(
               AppRouteNames.sellerSpotlight,
               SpotlightL10n.advertising,
-              Icons.campaign_outlined,
+              PhosphorIconsLight.megaphoneSimple,
             ),
           ],
           item(
             AppRouteNames.sellerReferences,
             RemainingL10n.references,
-            Icons.diversity_3_outlined,
+            PhosphorIconsLight.usersThree,
           ),
         ],
       ),
@@ -115,12 +116,12 @@ class SellerDrawer extends ConsumerWidget {
             item(
               AppRouteNames.sellerChat,
               CoreL10n.messages,
-              Icons.chat_bubble_outline_rounded,
+              PhosphorIconsLight.chatCircle,
             ),
           item(
             AppRouteNames.sellerHelpCenter,
             RemainingL10n.helpCenter,
-            Icons.support_agent_outlined,
+            PhosphorIconsLight.headset,
           ),
         ],
       ),
@@ -130,18 +131,18 @@ class SellerDrawer extends ConsumerWidget {
           item(
             AppRouteNames.sellerProfile,
             RemainingL10n.profile,
-            Icons.person_outline_rounded,
+            PhosphorIconsLight.user,
           ),
           if (!pending)
             item(
               AppRouteNames.sellerApiKeys,
               RemainingL10n.apiKeys,
-              Icons.vpn_key_outlined,
+              PhosphorIconsLight.key,
             ),
           item(
             AppRouteNames.sellerSettings,
             CoreL10n.settings,
-            Icons.settings_outlined,
+            PhosphorIconsLight.gear,
           ),
         ],
       ),

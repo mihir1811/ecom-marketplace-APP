@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -229,7 +230,7 @@ class JewelleryShopCard extends StatelessWidget {
                     if (shop.isVerified) ...[
                       const SizedBox(width: 4),
                       const Icon(
-                        Icons.verified_rounded,
+                        PhosphorIconsFill.sealCheck,
                         size: 15,
                         color: SpotlightColors.blueLight,
                       ),
@@ -251,7 +252,7 @@ class JewelleryShopCard extends StatelessWidget {
                   children: [
                     if (place != null && place.isNotEmpty) ...[
                       Icon(
-                        Icons.location_on_outlined,
+                        PhosphorIconsLight.mapPin,
                         size: 13,
                         color: p.inkFaint,
                       ),

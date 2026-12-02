@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/widgets/navigation/top_bar/top_bar_create_action.dart';
 import '../../../../core/auth/account_access.dart';
@@ -49,13 +50,13 @@ class _SellerPromotionsScreenState
             AtelierOption(
               value: _Kind.discount,
               label: context.tr(RemainingL10n.addDiscount),
-              icon: Icons.percent_rounded,
+              icon: PhosphorIconsLight.percent,
               hint: 'Applied automatically for a date range',
             ),
             AtelierOption(
               value: _Kind.code,
               label: context.tr(RemainingL10n.addPromoCode),
-              icon: Icons.confirmation_number_outlined,
+              icon: PhosphorIconsLight.ticket,
               hint: 'A code buyers enter at checkout',
             ),
           ],
@@ -183,13 +184,13 @@ class _SellerPromotionsScreenState
                 AtelierSegment(
                   value: _PromoTab.discounts,
                   label: context.tr(RemainingL10n.discounts),
-                  icon: Icons.percent_rounded,
+                  icon: PhosphorIconsLight.percent,
                   count: state.discounts.length,
                 ),
                 AtelierSegment(
                   value: _PromoTab.promoCodes,
                   label: context.tr(RemainingL10n.promoCodes),
-                  icon: Icons.confirmation_number_outlined,
+                  icon: PhosphorIconsLight.ticket,
                   count: state.promoCodes.length,
                 ),
               ],
@@ -220,7 +221,7 @@ class _SellerPromotionsScreenState
             AtelierNotice(
               text: state.errorMessage!,
               tone: AtelierTone.ruby,
-              icon: Icons.error_outline_rounded,
+              icon: PhosphorIconsLight.warningCircle,
               actionLabel: context.tr(RemainingL10n.retry),
               onAction: _refresh,
             ),
@@ -302,8 +303,8 @@ class _SellerPromotionsScreenState
     if (tickets.isEmpty) {
       return AtelierEmptyState(
         icon: isDiscounts
-            ? Icons.percent_rounded
-            : Icons.confirmation_number_outlined,
+            ? PhosphorIconsLight.percent
+            : PhosphorIconsLight.ticket,
         title: isDiscounts ? 'No discounts running' : 'No promo codes yet',
         message: isDiscounts
             ? context.tr(RemainingL10n.noDiscountsFound)
@@ -535,7 +536,7 @@ class _Ticket extends StatelessWidget {
                           ),
                           const Spacer(),
                           AtelierIconButton(
-                            icon: Icons.delete_outline_rounded,
+                            icon: PhosphorIconsLight.trash,
                             tooltip: context.tr(RemainingL10n.delete),
                             size: 34,
                             onPressed: deleting ? null : onDelete,
@@ -564,7 +565,11 @@ class _Ticket extends StatelessWidget {
                       const SizedBox(height: 8),
                       Row(
                         children: [
-                          Icon(Icons.event_outlined, size: 13, color: p.muted),
+                          Icon(
+                            PhosphorIconsLight.calendarBlank,
+                            size: 13,
+                            color: p.muted,
+                          ),
                           const SizedBox(width: 5),
                           Expanded(
                             child: Text(
@@ -634,7 +639,7 @@ class _CodeChip extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 6),
-          Icon(Icons.copy_rounded, size: 15, color: p.gold),
+          Icon(PhosphorIconsLight.copy, size: 15, color: p.gold),
         ],
       ),
     );
@@ -971,12 +976,12 @@ class _PromotionFormState extends ConsumerState<_PromotionForm> {
             AtelierSegment(
               value: PromotionType.percentage,
               label: context.tr(RemainingL10n.percentage),
-              icon: Icons.percent_rounded,
+              icon: PhosphorIconsLight.percent,
             ),
             AtelierSegment(
               value: PromotionType.fixedAmount,
               label: context.tr(RemainingL10n.fixedAmount),
-              icon: Icons.attach_money_rounded,
+              icon: PhosphorIconsLight.currencyInr,
             ),
           ],
           selected: _type,
@@ -1035,7 +1040,7 @@ class _PromotionFormState extends ConsumerState<_PromotionForm> {
               child: AtelierDateTile(
                 label: context.tr(RemainingL10n.endDate2),
                 value: _end == null ? null : atelierDate(_end!),
-                icon: Icons.event_available_rounded,
+                icon: PhosphorIconsLight.calendarCheck,
                 error:
                     _dateError != null &&
                     (_end == null ||
@@ -1056,7 +1061,7 @@ class _PromotionFormState extends ConsumerState<_PromotionForm> {
                   child: AtelierNotice(
                     text: _serverError!,
                     tone: AtelierTone.ruby,
-                    icon: Icons.error_outline_rounded,
+                    icon: PhosphorIconsLight.warningCircle,
                   ),
                 ),
         ),
@@ -1065,7 +1070,7 @@ class _PromotionFormState extends ConsumerState<_PromotionForm> {
           label: _isCode
               ? context.tr(RemainingL10n.savePromoCode)
               : context.tr(RemainingL10n.saveDiscount),
-          icon: Icons.check_rounded,
+          icon: PhosphorIconsLight.check,
           variant: AtelierButtonVariant.gold,
           expand: true,
           loading: _saving,

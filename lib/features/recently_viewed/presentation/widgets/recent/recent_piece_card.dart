@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -329,7 +330,7 @@ class _SaveButtonState extends ConsumerState<_SaveButton> {
         messenger,
         palette,
         addedText,
-        icon: Icons.favorite_rounded,
+        icon: PhosphorIconsFill.heart,
         tone: AtelierTone.ruby,
         actionLabel: 'View',
         onAction: () => router.go(AppRouteNames.buyerWishlist),
@@ -339,7 +340,7 @@ class _SaveButtonState extends ConsumerState<_SaveButton> {
         messenger,
         palette,
         removedText,
-        icon: Icons.heart_broken_outlined,
+        icon: PhosphorIconsLight.heartBreak,
         actionLabel: 'Undo',
         onAction: () => notifier.add(item),
       );
@@ -354,7 +355,7 @@ class _SaveButtonState extends ConsumerState<_SaveButton> {
         ? context.tr(AccountCommerceL10n.removeWishlist)
         : 'Save to wishlist';
     Widget icon = Icon(
-      saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+      saved ? PhosphorIconsFill.heart : PhosphorIconsLight.heart,
       key: ValueKey(saved),
       size: 18,
       color: saved ? p.ruby : (widget.onSurface ? p.inkSoft : p.ink),

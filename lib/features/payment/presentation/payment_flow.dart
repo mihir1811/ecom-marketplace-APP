@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../core/error/failure.dart';
 import '../../../core/error/result.dart';
@@ -192,7 +193,7 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: 'Close',
-                    icon: const Icon(Icons.close),
+                    icon: const Icon(PhosphorIconsLight.x),
                     onPressed: () => _closeDialog(context, false),
                   ),
                 ],
@@ -233,7 +234,10 @@ class _ConfirmPurchaseDialog extends StatelessWidget {
                               AppHaptics.medium();
                               _closeDialog(context, true);
                             },
-                            icon: const Icon(Icons.lock_outline, size: 18),
+                            icon: const Icon(
+                              PhosphorIconsLight.lockSimple,
+                              size: 18,
+                            ),
                             label: const Text('Confirm'),
                           ),
                         ),
@@ -357,7 +361,7 @@ class _PaymentProgressDialogState extends ConsumerState<PaymentProgressDialog>
                           ),
                         ),
                         child: Icon(
-                          Icons.lock_outline,
+                          PhosphorIconsLight.lockSimple,
                           size: 34,
                           color: AppColors.bronze,
                         ),
@@ -467,7 +471,7 @@ class PaymentResultDialog extends StatelessWidget {
               right: 4,
               child: IconButton(
                 tooltip: 'Close',
-                icon: const Icon(Icons.close),
+                icon: const Icon(PhosphorIconsLight.x),
                 onPressed: () => _closeDialog<void>(context),
               ),
             ),
@@ -493,7 +497,9 @@ class PaymentResultIcon extends StatelessWidget {
       builder: (context, scale, child) =>
           Transform.scale(scale: scale, child: child),
       child: Icon(
-        success ? Icons.check_circle_rounded : Icons.error_rounded,
+        success
+            ? PhosphorIconsFill.checkCircle
+            : PhosphorIconsFill.warningCircle,
         size: 64,
         color: success ? AppColors.success : AppColors.error,
       ),

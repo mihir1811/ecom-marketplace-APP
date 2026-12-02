@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../l10n/app_localizations.dart';
@@ -227,7 +228,7 @@ class LuxeFinderActionBar extends StatelessWidget {
               onPressed: onShow,
               expand: true,
               badge: activeCount,
-              trailingIcon: Icons.arrow_forward_rounded,
+              trailingIcon: PhosphorIconsLight.arrowRight,
             ),
           ),
         ],

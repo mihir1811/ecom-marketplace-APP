@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../../../cart/domain/models/cart_product_type.dart';
 import '../../../diamonds/data/mappers/diamond_mapper.dart';
@@ -9,6 +8,7 @@ import '../../../product_detail/domain/models/product_detail.dart';
 import '../../domain/models/auction_models.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/app_currency.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 /// Builds the shared product-detail view model for an auction listing.
 ProductDetail auctionProductDetail(AuctionListing auction) {
@@ -58,7 +58,7 @@ ProductDetail _compact(AuctionListing auction) {
     media: ProductMedia(
       images: images,
       imageSlots: images.length.clamp(0, 6),
-      fallbackIcon: Icons.gavel_outlined,
+      fallbackIcon: PhosphorIconsLight.gavel,
       fallbackTint: AppColors.bronze,
     ),
     price: ProductPrice(

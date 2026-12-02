@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/error/failure.dart';
@@ -81,7 +82,7 @@ class _JewelryInvoiceScreenState extends ConsumerState<JewelryInvoiceScreen> {
           ],
         ),
         error: (e, _) => LuxeStateView(
-          icon: Icons.receipt_long_outlined,
+          icon: PhosphorIconsLight.receipt,
           tone: LuxeTone.error,
           title: context.tr(JewelryMarketL10n.invoiceUnavailable),
           message: e is Failure ? e.message : '$e',
@@ -104,7 +105,7 @@ class _JewelryInvoiceScreenState extends ConsumerState<JewelryInvoiceScreen> {
                   builder: (buttonContext) => LuxeButton(
                     label: context.tr(JewelryMarketL10n.sharePdf),
                     expand: true,
-                    icon: Icons.ios_share_rounded,
+                    icon: PhosphorIconsLight.export,
                     loading: _sharing,
                     onPressed: _sharing
                         ? null

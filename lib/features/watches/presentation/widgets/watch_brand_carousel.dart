@@ -9,6 +9,7 @@ import '../../../../core/widgets/luxe/luxe_wheel.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -330,7 +331,11 @@ class _WatchBrandCarouselState extends ConsumerState<WatchBrandCarousel>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (isSelected) ...[
-                      Icon(Icons.check_rounded, size: 18, color: p.onAccent),
+                      Icon(
+                        PhosphorIconsLight.check,
+                        size: 18,
+                        color: p.onAccent,
+                      ),
                       const SizedBox(width: 6),
                     ],
                     Flexible(
@@ -347,7 +352,7 @@ class _WatchBrandCarouselState extends ConsumerState<WatchBrandCarousel>
                     if (!isSelected) ...[
                       const SizedBox(width: 8),
                       Icon(
-                        Icons.arrow_forward_rounded,
+                        PhosphorIconsLight.arrowRight,
                         size: 18,
                         color: p.canvas,
                       ),
@@ -448,7 +453,7 @@ class _BrandWatchItem extends StatelessWidget {
                               border: Border.all(color: p.surface, width: 2),
                             ),
                             child: Icon(
-                              Icons.check_rounded,
+                              PhosphorIconsLight.check,
                               size: 13,
                               color: p.onAccent,
                             ),
@@ -637,9 +642,15 @@ class _WatchBrandsDirectorySheetState
       }
     }
 
+    // The bottom-nav host pads page MediaQuery to clear its floating dock;
+    // this sheet covers the dock, so only the real system inset applies.
+    final systemBottom = MediaQueryData.fromView(
+      View.of(context),
+    ).padding.bottom;
+
     return AppKeyboardInset(
-      child: SafeArea(
-        top: false,
+      child: Padding(
+        padding: EdgeInsets.only(bottom: systemBottom),
         child: LayoutBuilder(
           builder: (context, constraints) {
             return SizedBox(
@@ -680,7 +691,7 @@ class _WatchBrandsDirectorySheetState
                         ),
                         IconButton(
                           onPressed: () => Navigator.pop(context),
-                          icon: const Icon(Icons.close),
+                          icon: const Icon(PhosphorIconsLight.x),
                         ),
                       ],
                     ),
@@ -705,7 +716,7 @@ class _WatchBrandsDirectorySheetState
                             isDense: true,
                             hintText: context.tr(CatalogL10n.searchBrands),
                             prefixIcon: Icon(
-                              Icons.search,
+                              PhosphorIconsLight.magnifyingGlass,
                               color: muted,
                               size: 20,
                             ),
@@ -720,7 +731,7 @@ class _WatchBrandsDirectorySheetState
                                       setState(() => _query = '');
                                     },
                                     icon: Icon(
-                                      Icons.clear,
+                                      PhosphorIconsLight.x,
                                       color: muted,
                                       size: 18,
                                     ),

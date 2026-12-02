@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/widgets/app_network_image.dart';
 import '../../../../seller/domain/models/seller_review.dart';
@@ -109,7 +110,7 @@ class _BuyerReviewCardState extends State<BuyerReviewCard> {
                       message: 'Hidden from the public seller page',
                       child: AtelierPill(
                         label: 'Hidden',
-                        icon: Icons.visibility_off_outlined,
+                        icon: PhosphorIconsLight.eyeSlash,
                         tone: AtelierTone.amber,
                         dense: true,
                       ),
@@ -178,7 +179,7 @@ class _BuyerReviewCardState extends State<BuyerReviewCard> {
               padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
               child: Row(
                 children: [
-                  Icon(Icons.receipt_long_outlined, size: 15, color: p.muted),
+                  Icon(PhosphorIconsLight.receipt, size: 15, color: p.muted),
                   const SizedBox(width: 5),
                   Text(
                     'Order',
@@ -199,7 +200,11 @@ class _BuyerReviewCardState extends State<BuyerReviewCard> {
                     style: AtelierType.label(p.gold, size: 12),
                   ),
                   const SizedBox(width: 4),
-                  Icon(Icons.arrow_outward_rounded, size: 15, color: p.gold),
+                  Icon(
+                    PhosphorIconsLight.arrowUpRight,
+                    size: 15,
+                    color: p.gold,
+                  ),
                 ],
               ),
             ),
@@ -322,7 +327,7 @@ class _ExpandableText extends StatelessWidget {
                           turns: expanded ? 0.5 : 0,
                           duration: AtelierMotion.base,
                           child: Icon(
-                            Icons.expand_more_rounded,
+                            PhosphorIconsLight.caretDown,
                             size: 16,
                             color: p.ink,
                           ),
@@ -380,7 +385,7 @@ class _PhotoStrip extends StatelessWidget {
                   error: ColoredBox(
                     color: p.sunken,
                     child: Icon(
-                      Icons.image_not_supported_outlined,
+                      PhosphorIconsLight.imageBroken,
                       size: 20,
                       color: p.muted,
                     ),
@@ -421,7 +426,7 @@ class _SellerReply extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.reply_rounded, size: 14, color: p.gold),
+              Icon(PhosphorIconsLight.arrowBendUpLeft, size: 14, color: p.gold),
               const SizedBox(width: 5),
               Expanded(
                 child: Text(
@@ -511,7 +516,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                       url: widget.urls[i],
                       fit: BoxFit.contain,
                       error: const Icon(
-                        Icons.image_not_supported_outlined,
+                        PhosphorIconsLight.imageBroken,
                         color: Colors.white54,
                         size: 40,
                       ),
@@ -550,7 +555,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                           ),
                         ),
                         child: const Icon(
-                          Icons.close_rounded,
+                          PhosphorIconsLight.x,
                           color: Colors.white,
                           size: 20,
                         ),

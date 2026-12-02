@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -81,7 +82,7 @@ class _CartScreenState extends ConsumerState<CartScreen> {
     } else if (error != null && isEmpty) {
       state = 'error';
       body = LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(ExperienceL10n.cartLoadError),
         message: error,
@@ -240,7 +241,7 @@ class _CartEmptyState extends StatelessWidget {
             const SizedBox(height: 18),
             LuxeButton(
               label: context.tr(AccountCommerceL10n.continueShopping),
-              trailingIcon: Icons.arrow_forward_rounded,
+              trailingIcon: PhosphorIconsLight.arrowRight,
               onPressed: () => context.goBack(),
             ),
           ],

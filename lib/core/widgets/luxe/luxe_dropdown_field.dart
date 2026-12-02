@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_typography.dart';
@@ -35,7 +36,7 @@ class LuxeDropdownField<T> extends StatelessWidget {
           borderRadius: BorderRadius.circular(14),
           dropdownColor: AppColors.card(context),
           icon: Icon(
-            Icons.expand_more_rounded,
+            PhosphorIconsLight.caretDown,
             color: AppColors.textSecondary(context),
           ),
           style: AppTypography.body.copyWith(

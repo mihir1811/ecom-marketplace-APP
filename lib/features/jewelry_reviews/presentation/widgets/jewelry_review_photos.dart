@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -37,7 +38,7 @@ class JewelryReviewPhotoStrip extends StatelessWidget {
                     memCacheWidth: (size * 3).round(),
                     error: ColoredBox(
                       color: p.surfaceRaised,
-                      child: Icon(Icons.image_outlined, color: p.inkFaint),
+                      child: Icon(PhosphorIconsLight.image, color: p.inkFaint),
                     ),
                   ),
                 ),
@@ -109,7 +110,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                 children: [
                   IconButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(Icons.close_rounded, color: Colors.white),
+                    icon: const Icon(PhosphorIconsLight.x, color: Colors.white),
                     tooltip: MaterialLocalizations.of(
                       context,
                     ).closeButtonTooltip,

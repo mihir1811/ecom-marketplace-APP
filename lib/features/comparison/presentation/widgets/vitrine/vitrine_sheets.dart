@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -86,25 +87,25 @@ Future<VitrinePieceAction?> showVitrinePieceSheet(
     final actions = <Widget>[
       if (canViewDetails)
         _ActionTile(
-          icon: Icons.north_east_rounded,
+          icon: PhosphorIconsLight.arrowUpRight,
           label: context.tr(AccountCommerceL10n.compareViewDetails),
           strong: true,
           onTap: () => pick(VitrinePieceAction.details),
         ),
       if (index > 0)
         _ActionTile(
-          icon: Icons.west_rounded,
+          icon: PhosphorIconsLight.arrowLeft,
           label: context.tr(AccountCommerceL10n.compareMoveLeft),
           onTap: () => pick(VitrinePieceAction.left),
         ),
       if (index < count - 1)
         _ActionTile(
-          icon: Icons.east_rounded,
+          icon: PhosphorIconsLight.arrowRight,
           label: context.tr(AccountCommerceL10n.compareMoveRight),
           onTap: () => pick(VitrinePieceAction.right),
         ),
       _ActionTile(
-        icon: Icons.close_rounded,
+        icon: PhosphorIconsLight.x,
         label: context.tr(AccountCommerceL10n.removeComparison),
         danger: true,
         onTap: () => pick(VitrinePieceAction.remove),

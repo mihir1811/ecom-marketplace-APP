@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../domain/live_format.dart';
 import 'live_stage_tokens.dart';
@@ -123,7 +124,7 @@ class _LiveCountdownState extends State<LiveCountdown>
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(
-                closing ? Icons.gavel_rounded : Icons.schedule_rounded,
+                closing ? PhosphorIconsLight.gavel : PhosphorIconsLight.clock,
                 size: widget.large ? 15 : 13,
                 color: color,
               ),

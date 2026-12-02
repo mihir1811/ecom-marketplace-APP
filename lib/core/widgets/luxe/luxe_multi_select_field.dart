@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../l10n/app_localizations.dart';
@@ -128,7 +129,7 @@ class LuxeMultiSelectField extends StatelessWidget {
                       const SizedBox(width: 5),
                     ],
                     Icon(
-                      Icons.expand_more_rounded,
+                      PhosphorIconsLight.caretDown,
                       color: AppColors.textSecondary(context),
                     ),
                   ],
@@ -161,7 +162,7 @@ class LuxeMultiSelectField extends StatelessWidget {
                   color: WidgetStatePropertyAll(fill),
                   side: BorderSide(color: fill),
                   deleteIconColor: onFill,
-                  deleteIcon: const Icon(Icons.close, size: 15),
+                  deleteIcon: const Icon(PhosphorIconsLight.x, size: 15),
                   visualDensity: VisualDensity.compact,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   onDeleted: () {
@@ -278,7 +279,7 @@ class _MultiSelectSheetState extends State<_MultiSelectSheet> {
                   onChanged: (v) => setState(() => _query = v),
                   decoration: InputDecoration(
                     hintText: widget.searchHint,
-                    prefixIcon: const Icon(Icons.search_rounded),
+                    prefixIcon: const Icon(PhosphorIconsLight.magnifyingGlass),
                     isDense: true,
                     filled: true,
                     fillColor: AppColors.field(context),

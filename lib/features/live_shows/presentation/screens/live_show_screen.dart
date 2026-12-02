@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../../../core/auth/auth_providers.dart';
@@ -692,7 +693,7 @@ class _Header extends StatelessWidget {
           Row(
             children: [
               LiveIconButton(
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 tooltip: 'Back',
                 size: 40,
                 onTap: onBack,
@@ -763,7 +764,7 @@ class _Header extends StatelessWidget {
                                       ),
                                       const SizedBox(width: 6),
                                       Icon(
-                                        Icons.visibility_outlined,
+                                        PhosphorIconsLight.eye,
                                         size: 11,
                                         color: LiveStage.inkMuted,
                                       ),
@@ -794,8 +795,8 @@ class _Header extends StatelessWidget {
               if (canMute)
                 LiveIconButton(
                   icon: muted
-                      ? Icons.volume_off_rounded
-                      : Icons.volume_up_rounded,
+                      ? PhosphorIconsLight.speakerSlash
+                      : PhosphorIconsLight.speakerHigh,
                   tooltip: muted ? 'Unmute' : 'Mute',
                   size: 40,
                   active: muted,
@@ -862,7 +863,7 @@ class _Rail extends ConsumerWidget {
       children: [
         item(
           LiveIconButton(
-            icon: Icons.view_agenda_outlined,
+            icon: PhosphorIconsLight.rows,
             tooltip: 'Pieces in this show',
             badge: lineupCount,
             onTap: onLineup,
@@ -873,8 +874,8 @@ class _Rail extends ConsumerWidget {
         item(
           LiveIconButton(
             icon: commentsOn
-                ? Icons.chat_bubble_rounded
-                : Icons.chat_bubble_outline_rounded,
+                ? PhosphorIconsFill.chatCircle
+                : PhosphorIconsLight.chatCircle,
             tooltip: commentsOn ? 'Hide comments' : 'Show comments',
             active: commentsOn,
             onTap: onComments,
@@ -1005,7 +1006,7 @@ class _EndedPanel extends StatelessWidget {
                 color: LiveStage.glass,
               ),
               child: const Icon(
-                Icons.nightlight_round,
+                PhosphorIconsLight.moon,
                 color: LiveStage.champagne,
                 size: 24,
               ),
@@ -1037,7 +1038,7 @@ class _EndedPanel extends StatelessWidget {
             enter(
               LiveButton(
                 label: 'See results',
-                icon: Icons.gavel_rounded,
+                icon: PhosphorIconsLight.gavel,
                 onTap: onResults,
               ),
               3,
@@ -1092,7 +1093,7 @@ class _Joining extends StatelessWidget {
             color: LiveStage.void_,
           ),
           child: const Icon(
-            Icons.diamond_outlined,
+            PhosphorIconsLight.diamond,
             color: LiveStage.champagne,
             size: 26,
           ),
@@ -1129,7 +1130,7 @@ class _Joining extends StatelessWidget {
             child: Align(
               alignment: Alignment.topLeft,
               child: LiveIconButton(
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 tooltip: 'Back',
                 size: 40,
                 onTap: onBack,
@@ -1171,7 +1172,7 @@ class _Unavailable extends StatelessWidget {
             border: Border.all(color: LiveStage.urgent.withValues(alpha: 0.5)),
           ),
           child: const Icon(
-            Icons.videocam_off_outlined,
+            PhosphorIconsLight.videoCameraSlash,
             color: LiveStage.urgent,
             size: 26,
           ),
@@ -1187,7 +1188,7 @@ class _Unavailable extends StatelessWidget {
         const SizedBox(height: 18),
         LiveButton(
           label: 'Try again',
-          icon: Icons.refresh_rounded,
+          icon: PhosphorIconsLight.arrowClockwise,
           onTap: () => unawaited(onRetry()),
         ),
         const SizedBox(height: 8),
@@ -1220,7 +1221,7 @@ class _Unavailable extends StatelessWidget {
             child: Align(
               alignment: Alignment.topLeft,
               child: LiveIconButton(
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 tooltip: 'Back',
                 size: 40,
                 onTap: onBack,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -101,7 +102,7 @@ class _JewelryHouseScreenState extends ConsumerState<JewelryHouseScreen> {
                     hasScrollBody: false,
                     child: houseAsync.hasError
                         ? LuxeStateView(
-                            icon: Icons.cloud_off_rounded,
+                            icon: PhosphorIconsLight.cloudSlash,
                             tone: LuxeTone.error,
                             title: context.tr(CatalogFlowL10n.errorTitle),
                             message: houseAsync.error is Failure
@@ -261,23 +262,23 @@ class _Hero extends StatelessWidget {
                           details.ratingCount > 0 &&
                           details.ratingAverage != null)
                         _StatPill(
-                          icon: Icons.star_rounded,
+                          icon: PhosphorIconsFill.star,
                           label:
                               '${jewelryAverageLabel(details.ratingAverage!)}'
                               ' · ${jewelryReviewCount(context, details.ratingCount)}',
                         ),
                       if (pieces != null)
                         _StatPill(
-                          icon: Icons.diamond_outlined,
+                          icon: PhosphorIconsLight.diamond,
                           label: context.tr(JewelryMarketL10n.shopPieces, {
                             'count': pieces,
                           }),
                         ),
                       if (city != null)
-                        _StatPill(icon: Icons.place_outlined, label: city),
+                        _StatPill(icon: PhosphorIconsLight.mapPin, label: city),
                       if (details?.showPriceBreakdown ?? false)
                         _StatPill(
-                          icon: Icons.receipt_long_outlined,
+                          icon: PhosphorIconsLight.receipt,
                           label: context.tr(JewelryFlowL10n.priceBreakup),
                         ),
                     ],
@@ -401,12 +402,12 @@ class _Policies extends StatelessWidget {
   static const _known = [
     (
       'processingTime',
-      Icons.schedule_rounded,
+      PhosphorIconsLight.clock,
       JewelryMarketL10n.processingTime,
     ),
-    ('shipping', Icons.local_shipping_outlined, JewelryMarketL10n.shipping),
-    ('returns', Icons.assignment_return_outlined, JewelryMarketL10n.returns),
-    ('location', Icons.place_outlined, JewelryMarketL10n.location),
+    ('shipping', PhosphorIconsLight.truck, JewelryMarketL10n.shipping),
+    ('returns', PhosphorIconsLight.arrowUDownLeft, JewelryMarketL10n.returns),
+    ('location', PhosphorIconsLight.mapPin, JewelryMarketL10n.location),
   ];
 
   @override

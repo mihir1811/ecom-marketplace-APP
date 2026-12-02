@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -150,7 +151,9 @@ class _ProductDetailPriceState extends ConsumerState<ProductDetailPrice> {
               children: [
                 if (widget.showWishlist)
                   _ActionIcon(
-                    icon: wishlisted ? Icons.favorite : Icons.favorite_border,
+                    icon: wishlisted
+                        ? PhosphorIconsFill.heart
+                        : PhosphorIconsLight.heart,
                     tooltip: wishlisted
                         ? 'Remove from wishlist'
                         : 'Save to wishlist',
@@ -170,7 +173,7 @@ class _ProductDetailPriceState extends ConsumerState<ProductDetailPrice> {
                 if (canChat) ...[
                   if (widget.showWishlist) const SizedBox(width: AppSpacing.s8),
                   _ActionIcon(
-                    icon: Icons.chat_bubble_outline,
+                    icon: PhosphorIconsLight.chatCircle,
                     tooltip: context.tr(CatalogL10n.chatWithSeller),
                     loading: _openingChat,
                     onTap: _openChat,
@@ -179,7 +182,7 @@ class _ProductDetailPriceState extends ConsumerState<ProductDetailPrice> {
                 if (widget.showWishlist || canChat)
                   const SizedBox(width: AppSpacing.s8),
                 _ActionIcon(
-                  icon: Icons.share_outlined,
+                  icon: PhosphorIconsLight.shareNetwork,
                   tooltip: context.tr(CatalogL10n.share),
                   onTap: () => showProductShareSheet(
                     context: context,

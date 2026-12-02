@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -160,7 +161,7 @@ class _CartItemCardState extends ConsumerState<CartItemCard> {
                                     padding: EdgeInsets.zero,
                                     onPressed: busy ? null : _remove,
                                     icon: Icon(
-                                      Icons.close_rounded,
+                                      PhosphorIconsLight.x,
                                       size: 18,
                                       color: p.inkMuted,
                                     ),
@@ -173,7 +174,7 @@ class _CartItemCardState extends ConsumerState<CartItemCard> {
                         Row(
                           children: [
                             Icon(
-                              Icons.storefront_outlined,
+                              PhosphorIconsLight.storefront,
                               size: 13,
                               color: p.inkFaint,
                             ),
@@ -194,7 +195,7 @@ class _CartItemCardState extends ConsumerState<CartItemCard> {
                         Row(
                           children: [
                             Icon(
-                              Icons.gavel_rounded,
+                              PhosphorIconsLight.gavel,
                               size: 13,
                               color: p.accent,
                             ),
@@ -341,7 +342,7 @@ class _Thumb extends StatelessWidget {
     Widget fallback() => Center(
       child: item.shape != null
           ? renderShapeSvg(item.shape!, size: 40, color: p.accent)
-          : Icon(Icons.diamond_outlined, color: p.accent),
+          : Icon(PhosphorIconsLight.diamond, color: p.accent),
     );
 
     return Container(

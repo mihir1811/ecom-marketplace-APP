@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import 'live_stage_tokens.dart';
 
@@ -110,7 +111,7 @@ Future<T?> showLiveSheet<T>(
                         ),
                         ?trailing,
                         LiveIconButton(
-                          icon: Icons.close_rounded,
+                          icon: PhosphorIconsLight.x,
                           tooltip: 'Close',
                           size: 38,
                           onTap: () => Navigator.of(sheetContext).maybePop(),

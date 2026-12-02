@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../../../core/utils/app_currency.dart';
@@ -73,7 +74,7 @@ class _CardFrame extends ConsumerWidget {
                   foregroundColor: LuxeStage.goldLight,
                   visualDensity: VisualDensity.compact,
                 ),
-                icon: const Icon(Icons.arrow_forward_rounded, size: 16),
+                icon: const Icon(PhosphorIconsLight.arrowRight, size: 16),
                 label: Text(
                   action.label,
                   style: LuxeType.label(LuxeStage.goldLight),
@@ -256,7 +257,7 @@ class _RowTile extends StatelessWidget {
 
   static Widget _thumbFallback() => ColoredBox(
     color: LuxeStage.glass,
-    child: Icon(Icons.diamond_outlined, size: 16, color: LuxeStage.gold),
+    child: Icon(PhosphorIconsLight.diamond, size: 16, color: LuxeStage.gold),
   );
 }
 

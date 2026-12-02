@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -69,7 +70,7 @@ class _LocationListState extends State<_LocationList> {
             autofocus: false,
             onChanged: (v) => setState(() => _query = v),
             decoration: InputDecoration(
-              prefixIcon: const Icon(Icons.search_rounded),
+              prefixIcon: const Icon(PhosphorIconsLight.magnifyingGlass),
               hintText: context.tr(CatalogL10n.search),
             ),
           ),
@@ -83,7 +84,10 @@ class _LocationListState extends State<_LocationList> {
               if (i == shown.length) {
                 return ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.edit_outlined, color: p.inkMuted),
+                  leading: Icon(
+                    PhosphorIconsLight.pencilSimple,
+                    color: p.inkMuted,
+                  ),
                   title: Text(
                     notListed!,
                     style: LuxeType.label(p.inkMuted, size: 14.5),
@@ -104,7 +108,7 @@ class _LocationListState extends State<_LocationList> {
                   ),
                 ),
                 trailing: selected
-                    ? Icon(Icons.check_rounded, color: p.accent)
+                    ? Icon(PhosphorIconsLight.check, color: p.accent)
                     : null,
                 onTap: () => Navigator.of(context).pop(l),
               );
@@ -157,7 +161,7 @@ class JewelryPickerField extends StatelessWidget {
                       child: CircularProgressIndicator(strokeWidth: 2),
                     ),
                   )
-                : const Icon(Icons.expand_more_rounded),
+                : const Icon(PhosphorIconsLight.caretDown),
           ),
           child: Text(
             value ?? '',

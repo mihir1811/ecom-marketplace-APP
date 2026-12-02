@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 
@@ -365,8 +366,8 @@ class _ExistingReviewCard extends ConsumerWidget {
             children: List.generate(5, (i) {
               return Icon(
                 i < review.rating
-                    ? Icons.star_rounded
-                    : Icons.star_outline_rounded,
+                    ? PhosphorIconsFill.star
+                    : PhosphorIconsLight.star,
                 size: 18,
                 color: AppColors.bronze,
               );

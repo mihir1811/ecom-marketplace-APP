@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -113,12 +114,12 @@ class _Header extends ConsumerWidget {
         ),
         if (hasHistory)
           _IconAction(
-            icon: Icons.refresh_rounded,
+            icon: PhosphorIconsLight.arrowClockwise,
             tooltip: 'New chat',
             onTap: controller.newSession,
           ),
         _IconAction(
-          icon: Icons.close_rounded,
+          icon: PhosphorIconsLight.x,
           tooltip: 'Close',
           onTap: controller.close,
         ),
@@ -235,15 +236,15 @@ class _Suggestions extends ConsumerWidget {
 
   static IconData _iconFor(String prompt) {
     final p = prompt.toLowerCase();
-    if (p.contains('cart')) return Icons.shopping_bag_outlined;
-    if (p.contains('order')) return Icons.receipt_long_outlined;
-    if (p.contains('sales')) return Icons.insights_outlined;
-    if (p.contains('auction')) return Icons.gavel_rounded;
-    if (p.contains('offer')) return Icons.local_offer_outlined;
-    if (p.contains('watch')) return Icons.watch_outlined;
-    if (p.contains('ring')) return Icons.circle_outlined;
-    if (p.contains('diamond')) return Icons.diamond_outlined;
-    return Icons.auto_awesome_outlined;
+    if (p.contains('cart')) return PhosphorIconsLight.handbag;
+    if (p.contains('order')) return PhosphorIconsLight.receipt;
+    if (p.contains('sales')) return PhosphorIconsLight.chartLineUp;
+    if (p.contains('auction')) return PhosphorIconsLight.gavel;
+    if (p.contains('offer')) return PhosphorIconsLight.tag;
+    if (p.contains('watch')) return PhosphorIconsLight.watch;
+    if (p.contains('ring')) return PhosphorIconsLight.circle;
+    if (p.contains('diamond')) return PhosphorIconsLight.diamond;
+    return PhosphorIconsLight.diamond;
   }
 
   @override
@@ -415,7 +416,7 @@ class _ReportAnswer extends StatelessWidget {
           minimumSize: const Size(0, 28),
           foregroundColor: LuxeStage.inkMuted,
         ),
-        icon: const Icon(Icons.flag_outlined, size: 14),
+        icon: const Icon(PhosphorIconsLight.flag, size: 14),
         label: Text(
           context.tr(SafetyL10n.report),
           style: LuxeType.body(LuxeStage.inkMuted, size: 11.5),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../domain/live_format.dart';
 import '../../domain/models/live_show_models.dart';
@@ -50,7 +51,7 @@ class LiveOutbidBanner extends StatelessWidget {
                           color: Colors.white.withValues(alpha: 0.18),
                         ),
                         child: const Icon(
-                          Icons.trending_up_rounded,
+                          PhosphorIconsLight.trendUp,
                           color: Colors.white,
                           size: 20,
                         ),
@@ -84,7 +85,7 @@ class LiveOutbidBanner extends StatelessWidget {
                         tooltip: 'Dismiss',
                         onPressed: onClose,
                         icon: const Icon(
-                          Icons.close_rounded,
+                          PhosphorIconsLight.x,
                           color: Colors.white,
                         ),
                       ),

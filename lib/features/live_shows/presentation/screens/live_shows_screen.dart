@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/router/app_navigation.dart';
 import '../../../../core/router/route_names.dart';
@@ -163,7 +164,7 @@ class _Header extends StatelessWidget {
       child: Row(
         children: [
           LiveIconButton(
-            icon: Icons.arrow_back_rounded,
+            icon: PhosphorIconsLight.arrowLeft,
             tooltip: 'Back',
             size: 40,
             onTap: () => context.goBack(fallbackLocation: AppRouteNames.home),
@@ -291,7 +292,7 @@ class _EmptyOrErrorState extends State<_EmptyOrError> {
           const SizedBox(height: 12),
           LiveButton(
             label: 'Try again',
-            icon: Icons.refresh_rounded,
+            icon: PhosphorIconsLight.arrowClockwise,
             expand: false,
             busy: _busy,
             onTap: _retry,
@@ -360,7 +361,9 @@ class _Beacon extends StatelessWidget {
               border: Border.all(color: color.withValues(alpha: 0.6)),
             ),
             child: Icon(
-              error ? Icons.wifi_off_rounded : Icons.sensors_rounded,
+              error
+                  ? PhosphorIconsLight.wifiSlash
+                  : PhosphorIconsLight.broadcast,
               color: color,
               size: 20,
             ),

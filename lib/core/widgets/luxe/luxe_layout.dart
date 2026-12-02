@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../router/app_navigation.dart';
@@ -163,16 +164,12 @@ class LuxeSectionState extends State<LuxeSection> {
     final header = Row(
       children: [
         if (widget.icon != null) ...[
-          Container(
-            width: 36,
+          SizedBox(
+            width: 28,
             height: 36,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: p.accentSoft,
-            ),
-            child: Icon(widget.icon, size: 18, color: p.accent),
+            child: Icon(widget.icon, size: 22, color: p.inkMuted),
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
         ],
         Expanded(
           child: Column(
@@ -242,7 +239,7 @@ class LuxeSectionState extends State<LuxeSection> {
             turns: _expanded ? 0.5 : 0,
             duration: LuxeMotion.medium,
             curve: LuxeMotion.settle,
-            child: Icon(Icons.expand_more_rounded, color: p.inkMuted),
+            child: Icon(PhosphorIconsLight.caretDown, color: p.inkMuted),
           ),
       ],
     );
@@ -339,7 +336,7 @@ class LuxeTopBar extends StatelessWidget implements PreferredSizeWidget {
               const SizedBox(width: 8),
               if (showBack)
                 LuxeIconButton(
-                  icon: Icons.arrow_back_rounded,
+                  icon: PhosphorIconsLight.arrowLeft,
                   tooltip: MaterialLocalizations.of(context).backButtonTooltip,
                   size: 40,
                   onPressed: onBack ?? () => context.goBack(),

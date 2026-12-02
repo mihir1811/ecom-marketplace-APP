@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -55,8 +56,8 @@ class SellerReviewForm extends StatelessWidget {
               onPressed: enabled ? () => onRatingChanged(star) : null,
               icon: Icon(
                 star <= rating
-                    ? Icons.star_rounded
-                    : Icons.star_outline_rounded,
+                    ? PhosphorIconsFill.star
+                    : PhosphorIconsLight.star,
                 size: compact ? 28 : 34,
                 color: AppColors.bronze,
               ),

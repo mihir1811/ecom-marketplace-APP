@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/router/app_navigation.dart';
@@ -163,7 +164,7 @@ class _AuthTopBar extends StatelessWidget {
               children: [
                 if (showBack)
                   AuthIconCircle(
-                    icon: Icons.arrow_back_rounded,
+                    icon: PhosphorIconsLight.arrowLeft,
                     tooltip: MaterialLocalizations.of(
                       context,
                     ).backButtonTooltip,
@@ -266,15 +267,15 @@ class _ShowcasePanel extends StatelessWidget {
               runSpacing: AuthSpace.s12,
               children: [
                 _TrustMark(
-                  icon: Icons.verified_outlined,
+                  icon: PhosphorIconsLight.sealCheck,
                   label: context.tr(AuthL10n.trustVerified),
                 ),
                 _TrustMark(
-                  icon: Icons.diamond_outlined,
+                  icon: PhosphorIconsLight.diamond,
                   label: context.tr(AuthL10n.trustCertified),
                 ),
                 _TrustMark(
-                  icon: Icons.lock_outline_rounded,
+                  icon: PhosphorIconsLight.lockSimple,
                   label: context.tr(AuthL10n.trustSecure),
                 ),
               ],

@@ -3,6 +3,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -187,7 +188,9 @@ class _HomeSearchOverlayState extends ConsumerState<_HomeSearchOverlay> {
               child: FadeTransition(opacity: animation, child: child),
             ),
             child: Icon(
-              _aiMode ? Icons.auto_awesome_rounded : Icons.search_rounded,
+              _aiMode
+                  ? PhosphorIconsFill.sparkle
+                  : PhosphorIconsLight.magnifyingGlass,
               key: ValueKey(_aiMode),
               color: palette.accent,
               size: 21,
@@ -229,7 +232,7 @@ class _HomeSearchOverlayState extends ConsumerState<_HomeSearchOverlay> {
                 child: Padding(
                   padding: const EdgeInsets.all(5),
                   child: Icon(
-                    Icons.arrow_upward_rounded,
+                    PhosphorIconsLight.arrowUp,
                     size: 18,
                     color: palette.onAccent,
                   ),
@@ -241,7 +244,7 @@ class _HomeSearchOverlayState extends ConsumerState<_HomeSearchOverlay> {
               tooltip: context.tr(RemainingL10n.clear),
               onPressed: _clear,
               icon: Icon(
-                Icons.close_rounded,
+                PhosphorIconsLight.x,
                 size: 20,
                 color: palette.inkMuted,
               ),
@@ -393,7 +396,7 @@ class _CloseButton extends StatelessWidget {
           onTap: onTap,
           child: SizedBox.square(
             dimension: 40,
-            child: Icon(Icons.close_rounded, size: 20, color: palette.ink),
+            child: Icon(PhosphorIconsLight.x, size: 20, color: palette.ink),
           ),
         ),
       ),

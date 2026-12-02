@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import 'live_stage_tokens.dart';
@@ -287,7 +288,7 @@ class _Locked extends StatelessWidget {
                 color: LiveStage.ink.withValues(alpha: 0.08),
               ),
               child: Icon(
-                Icons.lock_outline_rounded,
+                PhosphorIconsLight.lockSimple,
                 size: 20,
                 color: LiveStage.inkMuted,
               ),
@@ -303,7 +304,7 @@ class _Locked extends StatelessWidget {
             ),
             if (onTap != null)
               const Icon(
-                Icons.arrow_forward_rounded,
+                PhosphorIconsLight.arrowRight,
                 size: 18,
                 color: LiveStage.champagne,
               ),
@@ -344,7 +345,7 @@ class _Label extends StatelessWidget {
         if (!onFill) ...[
           const SizedBox(width: 5),
           Icon(
-            Icons.keyboard_double_arrow_right_rounded,
+            PhosphorIconsLight.caretDoubleRight,
             size: 18,
             color: LiveStage.champagne.withValues(alpha: 0.9),
           ),
@@ -418,7 +419,7 @@ class _Thumb extends StatelessWidget {
                     ScaleTransition(scale: a, child: c),
                 child: armed
                     ? const Icon(
-                        Icons.check_rounded,
+                        PhosphorIconsLight.check,
                         key: ValueKey('ok'),
                         size: 24,
                         color: LiveStage.onChampagne,
@@ -427,7 +428,7 @@ class _Thumb extends StatelessWidget {
                         key: const ValueKey('gavel'),
                         angle: -math.pi / 7 * swing.clamp(0.0, 1.0),
                         child: const Icon(
-                          Icons.gavel_rounded,
+                          PhosphorIconsLight.gavel,
                           size: 22,
                           color: LiveStage.onChampagne,
                         ),

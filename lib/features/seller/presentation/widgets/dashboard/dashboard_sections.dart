@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/error/failure.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -34,7 +35,7 @@ class DashboardAttentionStrip extends ConsumerWidget {
 
     final items = <_AttentionData>[
       _AttentionData(
-        icon: Icons.hourglass_top_rounded,
+        icon: PhosphorIconsLight.hourglassSimpleHigh,
         label: 'Orders awaiting approval',
         count: pendingOrders.asData?.value.total,
         loading: pendingOrders.isLoading && !pendingOrders.hasValue,
@@ -44,7 +45,7 @@ class DashboardAttentionStrip extends ConsumerWidget {
         tone: AtelierTone.gold,
       ),
       _AttentionData(
-        icon: Icons.replay_rounded,
+        icon: PhosphorIconsLight.arrowCounterClockwise,
         label: 'Refund requests',
         count: refunds.isLoading && refunds.items.isEmpty ? null : openRefunds,
         loading: refunds.isLoading && refunds.items.isEmpty,
@@ -54,7 +55,7 @@ class DashboardAttentionStrip extends ConsumerWidget {
         tone: AtelierTone.ruby,
       ),
       _AttentionData(
-        icon: Icons.gavel_rounded,
+        icon: PhosphorIconsLight.gavel,
         label: 'Auctions need a decision',
         count: standing.asData?.value.needsDecision,
         loading: standing.isLoading && !standing.hasValue,
@@ -68,7 +69,7 @@ class DashboardAttentionStrip extends ConsumerWidget {
         tone: AtelierTone.sapphire,
       ),
       _AttentionData(
-        icon: Icons.notifications_none_rounded,
+        icon: PhosphorIconsLight.bell,
         label: 'Unread notifications',
         count: unread,
         onTap: () => context.switchToRoute(AppRouteNames.sellerNotifications),
@@ -166,8 +167,8 @@ class _AttentionRow extends StatelessWidget {
               const SizedBox(width: 5),
               Icon(
                 data.error
-                    ? Icons.refresh_rounded
-                    : Icons.chevron_right_rounded,
+                    ? PhosphorIconsLight.arrowClockwise
+                    : PhosphorIconsLight.caretRight,
                 size: 18,
                 color: p.muted,
               ),
@@ -187,32 +188,32 @@ class DashboardQuickActions extends StatelessWidget {
   Widget build(BuildContext context) {
     final actions = <(IconData, String, VoidCallback)>[
       (
-        Icons.add_comment_outlined,
+        PhosphorIconsLight.chatCircleText,
         context.tr(RemainingL10n.newInquiry),
         () => context.openRoute(AppRouteNames.sellerInquiryNew),
       ),
       (
-        Icons.gavel_outlined,
+        PhosphorIconsLight.gavel,
         context.tr(RemainingL10n.auctions),
         () => context.switchToRoute(AppRouteNames.sellerAuctions),
       ),
       (
-        Icons.local_offer_outlined,
+        PhosphorIconsLight.tag,
         context.tr(RemainingL10n.offers),
         () => context.switchToRoute(AppRouteNames.sellerOffers),
       ),
       (
-        Icons.insights_outlined,
+        PhosphorIconsLight.chartLineUp,
         context.tr(RemainingL10n.analytics),
         () => context.switchToRoute(AppRouteNames.sellerAnalytics),
       ),
       (
-        Icons.campaign_outlined,
+        PhosphorIconsLight.megaphoneSimple,
         context.tr(RemainingL10n.promotions),
         () => context.switchToRoute(AppRouteNames.sellerPromotions),
       ),
       (
-        Icons.chat_bubble_outline_rounded,
+        PhosphorIconsLight.chatCircle,
         context.tr(RemainingL10n.chat),
         () => context.switchToRoute(AppRouteNames.sellerChat),
       ),
@@ -277,7 +278,7 @@ class _QuickAction extends StatelessWidget {
               style: AtelierType.label(p.ink, size: 13),
             ),
           ),
-          Icon(Icons.chevron_right_rounded, size: 18, color: p.muted),
+          Icon(PhosphorIconsLight.caretRight, size: 18, color: p.muted),
         ],
       ),
     );
@@ -336,7 +337,7 @@ class DashboardAuctionOutcomes extends ConsumerWidget {
                   label: 'Retry',
                   compact: true,
                   variant: AtelierButtonVariant.ghost,
-                  icon: Icons.refresh_rounded,
+                  icon: PhosphorIconsLight.arrowClockwise,
                   onPressed: () =>
                       ref.invalidate(sellerAuctionStandingProvider),
                 ),

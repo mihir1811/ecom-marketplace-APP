@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -50,7 +51,7 @@ class JewelryBagScreen extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.only(right: 6),
               child: LuxeIconButton(
-                icon: Icons.receipt_long_outlined,
+                icon: PhosphorIconsLight.receipt,
                 tooltip: context.tr(JewelryMarketL10n.ordersTitle),
                 size: 42,
                 onPressed: () => context.push(AppRouteNames.jewelryOrders),
@@ -60,7 +61,7 @@ class JewelryBagScreen extends ConsumerWidget {
       ),
       body: lines.isEmpty
           ? LuxeStateView(
-              icon: Icons.shopping_bag_outlined,
+              icon: PhosphorIconsLight.handbag,
               title: context.tr(JewelryMarketL10n.bagEmpty),
               message: context.tr(JewelryMarketL10n.bagEmptyBody),
               actionLabel: context.tr(JewelryMarketL10n.browseJewelry),
@@ -114,7 +115,7 @@ class _Banner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.cloud_off_rounded, size: 18, color: p.caution),
+          Icon(PhosphorIconsLight.cloudSlash, size: 18, color: p.caution),
           const SizedBox(width: 8),
           Expanded(child: Text(text, style: LuxeType.label(p.ink, size: 13))),
           TextButton(
@@ -187,7 +188,7 @@ class _BagLineCard extends ConsumerWidget {
                         ? ColoredBox(
                             color: p.surfaceRaised,
                             child: Icon(
-                              Icons.diamond_outlined,
+                              PhosphorIconsLight.diamond,
                               color: p.accent,
                             ),
                           )
@@ -249,7 +250,11 @@ class _BagLineCard extends ConsumerWidget {
             const SizedBox(height: 8),
             Row(
               children: [
-                Icon(Icons.error_outline_rounded, size: 16, color: p.caution),
+                Icon(
+                  PhosphorIconsLight.warningCircle,
+                  size: 16,
+                  color: p.caution,
+                ),
                 const SizedBox(width: 5),
                 Expanded(
                   child: Text(
@@ -266,7 +271,7 @@ class _BagLineCard extends ConsumerWidget {
               TextButton.icon(
                 onPressed: () => n.remove(line.key),
                 icon: Icon(
-                  Icons.delete_outline_rounded,
+                  PhosphorIconsLight.trash,
                   size: 18,
                   color: p.inkMuted,
                 ),
@@ -443,7 +448,7 @@ class _CheckoutBar extends ConsumerWidget {
                 label: context.tr(JewelryMarketL10n.checkout),
                 expand: true,
                 loading: loading && q == null,
-                trailingIcon: Icons.arrow_forward_rounded,
+                trailingIcon: PhosphorIconsLight.arrowRight,
                 onPressed: ready ? () => _checkout(context, ref) : null,
               ),
             ),

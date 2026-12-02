@@ -7,6 +7,7 @@ import 'package:gemworld/features/product_detail/domain/models/product_detail.da
 import 'package:gemworld/features/product_detail/presentation/transition/product_gem_dock.dart';
 import 'package:gemworld/features/product_detail/presentation/transition/product_sheet_launch.dart';
 import 'package:gemworld/features/product_detail/presentation/transition/product_sheet_screen.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 const _shapes = ['Round', 'Heart', 'Pear', 'Oval', 'Emerald', 'Marquise'];
 
@@ -25,7 +26,7 @@ ProductDetail _product(int i, {bool watch = false}) => ProductDetail(
     ProductBadge('12% below list', tone: ProductBadgeTone.caution),
   ],
   media: const ProductMedia(
-    fallbackIcon: Icons.diamond_outlined,
+    fallbackIcon: PhosphorIconsLight.diamond,
     fallbackTint: Colors.brown,
     certificateUrl: 'https://example.com/cert.pdf',
     certificateLabel: 'GIA certificate',

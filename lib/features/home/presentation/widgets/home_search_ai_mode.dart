@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../theme/home_tokens.dart';
@@ -63,7 +64,7 @@ class HomeSearchModeSwitch extends StatelessWidget {
                 Expanded(
                   child: _ModeSegment(
                     label: context.tr(HomeL10n.searchModeCatalog),
-                    icon: Icons.search_rounded,
+                    icon: PhosphorIconsLight.magnifyingGlass,
                     selected: !aiMode,
                     selectedColor: palette.canvas,
                     idleColor: palette.inkMuted,
@@ -73,7 +74,7 @@ class HomeSearchModeSwitch extends StatelessWidget {
                 Expanded(
                   child: _ModeSegment(
                     label: context.tr(HomeL10n.aiMode),
-                    icon: Icons.auto_awesome_rounded,
+                    icon: PhosphorIconsFill.sparkle,
                     selected: aiMode,
                     selectedColor: HomeStage.gold,
                     idleColor: palette.accent,
@@ -153,23 +154,27 @@ class HomeAiModeSuggestions extends StatelessWidget {
   static const _prompts = <(String, IconData, String)>[
     (
       RemainingL10n.naturalDiamonds,
-      Icons.diamond_outlined,
+      PhosphorIconsLight.diamond,
       HomeL10n.aiModePromptDiamonds,
     ),
     (
       RemainingL10n.gemstones,
-      Icons.spa_outlined,
+      PhosphorIconsLight.flowerLotus,
       HomeL10n.aiModePromptGemstones,
     ),
     (
       RemainingL10n.jewelry,
-      Icons.workspace_premium_outlined,
+      PhosphorIconsLight.medal,
       HomeL10n.aiModePromptJewellery,
     ),
-    (RemainingL10n.watches, Icons.watch_outlined, HomeL10n.aiModePromptWatches),
+    (
+      RemainingL10n.watches,
+      PhosphorIconsLight.watch,
+      HomeL10n.aiModePromptWatches,
+    ),
     (
       RemainingL10n.bullion,
-      Icons.view_module_outlined,
+      PhosphorIconsLight.squaresFour,
       HomeL10n.aiModePromptBullion,
     ),
   ];
@@ -262,7 +267,11 @@ class HomeSearchPromptRow extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 8),
-            Icon(Icons.north_east_rounded, size: 18, color: palette.accent),
+            Icon(
+              PhosphorIconsLight.arrowUpRight,
+              size: 18,
+              color: palette.accent,
+            ),
           ],
         ),
       ),

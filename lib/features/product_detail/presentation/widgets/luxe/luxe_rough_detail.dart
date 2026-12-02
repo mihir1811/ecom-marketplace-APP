@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -66,13 +67,13 @@ class LuxeRoughStatus extends StatelessWidget {
       String? body,
     ) = switch (rough) {
       _ when rough.isGone => (
-        Icons.remove_shopping_cart_outlined,
+        PhosphorIconsLight.shoppingCartSimple,
         p.caution,
         context.tr(RoughFlowL10n.goneTitle),
         null,
       ),
       _ when parcel.inAuction => (
-        Icons.gavel_rounded,
+        PhosphorIconsLight.gavel,
         p.accent,
         context.tr(RoughFlowL10n.auctionLive),
         parcel.auctionEndTime == null
@@ -81,13 +82,13 @@ class LuxeRoughStatus extends StatelessWidget {
                   ' · ${context.tr(RoughFlowL10n.auctionLotsNote)}',
       ),
       _ when !rough.onSale => (
-        Icons.block_rounded,
+        PhosphorIconsLight.prohibit,
         p.caution,
         detail.availability?.label ?? context.tr(RoughFlowL10n.notAvailable),
         null,
       ),
       _ when parcel.buy.separable => (
-        Icons.grid_view_rounded,
+        PhosphorIconsLight.squaresFour,
         p.positive,
         context.tr(RoughFlowL10n.separableNote),
         context.tr(RoughFlowL10n.leftLine, {
@@ -95,7 +96,7 @@ class LuxeRoughStatus extends StatelessWidget {
           'price': _usd(parcel.buy.remainingPrice),
         }),
       ),
-      _ => (Icons.check_circle_outline_rounded, p.positive, '', null),
+      _ => (PhosphorIconsLight.checkCircle, p.positive, '', null),
     };
     if (title.isEmpty) return const SizedBox.shrink();
     return Container(
@@ -390,7 +391,7 @@ class LuxeRoughDocuments extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.description_outlined, color: p.accent, size: 18),
+              Icon(PhosphorIconsLight.fileText, color: p.accent, size: 18),
               const SizedBox(width: 8),
               Expanded(
                 child: Text.rich(
@@ -423,7 +424,7 @@ class LuxeRoughDocuments extends StatelessWidget {
                     url: url,
                     title: context.tr(RoughFlowL10n.kpCertificate),
                   ),
-                  icon: const Icon(Icons.open_in_new_rounded, size: 15),
+                  icon: const Icon(PhosphorIconsLight.arrowSquareOut, size: 15),
                   label: Text(
                     context.tr(RoughFlowL10n.viewDocument),
                     style: LuxeType.label(p.accent, size: 12.5),
@@ -489,7 +490,7 @@ class LuxeRoughPurchaseBar extends ConsumerWidget {
             : context.tr(RoughFlowL10n.auctionEnds, {
                 'time': _when(parcel.auctionEndTime!),
               }),
-        icon: Icons.gavel_rounded,
+        icon: PhosphorIconsLight.gavel,
         expand: true,
         variant: LuxeButtonVariant.accent,
         onPressed: () =>
@@ -516,7 +517,7 @@ class LuxeRoughPurchaseBar extends ConsumerWidget {
           amountOverride: totals.price,
           grouped: true,
         ).sale,
-        icon: Icons.add_rounded,
+        icon: PhosphorIconsLight.plus,
         expand: true,
         loading: state.busy,
         onPressed: state.busy
@@ -550,7 +551,7 @@ class LuxeRoughPurchaseBar extends ConsumerWidget {
               : RoughFlowL10n.addParcel,
         ),
         sublabel: inCart ? null : priceLabels.sale,
-        icon: inCart ? Icons.shopping_bag_rounded : Icons.add_rounded,
+        icon: inCart ? PhosphorIconsFill.handbag : PhosphorIconsLight.plus,
         expand: true,
         loading: state.busy,
         onPressed: !inCart && !state.enabled

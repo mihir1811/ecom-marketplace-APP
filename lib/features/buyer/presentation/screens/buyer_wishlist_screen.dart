@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -91,10 +92,10 @@ class _BuyerWishlistScreenState extends ConsumerState<BuyerWishlistScreen> {
             label: s.label,
             selected: s == _sort,
             icon: switch (s) {
-              _WishSort.saved => Icons.favorite_border_rounded,
-              _WishSort.priceHigh => Icons.trending_up_rounded,
-              _WishSort.priceLow => Icons.trending_down_rounded,
-              _WishSort.name => Icons.sort_by_alpha_rounded,
+              _WishSort.saved => PhosphorIconsLight.heart,
+              _WishSort.priceHigh => PhosphorIconsLight.trendUp,
+              _WishSort.priceLow => PhosphorIconsLight.trendDown,
+              _WishSort.name => PhosphorIconsLight.sortAscending,
             },
           ),
       ],
@@ -119,7 +120,7 @@ class _BuyerWishlistScreenState extends ConsumerState<BuyerWishlistScreen> {
       messenger,
       palette,
       removedText,
-      icon: Icons.heart_broken_outlined,
+      icon: PhosphorIconsLight.heartBreak,
       actionLabel: 'Undo',
       onAction: () => notifier.add(item),
     );
@@ -197,8 +198,8 @@ class _BuyerWishlistScreenState extends ConsumerState<BuyerWishlistScreen> {
                         onSort: _pickSort,
                         trailing: AtelierIconButton(
                           icon: _grid
-                              ? Icons.view_agenda_outlined
-                              : Icons.grid_view_rounded,
+                              ? PhosphorIconsLight.rows
+                              : PhosphorIconsLight.squaresFour,
                           tooltip: _grid ? 'List view' : 'Gallery view',
                           filled: true,
                           size: 46,
@@ -257,7 +258,7 @@ class _BuyerWishlistScreenState extends ConsumerState<BuyerWishlistScreen> {
             title: context.tr(AccountCommerceL10n.wishlistEmpty),
             message: context.tr(AccountCommerceL10n.wishlistEmptyHint),
             actionLabel: 'Discover pieces',
-            actionIcon: Icons.arrow_forward_rounded,
+            actionIcon: PhosphorIconsLight.arrowRight,
             onAction: () => context.switchToRoute(AppRouteNames.home),
           ),
         ),
@@ -267,7 +268,7 @@ class _BuyerWishlistScreenState extends ConsumerState<BuyerWishlistScreen> {
       return [
         boxed(
           AtelierEmptyState(
-            icon: Icons.search_off_rounded,
+            icon: PhosphorIconsLight.magnifyingGlass,
             title: 'No matches',
             message: 'Nothing saved matches “${_search.text.trim()}”.',
             actionLabel: 'Clear search',

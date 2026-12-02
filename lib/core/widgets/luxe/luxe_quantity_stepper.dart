@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/luxe_tokens.dart';
@@ -67,7 +68,7 @@ class _LuxeQuantityStepperState extends State<LuxeQuantityStepper> {
         mainAxisSize: MainAxisSize.min,
         children: [
           button(
-            Icons.remove_rounded,
+            PhosphorIconsLight.minus,
             widget.decreaseLabel,
             -1,
             widget.value > widget.min,
@@ -103,7 +104,7 @@ class _LuxeQuantityStepperState extends State<LuxeQuantityStepper> {
             ),
           ),
           button(
-            Icons.add_rounded,
+            PhosphorIconsLight.plus,
             widget.increaseLabel,
             1,
             widget.value < widget.max,

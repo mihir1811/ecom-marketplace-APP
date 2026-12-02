@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
@@ -100,7 +101,7 @@ class _ItemRow extends StatelessWidget {
                 const AtelierPill(
                   label: 'Returned',
                   tone: AtelierTone.amber,
-                  icon: Icons.assignment_return_outlined,
+                  icon: PhosphorIconsLight.arrowUDownLeft,
                   dense: true,
                 ),
               ],
@@ -191,11 +192,7 @@ class OrderPaymentPanel extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      Icon(
-                        Icons.receipt_long_outlined,
-                        size: 20,
-                        color: p.gold,
-                      ),
+                      Icon(PhosphorIconsLight.receipt, size: 20, color: p.gold),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Column(
@@ -222,7 +219,7 @@ class OrderPaymentPanel extends StatelessWidget {
                   const SizedBox(height: 8),
                   AtelierButton(
                     label: context.tr(AccountCommerceL10n.downloadInvoice),
-                    icon: Icons.download_rounded,
+                    icon: PhosphorIconsLight.downloadSimple,
                     compact: true,
                     expand: true,
                     onPressed: () => openOrderInvoice(context, order),
@@ -332,8 +329,8 @@ class _RewardEarnNote extends StatelessWidget {
       child: AtelierNotice(
         tone: pending ? AtelierTone.gold : AtelierTone.emerald,
         icon: pending
-            ? Icons.hourglass_top_rounded
-            : Icons.auto_awesome_outlined,
+            ? PhosphorIconsLight.hourglassSimpleHigh
+            : PhosphorIconsLight.coins,
         text: pending
             ? "You'll earn reward points when this order is complete.$bonus"
             : 'Earned ${rewardPointsLabel(earned)} on this order.$bonus',

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -171,7 +172,7 @@ class _TopBar extends StatelessWidget {
       child: Row(
         children: [
           _RoundButton(
-            icon: Icons.arrow_back_rounded,
+            icon: PhosphorIconsLight.arrowLeft,
             label: MaterialLocalizations.of(context).backButtonTooltip,
             onTap: onBack,
           ),

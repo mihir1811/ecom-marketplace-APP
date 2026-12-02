@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/router/route_names.dart';
@@ -173,8 +174,8 @@ class LuxePurchaseBar extends ConsumerWidget {
       expand: true,
       loading: state.busy,
       icon: state.kind == CartButtonKind.viewInCart
-          ? Icons.shopping_bag_rounded
-          : (state.kind == CartButtonKind.add ? Icons.add_rounded : null),
+          ? PhosphorIconsFill.handbag
+          : (state.kind == CartButtonKind.add ? PhosphorIconsLight.plus : null),
       onPressed: state.enabled
           ? () => ProductPurchaseActions.primary(
               context,
@@ -538,7 +539,7 @@ class _OfferFormState extends State<_OfferForm> {
             label: context.tr(CatalogL10n.submitOffer),
             expand: true,
             variant: LuxeButtonVariant.accent,
-            trailingIcon: Icons.arrow_forward_rounded,
+            trailingIcon: PhosphorIconsLight.arrowRight,
             onPressed: _submit,
           ),
         ],

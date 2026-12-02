@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../theme/home_tokens.dart';
 import '../../../../core/widgets/luxe/scroll_reveal.dart';
@@ -100,7 +101,7 @@ class HomeArrowLink extends StatelessWidget {
         children: [
           Text(label, style: HomeType.label(tint)),
           const SizedBox(width: 5),
-          Icon(Icons.arrow_forward_rounded, size: 16, color: tint),
+          Icon(PhosphorIconsLight.arrowRight, size: 16, color: tint),
         ],
       ),
     );

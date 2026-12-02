@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -24,33 +25,33 @@ class DiamondProjectKpiGrid extends StatelessWidget {
         (
           context.tr(CatalogL10n.projectStonesKpi),
           '${stats.stones}',
-          Icons.diamond_outlined,
+          PhosphorIconsLight.diamond,
         ),
         (
           context.tr(CatalogL10n.projectTotalCaratKpi),
           '${stats.totalCarat.toStringAsFixed(2)} ct',
-          Icons.scale_outlined,
+          PhosphorIconsLight.scales,
         ),
         (
           context.tr(CatalogL10n.projectTotalPriceKpi),
           AppCurrency.usd(stats.totalPrice, decimals: 0),
-          Icons.payments_outlined,
+          PhosphorIconsLight.money,
         ),
       ],
       (
         context.tr(CatalogL10n.projectAvgCaratKpi),
         '${stats.avgCarat.toStringAsFixed(2)} ct',
-        Icons.straighten_rounded,
+        PhosphorIconsLight.ruler,
       ),
       (
         context.tr(CatalogL10n.projectAvgPriceKpi),
         AppCurrency.usd(stats.avgPrice, decimals: 0),
-        Icons.sell_outlined,
+        PhosphorIconsLight.tag,
       ),
       (
         context.tr(CatalogL10n.projectAvgPpcKpi),
         AppCurrency.usd(stats.avgPpc, decimals: 0),
-        Icons.query_stats_rounded,
+        PhosphorIconsLight.chartLineUp,
       ),
     ];
 

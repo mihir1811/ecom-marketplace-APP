@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_validators.dart';
 import '../../../../core/auth/business_registration_data.dart';
@@ -238,7 +239,7 @@ class BusinessCompanyStep extends StatelessWidget {
           controller: controller.companyName,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.companyName),
-          icon: Icons.apartment_outlined,
+          icon: PhosphorIconsLight.buildingApartment,
           autofillHints: const [AutofillHints.organizationName],
           validator: _required(
             context.tr(AccountCommerceL10n.companyNameRequired),
@@ -251,10 +252,10 @@ class BusinessCompanyStep extends StatelessWidget {
           isExpanded: true,
           style: AuthType.field(AuthPalette.of(context)),
           borderRadius: BorderRadius.circular(AuthSpace.rField),
-          icon: const Icon(Icons.keyboard_arrow_down_rounded),
+          icon: const Icon(PhosphorIconsLight.caretDown),
           decoration: InputDecoration(
             labelText: context.tr(AccountCommerceL10n.sellerType),
-            prefixIcon: const Icon(Icons.category_outlined, size: 20),
+            prefixIcon: const Icon(PhosphorIconsLight.shapes, size: 20),
           ),
           items: [
             for (final type in SellerType.values)
@@ -293,7 +294,7 @@ class BusinessCompanyStep extends StatelessWidget {
                 title: context.tr(AuthL10n.bannerImage),
                 hint: context.tr(AuthL10n.bannerImageHint),
                 file: controller.bannerImage,
-                icon: Icons.panorama_outlined,
+                icon: PhosphorIconsLight.panorama,
                 enabled: enabled,
                 onPick: _pickBanner,
               ),
@@ -324,7 +325,7 @@ class BusinessAddressStep extends StatelessWidget {
           controller: controller.addressLine1,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.addressLine1),
-          icon: Icons.home_outlined,
+          icon: PhosphorIconsLight.house,
           autofillHints: const [AutofillHints.streetAddressLine1],
           validator: _required(
             context.tr(AccountCommerceL10n.address1Required),
@@ -335,7 +336,7 @@ class BusinessAddressStep extends StatelessWidget {
           controller: controller.addressLine2,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.addressLine2),
-          icon: Icons.home_work_outlined,
+          icon: PhosphorIconsLight.buildings,
           autofillHints: const [AutofillHints.streetAddressLine2],
           validator: _required(
             context.tr(AccountCommerceL10n.address2Required),
@@ -431,7 +432,7 @@ class BusinessContactsKycStep extends StatelessWidget {
             controller: controller.phone1,
             enabled: enabled,
             label: context.tr(AccountCommerceL10n.primaryPhone),
-            icon: Icons.phone_outlined,
+            icon: PhosphorIconsLight.phone,
             keyboardType: TextInputType.phone,
             autofillHints: const [AutofillHints.telephoneNumberNational],
             inputFormatters: phoneFormatters,
@@ -441,7 +442,7 @@ class BusinessContactsKycStep extends StatelessWidget {
             controller: controller.phone2,
             enabled: enabled,
             label: context.tr(AccountCommerceL10n.secondaryPhone),
-            icon: Icons.phone_android_outlined,
+            icon: PhosphorIconsLight.deviceMobile,
             keyboardType: TextInputType.phone,
             inputFormatters: phoneFormatters,
             validator: (v) => phone(v, AccountCommerceL10n.phone2Required),
@@ -452,7 +453,7 @@ class BusinessContactsKycStep extends StatelessWidget {
           controller: controller.representativeName1,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.representative1),
-          icon: Icons.badge_outlined,
+          icon: PhosphorIconsLight.identificationBadge,
           textCapitalization: TextCapitalization.words,
           validator: _required(context.tr(AccountCommerceL10n.rep1Required)),
         ),
@@ -461,7 +462,7 @@ class BusinessContactsKycStep extends StatelessWidget {
           controller: controller.representativeName2,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.representative2),
-          icon: Icons.badge_outlined,
+          icon: PhosphorIconsLight.identificationBadge,
           textCapitalization: TextCapitalization.words,
           validator: _required(context.tr(AccountCommerceL10n.rep2Required)),
         ),
@@ -479,7 +480,7 @@ class BusinessContactsKycStep extends StatelessWidget {
           title: context.tr(AuthL10n.panCardImage),
           hint: context.tr(AuthL10n.panCardImageHint),
           file: controller.panCard,
-          icon: Icons.upload_file_outlined,
+          icon: PhosphorIconsLight.fileArrowUp,
           enabled: enabled,
           onPick: _pickPan,
         ),
@@ -488,7 +489,7 @@ class BusinessContactsKycStep extends StatelessWidget {
           controller: controller.aadhaarNumber,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.aadhaarNumber),
-          icon: Icons.fingerprint,
+          icon: PhosphorIconsLight.fingerprint,
           keyboardType: TextInputType.number,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
@@ -548,7 +549,7 @@ class BusinessBankStep extends StatelessWidget {
           controller: controller.accountHolderName,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.accountHolderName),
-          icon: Icons.person_outline_rounded,
+          icon: PhosphorIconsLight.user,
           textCapitalization: TextCapitalization.words,
           validator: _required(context.tr(AccountCommerceL10n.holderRequired)),
         ),
@@ -557,7 +558,7 @@ class BusinessBankStep extends StatelessWidget {
           controller: controller.accountNumber,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.accountNumber),
-          icon: Icons.account_balance_outlined,
+          icon: PhosphorIconsLight.bank,
           keyboardType: TextInputType.number,
           inputFormatters: [
             FilteringTextInputFormatter.digitsOnly,
@@ -622,7 +623,7 @@ class BusinessBankStep extends StatelessWidget {
           controller: controller.upiId,
           enabled: enabled,
           label: context.tr(AccountCommerceL10n.upiOptional),
-          icon: Icons.alternate_email_rounded,
+          icon: PhosphorIconsLight.at,
           textInputAction: TextInputAction.done,
         ),
       ],
@@ -699,7 +700,7 @@ class _PanCardNumberFieldState extends State<_PanCardNumberField> {
         LengthLimitingTextInputFormatter(10),
       ],
       label: context.tr(AccountCommerceL10n.panNumber),
-      icon: Icons.credit_card_outlined,
+      icon: PhosphorIconsLight.creditCard,
       validator: (value) {
         final v = value?.trim() ?? '';
         if (v.isEmpty) return context.tr(AccountCommerceL10n.panRequired);
@@ -767,7 +768,7 @@ class _KycDisclosure extends StatelessWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.shield_outlined, size: 18, color: p.accent),
+                Icon(PhosphorIconsLight.shield, size: 18, color: p.accent),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

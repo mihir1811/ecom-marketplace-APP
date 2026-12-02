@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -28,7 +29,7 @@ class CartAddressSection extends ConsumerWidget {
     if (list.isEmpty) {
       return CartSectionCard(
         title: context.tr(AccountCommerceL10n.deliverTo),
-        icon: Icons.location_on_outlined,
+        icon: PhosphorIconsLight.mapPin,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -39,7 +40,7 @@ class CartAddressSection extends ConsumerWidget {
             const SizedBox(height: 10),
             LuxeButton(
               label: context.tr(AccountCommerceL10n.addAddress),
-              icon: Icons.add_location_alt_outlined,
+              icon: PhosphorIconsLight.mapPinPlus,
               variant: LuxeButtonVariant.secondary,
               height: 48,
               expand: true,
@@ -52,7 +53,7 @@ class CartAddressSection extends ConsumerWidget {
 
     return CartSectionCard(
       title: context.tr(AccountCommerceL10n.deliverTo),
-      icon: Icons.location_on_outlined,
+      icon: PhosphorIconsLight.mapPin,
       trailing: TextButton(
         onPressed: mutating ? null : () => _openManager(context),
         style: TextButton.styleFrom(
@@ -256,7 +257,7 @@ class _AddressManager extends ConsumerWidget {
         const SizedBox(height: 4),
         LuxeButton(
           label: context.tr(AccountCommerceL10n.addAddress),
-          icon: Icons.add_location_alt_outlined,
+          icon: PhosphorIconsLight.mapPinPlus,
           variant: LuxeButtonVariant.secondary,
           height: 50,
           expand: true,
@@ -312,8 +313,8 @@ class _AddressTile extends StatelessWidget {
                   padding: const EdgeInsets.only(top: 2),
                   child: Icon(
                     selected
-                        ? Icons.radio_button_checked_rounded
-                        : Icons.radio_button_off_rounded,
+                        ? PhosphorIconsFill.radioButton
+                        : PhosphorIconsLight.circle,
                     size: 20,
                     color: selected ? p.accent : p.inkFaint,
                   ),
@@ -340,14 +341,18 @@ class _AddressTile extends StatelessWidget {
                 IconButton(
                   tooltip: context.tr(AccountCommerceL10n.editAddress),
                   onPressed: enabled ? onEdit : null,
-                  icon: Icon(Icons.edit_outlined, size: 19, color: p.inkMuted),
+                  icon: Icon(
+                    PhosphorIconsLight.pencilSimple,
+                    size: 19,
+                    color: p.inkMuted,
+                  ),
                   visualDensity: VisualDensity.compact,
                 ),
                 IconButton(
                   tooltip: context.tr(AccountCommerceL10n.deleteAddress),
                   onPressed: enabled ? onDelete : null,
                   icon: Icon(
-                    Icons.delete_outline_rounded,
+                    PhosphorIconsLight.trash,
                     size: 19,
                     color: p.caution,
                   ),

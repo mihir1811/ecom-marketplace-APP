@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../theme/app_colors.dart';
 import '../../theme/app_spacing.dart';
@@ -117,7 +118,7 @@ class _FilterInfoTooltipState extends State<FilterInfoTooltip> {
             child: Padding(
               padding: const EdgeInsets.all(2),
               child: Icon(
-                Icons.info_outline,
+                PhosphorIconsLight.info,
                 size: 16,
                 color: AppColors.bronze,
               ),

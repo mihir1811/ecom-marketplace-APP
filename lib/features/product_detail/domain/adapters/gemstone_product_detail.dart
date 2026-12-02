@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/currency_rates.dart';
@@ -7,6 +6,7 @@ import '../../../../core/utils/format_catalog_price.dart';
 import '../../../cart/domain/models/cart_product_type.dart';
 import '../../../gemstones/domain/models/gemstone.dart';
 import '../models/product_detail.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 /// Maps a gemstone listing onto the universal detail shape.
 ProductDetail gemstoneProductDetail(Gemstone g) {
@@ -63,7 +63,7 @@ ProductDetail gemstoneProductDetail(Gemstone g) {
       certificateLabel: certificateLabel,
       certificateUrl: certificateUrl,
       shapeKey: null,
-      fallbackIcon: Icons.auto_awesome,
+      fallbackIcon: PhosphorIconsLight.hexagon,
       fallbackTint: AppColors.bronzeLight,
       hasVideo: g.videoUrl != null,
       videoLabel: g.videoUrl != null ? 'Video' : null,

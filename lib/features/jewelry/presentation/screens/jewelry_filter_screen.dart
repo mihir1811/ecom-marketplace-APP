@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -213,11 +214,11 @@ class _JewelryFilterScreenState extends ConsumerState<JewelryFilterScreen>
     }
 
     final icon = switch (s) {
-      JewelryFilterSection.style => Icons.auto_awesome_outlined,
-      JewelryFilterSection.price => Icons.payments_outlined,
-      JewelryFilterSection.metal => Icons.blur_circular_rounded,
-      JewelryFilterSection.stone => Icons.diamond_outlined,
-      JewelryFilterSection.listing => Icons.local_shipping_outlined,
+      JewelryFilterSection.style => PhosphorIconsLight.swatches,
+      JewelryFilterSection.price => PhosphorIconsLight.money,
+      JewelryFilterSection.metal => PhosphorIconsLight.circleDashed,
+      JewelryFilterSection.stone => PhosphorIconsLight.diamond,
+      JewelryFilterSection.listing => PhosphorIconsLight.truck,
     };
     return finderSection(
       s,

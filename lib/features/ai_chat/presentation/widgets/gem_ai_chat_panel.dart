@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -292,7 +293,7 @@ class _Header extends StatelessWidget {
             ),
             alignment: Alignment.center,
             child: Icon(
-              Icons.auto_awesome_rounded,
+              PhosphorIconsFill.sparkle,
               size: 20,
               color: LuxeStage.gold,
             ),
@@ -340,7 +341,7 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           LuxeIconButton(
-            icon: Icons.history_rounded,
+            icon: PhosphorIconsLight.clockCounterClockwise,
             tooltip: context.tr(ExperienceL10n.aiHistory),
             active: showingHistory,
             size: 36,
@@ -348,14 +349,14 @@ class _Header extends StatelessWidget {
           ),
           const SizedBox(width: 5),
           LuxeIconButton(
-            icon: Icons.edit_square,
+            icon: PhosphorIconsLight.notePencil,
             tooltip: context.tr(ExperienceL10n.aiNewChat),
             size: 36,
             onPressed: onNewChat,
           ),
           const SizedBox(width: 5),
           LuxeIconButton(
-            icon: Icons.close_rounded,
+            icon: PhosphorIconsLight.x,
             tooltip: context.tr(ExperienceL10n.aiClose),
             size: 36,
             onPressed: onClose,
@@ -404,7 +405,7 @@ class _LanguagePill extends StatelessWidget {
                   turns: isOpen ? 0.5 : 0,
                   duration: LuxeMotion.fast,
                   child: Icon(
-                    Icons.keyboard_arrow_down_rounded,
+                    PhosphorIconsLight.caretDown,
                     size: 16,
                     color: isOpen ? p.canvas : p.inkMuted,
                   ),
@@ -482,7 +483,7 @@ class _LanguageMenuPanel extends StatelessWidget {
                             width: 18,
                             child: l == language
                                 ? Icon(
-                                    Icons.check_rounded,
+                                    PhosphorIconsLight.check,
                                     size: 16,
                                     color: p.accent,
                                   )
@@ -526,7 +527,7 @@ class _ErrorBanner extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.error_outline_rounded, color: p.caution, size: 18),
+          Icon(PhosphorIconsLight.warningCircle, color: p.caution, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text(message, style: LuxeType.label(p.caution, size: 12.5)),
@@ -534,7 +535,7 @@ class _ErrorBanner extends StatelessWidget {
           IconButton(
             tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
             onPressed: onDismiss,
-            icon: Icon(Icons.close_rounded, size: 16, color: p.caution),
+            icon: Icon(PhosphorIconsLight.x, size: 16, color: p.caution),
           ),
         ],
       ),
@@ -619,10 +620,10 @@ class _EmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = LuxePalette.of(context);
     final prompts = [
-      (Icons.diamond_outlined, context.tr(ExperienceL10n.aiPrompt1)),
-      (Icons.spa_outlined, context.tr(ExperienceL10n.aiPrompt2)),
-      (Icons.science_outlined, context.tr(ExperienceL10n.aiPrompt3)),
-      (Icons.card_giftcard_outlined, context.tr(ExperienceL10n.aiPrompt4)),
+      (PhosphorIconsLight.diamond, context.tr(ExperienceL10n.aiPrompt1)),
+      (PhosphorIconsLight.flowerLotus, context.tr(ExperienceL10n.aiPrompt2)),
+      (PhosphorIconsLight.flask, context.tr(ExperienceL10n.aiPrompt3)),
+      (PhosphorIconsLight.gift, context.tr(ExperienceL10n.aiPrompt4)),
     ];
     final still = MediaQuery.disableAnimationsOf(context);
 
@@ -715,7 +716,11 @@ class _PromptTile extends StatelessWidget {
               Expanded(
                 child: Text(text, style: LuxeType.label(p.ink, size: 13.5)),
               ),
-              Icon(Icons.north_east_rounded, size: 16, color: p.inkFaint),
+              Icon(
+                PhosphorIconsLight.arrowUpRight,
+                size: 16,
+                color: p.inkFaint,
+              ),
             ],
           ),
         ),
@@ -876,7 +881,7 @@ class _MessageBubble extends ConsumerWidget {
                             height: 72,
                             child: Center(
                               child: Icon(
-                                Icons.broken_image_outlined,
+                                PhosphorIconsLight.imageBroken,
                                 color: p.inkFaint,
                               ),
                             ),
@@ -918,7 +923,7 @@ class _MessageBubble extends ConsumerWidget {
                   minimumSize: const Size(0, 28),
                   foregroundColor: p.inkMuted,
                 ),
-                icon: const Icon(Icons.flag_outlined, size: 14),
+                icon: const Icon(PhosphorIconsLight.flag, size: 14),
                 label: Text(
                   context.tr(SafetyL10n.report),
                   style: LuxeType.body(p.inkMuted, size: 11.5),
@@ -964,7 +969,7 @@ class _HistoryView extends StatelessWidget {
           child: Row(
             children: [
               LuxeIconButton(
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 tooltip: context.tr(RemainingL10n.backToChat),
                 size: 36,
                 onPressed: onBack,
@@ -1008,7 +1013,7 @@ class _HistoryView extends StatelessWidget {
                 )
               : sessions.isEmpty
               ? LuxeStateView(
-                  icon: Icons.forum_outlined,
+                  icon: PhosphorIconsLight.chats,
                   title: context.tr(RemainingL10n.noSavedChats),
                   message: context.tr(RemainingL10n.savedChatsEmptyBody),
                 )
@@ -1068,7 +1073,7 @@ class _HistorySessionCard extends StatelessWidget {
                   color: p.accentSoft,
                 ),
                 child: Icon(
-                  Icons.chat_bubble_outline_rounded,
+                  PhosphorIconsLight.chatCircle,
                   size: 17,
                   color: p.accent,
                 ),
@@ -1120,7 +1125,7 @@ class _HistorySessionCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 4),
-              Icon(Icons.chevron_right_rounded, size: 20, color: p.inkFaint),
+              Icon(PhosphorIconsLight.caretRight, size: 20, color: p.inkFaint),
             ],
           ),
         ),
@@ -1207,7 +1212,7 @@ class _Composer extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Icon(
-                              Icons.image_outlined,
+                              PhosphorIconsLight.image,
                               size: 15,
                               color: p.accent,
                             ),
@@ -1228,7 +1233,7 @@ class _Composer extends StatelessWidget {
                               ).deleteButtonTooltip,
                               onPressed: onClearImage,
                               icon: Icon(
-                                Icons.close_rounded,
+                                PhosphorIconsLight.x,
                                 size: 15,
                                 color: p.ink,
                               ),
@@ -1247,7 +1252,7 @@ class _Composer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               LuxeIconButton(
-                icon: Icons.add_photo_alternate_outlined,
+                icon: PhosphorIconsLight.imageSquare,
                 tooltip: context.tr(ExperienceL10n.aiAttach),
                 loading: isUploading,
                 size: 46,
@@ -1301,7 +1306,7 @@ class _Composer extends StatelessWidget {
                       width: 46,
                       height: 46,
                       child: Icon(
-                        Icons.arrow_upward_rounded,
+                        PhosphorIconsLight.arrowUp,
                         size: 20,
                         color: enabled ? p.canvas : p.inkFaint,
                       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -22,7 +23,7 @@ class CartOutreachNotice extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.only(top: 1),
-            child: Icon(Icons.visibility_outlined, size: 14, color: p.inkFaint),
+            child: Icon(PhosphorIconsLight.eye, size: 14, color: p.inkFaint),
           ),
           const SizedBox(width: 6),
           Expanded(

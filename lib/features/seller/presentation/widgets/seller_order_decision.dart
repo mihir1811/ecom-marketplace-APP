@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -73,10 +74,10 @@ AtelierTone sellerOrderStatusTone(SellerOrderStatus status) => switch (status) {
 };
 
 IconData sellerOrderStatusIcon(SellerOrderStatus status) => switch (status) {
-  SellerOrderStatus.pending => Icons.hourglass_top_outlined,
-  SellerOrderStatus.accepted => Icons.check_circle_outline,
-  SellerOrderStatus.rejected => Icons.cancel_outlined,
-  SellerOrderStatus.unknown => Icons.help_outline,
+  SellerOrderStatus.pending => PhosphorIconsLight.hourglassSimpleHigh,
+  SellerOrderStatus.accepted => PhosphorIconsLight.checkCircle,
+  SellerOrderStatus.rejected => PhosphorIconsLight.xCircle,
+  SellerOrderStatus.unknown => PhosphorIconsLight.question,
 };
 
 String sellerOrderStatusLabel(SellerOrder order) =>
@@ -125,7 +126,7 @@ class SellerOrderDecisionButtons extends ConsumerWidget {
         Expanded(
           child: AtelierButton(
             label: 'Reject Order',
-            icon: Icons.close_rounded,
+            icon: PhosphorIconsLight.x,
             compact: compact,
             variant: AtelierButtonVariant.danger,
             onPressed: busy
@@ -137,7 +138,7 @@ class SellerOrderDecisionButtons extends ConsumerWidget {
         Expanded(
           child: AtelierButton(
             label: busy ? 'Updating…' : 'Accept Order',
-            icon: Icons.check_rounded,
+            icon: PhosphorIconsLight.check,
             compact: compact,
             loading: busy,
             variant: AtelierButtonVariant.gold,
@@ -169,7 +170,7 @@ Future<void> confirmAcceptSellerOrder(
       title: 'Confirm Order',
       message: 'Are you sure you want to accept this order?',
       confirmLabel: 'Confirm',
-      icon: Icons.verified_outlined,
+      icon: PhosphorIconsLight.sealCheck,
       content: _OrderSummaryLine(order: order),
       onConfirm: (ref) =>
           _decide(ref.read(sellerOrderActionsProvider.notifier).accept(order)),
@@ -292,8 +293,8 @@ class _SellerActionConfirmDialogState
         icon:
             widget.icon ??
             (widget.destructive
-                ? Icons.report_gmailerrorred_rounded
-                : Icons.task_alt_rounded),
+                ? PhosphorIconsLight.warningOctagon
+                : PhosphorIconsLight.checkCircle),
         tone: widget.destructive ? AtelierTone.ruby : AtelierTone.gold,
         content: (widget.content == null && _error == null)
             ? null
@@ -312,7 +313,7 @@ class _SellerActionConfirmDialogState
                             child: AtelierNotice(
                               text: _error!,
                               tone: AtelierTone.ruby,
-                              icon: Icons.error_outline_rounded,
+                              icon: PhosphorIconsLight.warningCircle,
                             ),
                           ),
                   ),

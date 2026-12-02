@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/auth/auth_validators.dart';
@@ -97,7 +98,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
           ),
           Center(
             child: AuthTextLink(
-              icon: Icons.arrow_back_rounded,
+              icon: PhosphorIconsLight.arrowLeft,
               label: context.tr(AccountCommerceL10n.backToLogin),
               onPressed: () => context.go(AppRouteNames.login),
             ),
@@ -203,7 +204,7 @@ class _ResetForm extends ConsumerWidget {
                   AuthPasswordField(
                     controller: confirm,
                     label: context.tr(AccountCommerceL10n.confirmPassword),
-                    icon: Icons.lock_reset_rounded,
+                    icon: PhosphorIconsLight.lockKey,
                     autofillHints: const [AutofillHints.newPassword],
                     enabled: !loading,
                     onSubmitted: (_) => onSubmit(),
@@ -234,7 +235,7 @@ class _ResetForm extends ConsumerWidget {
                                 child: Row(
                                   children: [
                                     Icon(
-                                      Icons.check_circle_rounded,
+                                      PhosphorIconsFill.checkCircle,
                                       size: 15,
                                       color: p.success,
                                     ),
@@ -272,7 +273,7 @@ class _ResetForm extends ConsumerWidget {
             index: 5,
             child: Center(
               child: AuthTextLink(
-                icon: Icons.arrow_back_rounded,
+                icon: PhosphorIconsLight.arrowLeft,
                 label: context.tr(AccountCommerceL10n.backToLogin),
                 onPressed: loading
                     ? null

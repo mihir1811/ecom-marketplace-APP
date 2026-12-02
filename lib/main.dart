@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'app.dart';
 import 'core/deep_links/order_links.dart';
 import 'core/l10n/app_localizations.dart';
@@ -37,7 +38,7 @@ void main() {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       const Icon(
-                        Icons.error_outline,
+                        PhosphorIconsLight.warningCircle,
                         color: AppColors.error,
                         size: 48,
                       ),

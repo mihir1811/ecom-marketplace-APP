@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/error/result.dart';
@@ -64,7 +65,7 @@ class _ReferencesViewState extends ConsumerState<ReferencesView> {
             'as their reference.',
         confirmLabel: context.tr(RemainingL10n.reject),
         destructive: true,
-        icon: Icons.person_remove_outlined,
+        icon: PhosphorIconsLight.userMinus,
       );
       if (!ok || !mounted) return;
     }
@@ -132,7 +133,7 @@ class _ReferencesViewState extends ConsumerState<ReferencesView> {
           AtelierNotice(
             text: state.errorMessage!,
             tone: AtelierTone.ruby,
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsLight.warningCircle,
             actionLabel: context.tr(RemainingL10n.retry),
             onAction: _refresh,
           ),
@@ -314,7 +315,11 @@ class RefInviteBar extends StatelessWidget {
                 builder: (anchor) => IconButton(
                   tooltip: 'Share',
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.ios_share_rounded, size: 18, color: p.gold),
+                  icon: Icon(
+                    PhosphorIconsLight.export,
+                    size: 18,
+                    color: p.gold,
+                  ),
                   onPressed: canShare ? () => _share(anchor) : null,
                 ),
               ),
@@ -323,12 +328,12 @@ class RefInviteBar extends StatelessWidget {
           _CopyText(
             value: profile.email,
             label: context.tr(RemainingL10n.yourEmail),
-            icon: Icons.alternate_email_rounded,
+            icon: PhosphorIconsLight.at,
           ),
           _CopyText(
             value: profile.shareRegisterUrl,
             label: context.tr(RemainingL10n.shareLink),
-            icon: Icons.link_rounded,
+            icon: PhosphorIconsLight.link,
           ),
         ],
       ),
@@ -378,7 +383,7 @@ class _CopyText extends StatelessWidget {
             ),
             if (v.isNotEmpty) ...[
               const SizedBox(width: 5),
-              Icon(Icons.copy_rounded, size: 13, color: p.gold),
+              Icon(PhosphorIconsLight.copy, size: 13, color: p.gold),
             ],
           ],
         ),
@@ -442,7 +447,7 @@ class RefSponsorRow extends StatelessWidget {
                 ),
               ),
             ],
-            Icon(Icons.chevron_right_rounded, color: p.muted, size: 18),
+            Icon(PhosphorIconsLight.caretRight, color: p.muted, size: 18),
           ],
         ),
       ),
@@ -534,7 +539,7 @@ class RefRequestRow extends StatelessWidget {
         IconButton(
           tooltip: context.tr(RemainingL10n.reject),
           visualDensity: VisualDensity.compact,
-          icon: Icon(Icons.close_rounded, size: 20, color: p.ruby),
+          icon: Icon(PhosphorIconsLight.x, size: 20, color: p.ruby),
           onPressed: busy ? null : () => onDecide(accept: false),
         ),
         if (busy)
@@ -555,7 +560,7 @@ class RefRequestRow extends StatelessWidget {
           IconButton(
             tooltip: context.tr(RemainingL10n.accept),
             visualDensity: VisualDensity.compact,
-            icon: Icon(Icons.check_rounded, size: 20, color: p.emerald),
+            icon: Icon(PhosphorIconsLight.check, size: 20, color: p.emerald),
             onPressed: () => onDecide(accept: true),
           ),
       ],

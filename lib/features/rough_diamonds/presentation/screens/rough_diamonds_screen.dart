@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -280,7 +281,7 @@ class _RoughDiamondsScreenState extends ConsumerState<RoughDiamondsScreen>
           : RoughLuxeListCard(parcel: r, onTap: () => open(r)),
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.landscape_outlined,
+        icon: PhosphorIconsLight.mountains,
         title: context.tr(RoughFlowL10n.emptyTitle),
         message: context.tr(RoughFlowL10n.emptyBody),
         actionLabel: context.tr(DiamondFlowL10n.editFilters),
@@ -289,7 +290,7 @@ class _RoughDiamondsScreenState extends ConsumerState<RoughDiamondsScreen>
         onSecondary: _clearAll,
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(RoughFlowL10n.errorTitle),
         message: message,

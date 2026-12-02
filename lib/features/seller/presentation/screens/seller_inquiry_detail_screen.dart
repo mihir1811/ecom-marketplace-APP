@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -149,11 +150,11 @@ class _InquiryDetailBody extends StatelessWidget {
       InquiryCategory.jewelry => AppSwatches.inquiryJewelry,
     };
     final icon = switch (inquiry.category) {
-      InquiryCategory.diamond => Icons.diamond_outlined,
-      InquiryCategory.gemstone => Icons.auto_awesome,
-      InquiryCategory.bullion => Icons.monetization_on_outlined,
-      InquiryCategory.watch => Icons.watch_outlined,
-      InquiryCategory.jewelry => Icons.workspace_premium_outlined,
+      InquiryCategory.diamond => PhosphorIconsLight.diamond,
+      InquiryCategory.gemstone => PhosphorIconsLight.hexagon,
+      InquiryCategory.bullion => PhosphorIconsLight.coin,
+      InquiryCategory.watch => PhosphorIconsLight.watch,
+      InquiryCategory.jewelry => PhosphorIconsLight.medal,
     };
 
     final textFields = Map<String, String>.fromEntries(
@@ -209,7 +210,7 @@ class _InquiryDetailBody extends StatelessWidget {
                           Row(
                             children: [
                               Icon(
-                                Icons.calendar_today,
+                                PhosphorIconsLight.calendarBlank,
                                 size: 14,
                                 color: AppColors.textMuted(context),
                               ),
@@ -238,7 +239,7 @@ class _InquiryDetailBody extends StatelessWidget {
                     CircleAvatar(
                       radius: 22,
                       backgroundColor: AppColors.surface(context),
-                      child: const Icon(Icons.person_outline),
+                      child: const Icon(PhosphorIconsLight.user),
                     ),
                     const SizedBox(width: 8),
                     Expanded(
@@ -265,7 +266,7 @@ class _InquiryDetailBody extends StatelessWidget {
                           Row(
                             children: [
                               Icon(
-                                Icons.email_outlined,
+                                PhosphorIconsLight.envelopeSimple,
                                 size: 14,
                                 color: AppColors.textMuted(context),
                               ),
@@ -303,7 +304,7 @@ class _InquiryDetailBody extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.description_outlined, size: 18),
+                        const Icon(PhosphorIconsLight.fileText, size: 18),
                         const SizedBox(width: 6),
                         Text(
                           context.tr(RemainingL10n.inquiryDetails),
@@ -384,7 +385,7 @@ class _InquiryDetailBody extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.support_agent_outlined, size: 18),
+                        const Icon(PhosphorIconsLight.headset, size: 18),
                         const SizedBox(width: 6),
                         Text(
                           context.tr(RemainingL10n.adminResponse),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../router/app_navigation.dart';
 import '../../../theme/app_fonts.dart';
@@ -18,7 +19,7 @@ class TopBarCreate {
     required this.label,
     required this.tooltip,
     required this.onPressed,
-    this.icon = Icons.add_rounded,
+    this.icon = PhosphorIconsLight.plus,
   });
 
   /// One short word shown next to the icon ("Ask", "Inquiry").

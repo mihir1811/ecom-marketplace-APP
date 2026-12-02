@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -53,7 +54,7 @@ Widget _thumb(BuildContext context, Jewelry j) {
   final fallback = ColoredBox(
     color: p.surfaceRaised,
     child: Center(
-      child: Icon(Icons.diamond_outlined, size: 42, color: p.accent),
+      child: Icon(PhosphorIconsLight.diamond, size: 42, color: p.accent),
     ),
   );
   return CatalogCardImagePager(

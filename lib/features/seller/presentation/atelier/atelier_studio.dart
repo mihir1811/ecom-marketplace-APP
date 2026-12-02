@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/widgets/app_network_image.dart';
@@ -507,7 +508,7 @@ class AtelierDelta extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            up ? Icons.arrow_upward_rounded : Icons.arrow_downward_rounded,
+            up ? PhosphorIconsLight.arrowUp : PhosphorIconsLight.arrowDown,
             size: 12,
             color: c,
           ),
@@ -695,7 +696,11 @@ class AtelierFieldError extends StatelessWidget {
               padding: const EdgeInsets.only(top: 6, left: 4),
               child: Row(
                 children: [
-                  Icon(Icons.error_outline_rounded, size: 13, color: p.ruby),
+                  Icon(
+                    PhosphorIconsLight.warningCircle,
+                    size: 13,
+                    color: p.ruby,
+                  ),
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
@@ -717,7 +722,7 @@ class AtelierDateTile extends StatelessWidget {
     required this.value,
     required this.onTap,
     this.placeholder = 'Select date',
-    this.icon = Icons.calendar_today_rounded,
+    this.icon = PhosphorIconsLight.calendarBlank,
     this.error = false,
     super.key,
   });
@@ -784,7 +789,7 @@ class AtelierThumb extends StatelessWidget {
   const AtelierThumb({
     required this.url,
     this.size = 64,
-    this.icon = Icons.diamond_outlined,
+    this.icon = PhosphorIconsLight.diamond,
     super.key,
   });
 

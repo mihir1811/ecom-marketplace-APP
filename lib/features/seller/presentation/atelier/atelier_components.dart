@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import 'atelier_motion.dart';
@@ -736,7 +737,7 @@ class _AtelierSearchFieldState extends State<AtelierSearchField> {
         children: [
           const SizedBox(width: 12),
           Icon(
-            Icons.search_rounded,
+            PhosphorIconsLight.magnifyingGlass,
             size: 19,
             color: focused ? p.gold : p.muted,
           ),
@@ -768,7 +769,11 @@ class _AtelierSearchFieldState extends State<AtelierSearchField> {
                 ? IconButton(
                     key: const ValueKey('clear'),
                     tooltip: 'Clear search',
-                    icon: Icon(Icons.close_rounded, size: 18, color: p.inkSoft),
+                    icon: Icon(
+                      PhosphorIconsLight.x,
+                      size: 18,
+                      color: p.inkSoft,
+                    ),
                     onPressed: () {
                       widget.controller.clear();
                       widget.onChanged('');
@@ -825,7 +830,11 @@ class AtelierChoiceChip extends StatelessWidget {
               child: selected
                   ? Padding(
                       padding: const EdgeInsets.only(right: 5),
-                      child: Icon(Icons.check_rounded, size: 14, color: p.gold),
+                      child: Icon(
+                        PhosphorIconsLight.check,
+                        size: 14,
+                        color: p.gold,
+                      ),
                     )
                   : (icon != null
                         ? Padding(
@@ -881,7 +890,7 @@ class AtelierFilterTag extends StatelessWidget {
             scale: 0.85,
             child: Padding(
               padding: const EdgeInsets.all(2),
-              child: Icon(Icons.close_rounded, size: 15, color: p.inkSoft),
+              child: Icon(PhosphorIconsLight.x, size: 15, color: p.inkSoft),
             ),
           ),
         ],

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/luxe_tokens.dart';
@@ -139,7 +140,7 @@ class _ToggleSortBodyState<T> extends State<_ToggleSortBody<T>> {
                           turns: ascending ? 0 : 0.5,
                           duration: LuxeMotion.fast,
                           child: Icon(
-                            Icons.arrow_upward_rounded,
+                            PhosphorIconsLight.arrowUp,
                             size: 14,
                             color: active ? p.surface : p.inkMuted,
                           ),
@@ -160,7 +161,11 @@ class _ToggleSortBodyState<T> extends State<_ToggleSortBody<T>> {
                     scale: active ? 1 : 0,
                     duration: LuxeMotion.fast,
                     curve: Curves.easeOutBack,
-                    child: Icon(Icons.check_rounded, size: 18, color: p.accent),
+                    child: Icon(
+                      PhosphorIconsLight.check,
+                      size: 18,
+                      color: p.accent,
+                    ),
                   ),
               ],
             ),

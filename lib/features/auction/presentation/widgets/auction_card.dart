@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -153,7 +154,7 @@ class _CountdownChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            upcoming ? Icons.schedule_rounded : Icons.timer_outlined,
+            upcoming ? PhosphorIconsLight.clock : PhosphorIconsLight.timer,
             size: 12,
             color: p.ink,
           ),
@@ -180,7 +181,7 @@ class _AuctionThumb extends StatelessWidget {
     final fallback = ColoredBox(
       color: p.surfaceRaised,
       child: Center(
-        child: Icon(Icons.gavel_rounded, size: 40, color: p.accent),
+        child: Icon(PhosphorIconsLight.gavel, size: 40, color: p.accent),
       ),
     );
     final image = url?.trim();

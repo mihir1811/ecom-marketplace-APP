@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
@@ -122,12 +123,12 @@ class _CertificateViewerScreenState extends State<CertificateViewerScreen> {
         actions: [
           IconButton(
             tooltip: context.tr(CatalogL10n.tryAgain),
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(PhosphorIconsLight.arrowClockwise),
             onPressed: _reload,
           ),
           IconButton(
             tooltip: context.tr(DiamondFlowL10n.downloadCertificate),
-            icon: const Icon(Icons.download_rounded),
+            icon: const Icon(PhosphorIconsLight.downloadSimple),
             onPressed: _download,
           ),
           const SizedBox(width: 4),
@@ -203,7 +204,7 @@ class _CertificateError extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.description_outlined, size: 48, color: p.inkMuted),
+            Icon(PhosphorIconsLight.fileText, size: 48, color: p.inkMuted),
             const SizedBox(height: 10),
             Text(
               context.tr(DiamondFlowL10n.certificateLoadFailed),
@@ -213,7 +214,7 @@ class _CertificateError extends StatelessWidget {
             const SizedBox(height: 14),
             LuxeButton(
               label: context.tr(CatalogL10n.tryAgain),
-              icon: Icons.refresh_rounded,
+              icon: PhosphorIconsLight.arrowClockwise,
               height: 44,
               onPressed: onRetry,
             ),
@@ -221,7 +222,7 @@ class _CertificateError extends StatelessWidget {
             LuxeButton(
               label: context.tr(DiamondFlowL10n.downloadCertificate),
               variant: LuxeButtonVariant.secondary,
-              icon: Icons.download_rounded,
+              icon: PhosphorIconsLight.downloadSimple,
               height: 44,
               onPressed: onDownload,
             ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -64,7 +65,7 @@ class _PoliciesHubScreenState extends State<PoliciesHubScreen> {
         elevation: 0,
         scrolledUnderElevation: 0,
         leading: AtelierIconButton(
-          icon: Icons.arrow_back_rounded,
+          icon: PhosphorIconsLight.arrowLeft,
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           onPressed: () => context.goBack(fallbackLocation: AppRouteNames.home),
           filled: true,
@@ -101,14 +102,14 @@ class _PoliciesHubScreenState extends State<PoliciesHubScreen> {
                   children: [
                     AtelierButton(
                       label: context.tr(AccountCommerceL10n.privacyPolicy),
-                      icon: Icons.privacy_tip_outlined,
+                      icon: PhosphorIconsLight.shieldCheck,
                       variant: AtelierButtonVariant.gold,
                       onPressed: () =>
                           context.openRoute(AppRouteNames.privacyPolicy),
                     ),
                     AtelierButton(
                       label: context.tr(AccountCommerceL10n.termsConditions),
-                      icon: Icons.gavel_outlined,
+                      icon: PhosphorIconsLight.gavel,
                       variant: AtelierButtonVariant.secondary,
                       onPressed: () =>
                           context.openRoute(AppRouteNames.termsAndConditions),
@@ -143,7 +144,7 @@ class _PoliciesHubScreenState extends State<PoliciesHubScreen> {
                 const AtelierEmptyState(
                   title: 'No matching policies',
                   message: 'Try a different search term.',
-                  icon: Icons.search_off_rounded,
+                  icon: PhosphorIconsLight.magnifyingGlass,
                 )
               else
                 for (final policy in visible) ...[
@@ -176,7 +177,7 @@ class _PoliciesHubScreenState extends State<PoliciesHubScreen> {
                               ],
                             ),
                           ),
-                          Icon(Icons.chevron_right_rounded, color: p.muted),
+                          Icon(PhosphorIconsLight.caretRight, color: p.muted),
                         ],
                       ),
                     ),

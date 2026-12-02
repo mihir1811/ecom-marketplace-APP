@@ -6,6 +6,7 @@ import 'package:gemworld/core/theme/app_palette.dart';
 import 'package:gemworld/features/buyer/presentation/widgets/settings/settings_parts.dart';
 import 'package:gemworld/features/reference/domain/models/reference_models.dart';
 import 'package:gemworld/features/reference/presentation/widgets/reference_compact.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 const _long =
     'An exceptionally long collector name that keeps going to test wrapping '
@@ -140,13 +141,13 @@ void main() {
             SettingsGroup(
               children: [
                 SettingsRow(
-                  icon: Icons.person_outline_rounded,
+                  icon: PhosphorIconsLight.user,
                   title: _long,
                   caption: _long,
                   onTap: () {},
                 ),
                 SettingsRow(
-                  icon: Icons.delete_forever_outlined,
+                  icon: PhosphorIconsLight.trash,
                   title: 'Delete account',
                   onTap: () {},
                 ),

@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../theme/home_tokens.dart';
@@ -104,7 +105,7 @@ class _HomeAiSearchCardState extends State<HomeAiSearchCard>
                       ),
                       const SizedBox(width: 6),
                       Icon(
-                        Icons.arrow_forward_rounded,
+                        PhosphorIconsLight.arrowRight,
                         size: 18,
                         color: HomeStage.gold,
                       ),
@@ -195,7 +196,11 @@ class _Orb extends StatelessWidget {
               ),
             ],
           ),
-          child: Icon(Icons.auto_awesome, size: 14, color: HomeStage.obsidian),
+          child: Icon(
+            PhosphorIconsLight.sparkle,
+            size: 14,
+            color: HomeStage.obsidian,
+          ),
         );
       },
     );
@@ -328,7 +333,7 @@ class _TypewriterFieldState extends State<_TypewriterField>
             ),
           ),
           const SizedBox(width: 8),
-          Icon(Icons.arrow_upward_rounded, size: 18, color: HomeStage.inkMuted),
+          Icon(PhosphorIconsLight.arrowUp, size: 18, color: HomeStage.inkMuted),
         ],
       ),
     );

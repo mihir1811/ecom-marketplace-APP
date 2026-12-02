@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_scope.dart';
@@ -112,7 +113,7 @@ class _SellerDashboardDiamondProjectsSectionState
             AtelierNotice(
               text: inventoryAsync.error.toString(),
               tone: AtelierTone.ruby,
-              icon: Icons.error_outline_rounded,
+              icon: PhosphorIconsLight.warningCircle,
               actionLabel: context.tr(RemainingL10n.retry),
               onAction: () => ref
                   .read(sellerDiamondProjectInventoryProvider.notifier)
@@ -144,7 +145,7 @@ class _SellerDashboardDiamondProjectsSectionState
                   if (inventory!.isEmpty)
                     AtelierEmptyState(
                       compact: true,
-                      icon: Icons.diamond_outlined,
+                      icon: PhosphorIconsLight.diamond,
                       title: context.tr(CatalogL10n.noDiamonds),
                       message: context.tr(CatalogL10n.adjustSearchCriteria),
                       actionLabel: context.tr(CatalogL10n.clearFilters),
@@ -216,7 +217,7 @@ class _SectionHeader extends StatelessWidget {
           ),
         ),
         AtelierIconButton(
-          icon: Icons.tune_rounded,
+          icon: PhosphorIconsLight.slidersHorizontal,
           tooltip: context.tr(CatalogL10n.filters),
           filled: true,
           size: 38,
@@ -224,7 +225,7 @@ class _SectionHeader extends StatelessWidget {
         ),
         const SizedBox(width: AtelierSpace.s8),
         AtelierIconButton(
-          icon: Icons.refresh_rounded,
+          icon: PhosphorIconsLight.arrowClockwise,
           tooltip: context.tr(RemainingL10n.refresh),
           filled: true,
           size: 38,
@@ -388,7 +389,11 @@ class _SellerDiamondProjectFilterDialogState
                   padding: const EdgeInsets.fromLTRB(12, 8, 5, 4),
                   child: Row(
                     children: [
-                      Icon(Icons.tune_rounded, size: 18, color: p.gold),
+                      Icon(
+                        PhosphorIconsLight.slidersHorizontal,
+                        size: 18,
+                        color: p.gold,
+                      ),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(

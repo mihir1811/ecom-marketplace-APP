@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -21,19 +22,19 @@ class SellerAboutScreen extends StatelessWidget {
 
     final promises = [
       (
-        Icons.storefront_outlined,
+        PhosphorIconsLight.storefront,
         context.tr(RemainingL10n.aboutSellerCatalog),
         context.tr(
           RemainingL10n.verifiedSellersProtectedPaymentsAndDedicatedSupport,
         ),
       ),
       (
-        Icons.insights_outlined,
+        PhosphorIconsLight.chartLineUp,
         context.tr(RemainingL10n.aboutSellerDashboard),
         context.tr(RemainingL10n.sideBySideToolsToEvaluate),
       ),
       (
-        Icons.forum_outlined,
+        PhosphorIconsLight.chats,
         context.tr(RemainingL10n.aboutSellerMessaging),
         context.tr(RemainingL10n.fromComparingNaturalAndLabGrown),
       ),
@@ -67,14 +68,14 @@ class SellerAboutScreen extends StatelessWidget {
             children: [
               AtelierButton(
                 label: context.tr(RemainingL10n.helpCenter),
-                icon: Icons.support_agent_outlined,
+                icon: PhosphorIconsLight.headset,
                 onPressed: () =>
                     context.openRoute(AppRouteNames.sellerHelpCenter),
               ),
               AtelierButton(
                 label: context.tr(RemainingL10n.policiesLegal),
                 variant: AtelierButtonVariant.secondary,
-                icon: Icons.menu_book_outlined,
+                icon: PhosphorIconsLight.bookOpen,
                 onPressed: () =>
                     context.openRoute(AppRouteNames.sellerPolicies),
               ),
@@ -184,7 +185,7 @@ class SellerAboutScreen extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const AtelierIconBadge(icon: Icons.storefront_outlined),
+                    const AtelierIconBadge(icon: PhosphorIconsLight.storefront),
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
@@ -203,7 +204,11 @@ class SellerAboutScreen extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(top: 6),
-                          child: Icon(Icons.circle, size: 6, color: p.gold),
+                          child: Icon(
+                            PhosphorIconsFill.circle,
+                            size: 6,
+                            color: p.gold,
+                          ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -275,14 +280,14 @@ class SellerAboutScreen extends StatelessWidget {
                   children: [
                     AtelierButton(
                       label: context.tr(AccountCommerceL10n.privacyPolicy),
-                      icon: Icons.privacy_tip_outlined,
+                      icon: PhosphorIconsLight.shieldCheck,
                       onPressed: () =>
                           context.openRoute(AppRouteNames.sellerPrivacy),
                     ),
                     AtelierButton(
                       label: context.tr(AccountCommerceL10n.termsConditions),
                       variant: AtelierButtonVariant.secondary,
-                      icon: Icons.gavel_outlined,
+                      icon: PhosphorIconsLight.gavel,
                       onPressed: () =>
                           context.openRoute(AppRouteNames.sellerTerms),
                     ),

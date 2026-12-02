@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -146,7 +147,7 @@ class _RoughFiltersScreenState extends ConsumerState<RoughFiltersScreen>
     final lab = d.diamondType == RoughDiamondType.lab;
     final (IconData icon, List<Widget> parts) = switch (s) {
       RoughFilterSection.crystal => (
-        Icons.landscape_outlined,
+        PhosphorIconsLight.mountains,
         [
           if (lab) _chips(context, d, f, 'growthType'),
           _chips(context, d, f, 'crystalShape'),
@@ -156,14 +157,14 @@ class _RoughFiltersScreenState extends ConsumerState<RoughFiltersScreen>
         ],
       ),
       RoughFilterSection.sizePrice => (
-        Icons.scale_outlined,
+        PhosphorIconsLight.scales,
         [
           for (final r in RoughRange.values) _range(context, d, f, r),
           _yield(context, d),
         ],
       ),
       RoughFilterSection.colorClarity => (
-        Icons.palette_outlined,
+        PhosphorIconsLight.palette,
         [
           _grades(
             context,
@@ -186,7 +187,7 @@ class _RoughFiltersScreenState extends ConsumerState<RoughFiltersScreen>
         ],
       ),
       RoughFilterSection.quality => (
-        Icons.workspace_premium_outlined,
+        PhosphorIconsLight.medal,
         [
           _chips(context, d, f, 'roughQuality'),
           _chips(context, d, f, 'manufacturingPotential'),
@@ -194,7 +195,7 @@ class _RoughFiltersScreenState extends ConsumerState<RoughFiltersScreen>
         ],
       ),
       RoughFilterSection.parcel => (
-        Icons.grid_view_rounded,
+        PhosphorIconsLight.squaresFour,
         [
           _chips(context, d, f, 'parcelType'),
           _chips(context, d, f, 'sieveSizes', facetKey: 'sieveSize'),
@@ -202,7 +203,7 @@ class _RoughFiltersScreenState extends ConsumerState<RoughFiltersScreen>
         ],
       ),
       RoughFilterSection.origin => (
-        Icons.public_rounded,
+        PhosphorIconsLight.globeSimple,
         [
           if (!lab) _chips(context, d, f, 'countryOfOrigin'),
           if (!lab) _chips(context, d, f, 'kpStatus'),
@@ -217,7 +218,7 @@ class _RoughFiltersScreenState extends ConsumerState<RoughFiltersScreen>
         ],
       ),
       RoughFilterSection.listing => (
-        Icons.tune_rounded,
+        PhosphorIconsLight.slidersHorizontal,
         [
           _flag(context, d, 'withImages', RoughFlowL10n.withImages),
           _flag(context, d, 'withVideo', RoughFlowL10n.withVideo),

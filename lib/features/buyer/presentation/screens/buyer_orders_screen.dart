@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -67,10 +68,10 @@ class _BuyerOrdersScreenState extends ConsumerState<BuyerOrdersScreen> {
             label: s.label,
             selected: s == _sort,
             icon: switch (s) {
-              BuyerOrderSort.newest => Icons.south_rounded,
-              BuyerOrderSort.oldest => Icons.north_rounded,
-              BuyerOrderSort.highest => Icons.trending_up_rounded,
-              BuyerOrderSort.lowest => Icons.trending_down_rounded,
+              BuyerOrderSort.newest => PhosphorIconsLight.arrowDown,
+              BuyerOrderSort.oldest => PhosphorIconsLight.arrowUp,
+              BuyerOrderSort.highest => PhosphorIconsLight.trendUp,
+              BuyerOrderSort.lowest => PhosphorIconsLight.trendDown,
             },
           ),
       ],
@@ -226,7 +227,7 @@ class _OrdersBody extends StatelessWidget {
           title: 'Your first piece awaits',
           message: context.tr(AccountCommerceL10n.noOrders),
           actionLabel: 'Explore the collection',
-          actionIcon: Icons.arrow_forward_rounded,
+          actionIcon: PhosphorIconsLight.arrowRight,
           onAction: () => context.switchToRoute(AppRouteNames.home),
         ),
       );
@@ -234,7 +235,7 @@ class _OrdersBody extends StatelessWidget {
     if (visible.isEmpty) {
       return SliverToBoxAdapter(
         child: AtelierEmptyState(
-          icon: Icons.filter_alt_off_outlined,
+          icon: PhosphorIconsLight.funnelX,
           title: 'No matches',
           message: filtered
               ? 'No ${filterLabel.toLowerCase()} orders match your search.'

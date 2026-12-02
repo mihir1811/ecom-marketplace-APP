@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/widgets/app_dialog.dart';
@@ -421,7 +422,7 @@ class _InquiryDropdownFieldState extends State<InquiryDropdownField> {
             style: inquiryInputStyle(context),
             dropdownColor: p.surface,
             borderRadius: BorderRadius.circular(AtelierRadius.md),
-            icon: Icon(Icons.expand_more_rounded, color: p.muted),
+            icon: Icon(PhosphorIconsLight.caretDown, color: p.muted),
             hint: Text(placeholder, overflow: TextOverflow.ellipsis),
             items: [
               for (final o in widget.options)
@@ -604,7 +605,11 @@ class InquiryCheckboxField extends StatelessWidget {
                         : Border.all(color: p.muted, width: 1.2),
                   ),
                   child: value
-                      ? Icon(Icons.check_rounded, size: 14, color: p.onGold)
+                      ? Icon(
+                          PhosphorIconsLight.check,
+                          size: 14,
+                          color: p.onGold,
+                        )
                       : null,
                 ),
                 const SizedBox(width: AtelierSpace.s12),
@@ -655,7 +660,7 @@ class InquiryDateField extends StatelessWidget {
         child: InputDecorator(
           decoration: inquiryInputDecoration(context, 'mm/dd/yyyy').copyWith(
             suffixIcon: Icon(
-              Icons.calendar_today_outlined,
+              PhosphorIconsLight.calendarBlank,
               size: 18,
               color: value == null ? p.muted : p.gold,
             ),
@@ -934,7 +939,7 @@ class InquiryImagePickerField extends StatelessWidget {
                             child: Padding(
                               padding: const EdgeInsets.all(4),
                               child: Icon(
-                                Icons.close_rounded,
+                                PhosphorIconsLight.x,
                                 size: 14,
                                 color: p.onOnyx,
                               ),
@@ -949,7 +954,7 @@ class InquiryImagePickerField extends StatelessWidget {
             ),
           if (images.isNotEmpty) const SizedBox(height: AtelierSpace.s10),
           InquiryUploadTile(
-            icon: Icons.add_photo_alternate_outlined,
+            icon: PhosphorIconsLight.imageSquare,
             label: images.isEmpty
                 ? context.tr(RemainingL10n.uploadReferenceImage)
                 : context.tr(RemainingL10n.addAnotherImage),
@@ -1037,8 +1042,8 @@ class InquiryVideoPickerField extends StatelessWidget {
           const SizedBox(height: AtelierSpace.s10),
           InquiryUploadTile(
             icon: chosen.isEmpty
-                ? Icons.video_call_outlined
-                : Icons.video_file_outlined,
+                ? PhosphorIconsLight.videoCamera
+                : PhosphorIconsLight.fileVideo,
             label: chosen.isEmpty
                 ? context.tr(RemainingL10n.chooseFile)
                 : chosen,
@@ -1052,7 +1057,7 @@ class InquiryVideoPickerField extends StatelessWidget {
                 : IconButton(
                     tooltip: context.tr(RemainingL10n.remove),
                     onPressed: () => onPicked(''),
-                    icon: Icon(Icons.close_rounded, size: 18, color: p.muted),
+                    icon: Icon(PhosphorIconsLight.x, size: 18, color: p.muted),
                   ),
           ),
         ],

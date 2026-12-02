@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -64,8 +65,8 @@ class DiamondProjectPriceStatsCard extends StatelessWidget {
                   children: [
                     Icon(
                       stats.outliers.isEmpty
-                          ? Icons.check_circle_outline_rounded
-                          : Icons.warning_amber_rounded,
+                          ? PhosphorIconsLight.checkCircle
+                          : PhosphorIconsLight.warning,
                       size: 16,
                       color: stats.outliers.isEmpty ? p.positive : p.caution,
                     ),
@@ -134,8 +135,8 @@ class DiamondProjectPriceStatsCard extends StatelessWidget {
                               children: [
                                 Icon(
                                   outlier.isHigh
-                                      ? Icons.arrow_upward_rounded
-                                      : Icons.arrow_downward_rounded,
+                                      ? PhosphorIconsLight.arrowUp
+                                      : PhosphorIconsLight.arrowDown,
                                   size: 11,
                                   color: p.caution,
                                 ),

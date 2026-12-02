@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -148,7 +149,9 @@ class _SellerOffersScreenState extends ConsumerState<SellerOffersScreen>
           ? context.tr(RemainingL10n.accept)
           : context.tr(RemainingL10n.reject),
       destructive: !accepting,
-      icon: accepting ? Icons.handshake_outlined : Icons.do_not_disturb_rounded,
+      icon: accepting
+          ? PhosphorIconsLight.handshake
+          : PhosphorIconsLight.prohibit,
     );
     if (!ok || !mounted) return;
     setState(() => _busy.add(offer.id));
@@ -246,25 +249,25 @@ class _SellerOffersScreenState extends ConsumerState<SellerOffersScreen>
               AtelierSegment(
                 value: ProductOfferStatus.pending,
                 label: context.tr(RemainingL10n.pending),
-                icon: Icons.hourglass_top_rounded,
+                icon: PhosphorIconsLight.hourglassSimpleHigh,
                 count: counts?[ProductOfferStatus.pending],
               ),
               AtelierSegment(
                 value: ProductOfferStatus.accepted,
                 label: context.tr(RemainingL10n.accepted),
-                icon: Icons.check_rounded,
+                icon: PhosphorIconsLight.check,
                 count: counts?[ProductOfferStatus.accepted],
               ),
               AtelierSegment(
                 value: ProductOfferStatus.rejected,
                 label: context.tr(RemainingL10n.rejected),
-                icon: Icons.close_rounded,
+                icon: PhosphorIconsLight.x,
                 count: counts?[ProductOfferStatus.rejected],
               ),
               AtelierSegment(
                 value: ProductOfferStatus.expired,
                 label: context.tr(RemainingL10n.expired),
-                icon: Icons.history_toggle_off_rounded,
+                icon: PhosphorIconsLight.clockCounterClockwise,
                 count: counts?[ProductOfferStatus.expired],
               ),
             ],
@@ -286,7 +289,7 @@ class _SellerOffersScreenState extends ConsumerState<SellerOffersScreen>
           AtelierNotice(
             text: state.errorMessage!,
             tone: AtelierTone.ruby,
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsLight.warningCircle,
             actionLabel: context.tr(RemainingL10n.retry),
             onAction: _refresh,
           ),
@@ -324,7 +327,9 @@ class _SellerOffersScreenState extends ConsumerState<SellerOffersScreen>
     if (items.isEmpty) {
       final searching = _query.trim().isNotEmpty;
       return AtelierEmptyState(
-        icon: searching ? Icons.search_off_rounded : Icons.local_offer_outlined,
+        icon: searching
+            ? PhosphorIconsLight.magnifyingGlass
+            : PhosphorIconsLight.tag,
         title: searching
             ? 'No matches'
             : _filter == ProductOfferStatus.pending
@@ -481,7 +486,7 @@ class _CounterWaiting extends StatelessWidget {
             ' · waiting for the buyer · '
             '${formatOfferTimeLeft(left)} left.',
         tone: AtelierTone.gold,
-        icon: Icons.swap_horiz_rounded,
+        icon: PhosphorIconsLight.arrowsLeftRight,
         dense: dense,
       ),
     );
@@ -513,7 +518,7 @@ class _PaymentWindow extends StatelessWidget {
                   'stone is held for this buyer; unpaid offers are released '
                   'after 24 hours.',
         tone: AtelierTone.gold,
-        icon: Icons.schedule_rounded,
+        icon: PhosphorIconsLight.clock,
         dense: dense,
       ),
     );
@@ -637,7 +642,7 @@ class _OfferCard extends StatelessWidget {
             const AtelierNotice(
               text: 'GemWorld is arranging payment · stone held for buyer.',
               tone: AtelierTone.gold,
-              icon: Icons.support_agent_outlined,
+              icon: PhosphorIconsLight.headset,
               dense: true,
             ),
           ],
@@ -650,7 +655,7 @@ class _OfferCard extends StatelessWidget {
                         'you accept or counter.'
                   : 'Auto-declined · below your minimum offer price.',
               tone: pending ? AtelierTone.amber : AtelierTone.neutral,
-              icon: Icons.south_rounded,
+              icon: PhosphorIconsLight.arrowDown,
               dense: true,
             ),
           ],
@@ -685,7 +690,7 @@ class _OfferCard extends StatelessWidget {
                           flex: 2,
                           child: AtelierButton(
                             label: context.tr(RemainingL10n.accept),
-                            icon: Icons.check_rounded,
+                            icon: PhosphorIconsLight.check,
                             compact: true,
                             variant: AtelierButtonVariant.gold,
                             loading: busy,
@@ -939,7 +944,7 @@ class _OfferDetail extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Icon(
-                            Icons.open_in_new_rounded,
+                            PhosphorIconsLight.arrowSquareOut,
                             size: 14,
                             color: p.gold,
                           ),
@@ -1017,7 +1022,7 @@ class _OfferDetail extends StatelessWidget {
                         style: AtelierType.figure(p.ink, size: 12.5),
                       ),
                       const SizedBox(width: 5),
-                      Icon(Icons.copy_rounded, size: 13, color: p.gold),
+                      Icon(PhosphorIconsLight.copy, size: 13, color: p.gold),
                     ],
                   ),
                 ),
@@ -1048,7 +1053,7 @@ class _OfferDetail extends StatelessWidget {
                 flex: 2,
                 child: AtelierButton(
                   label: context.tr(RemainingL10n.accept),
-                  icon: Icons.check_rounded,
+                  icon: PhosphorIconsLight.check,
                   variant: AtelierButtonVariant.gold,
                   onPressed: onAccept,
                 ),

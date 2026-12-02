@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/auth/auth_providers.dart';
@@ -77,7 +78,7 @@ class JewelryOrderDetailScreen extends ConsumerWidget {
         // opened on a phone signed in to a different account).
         error: (e, _) => e is NotFoundFailure
             ? LuxeStateView(
-                icon: Icons.manage_accounts_outlined,
+                icon: PhosphorIconsLight.userGear,
                 tone: LuxeTone.error,
                 title: context.tr(JewelryMarketL10n.orderOtherAccount),
                 message: context.tr(JewelryMarketL10n.orderOtherAccountBody),
@@ -88,7 +89,7 @@ class JewelryOrderDetailScreen extends ConsumerWidget {
                     ref.invalidate(jewelryOrderProvider(orderId)),
               )
             : LuxeStateView(
-                icon: Icons.search_off_rounded,
+                icon: PhosphorIconsLight.magnifyingGlass,
                 tone: LuxeTone.error,
                 title: context.tr(JewelryMarketL10n.orderNotFound),
                 message: e is Failure ? e.message : '$e',
@@ -238,7 +239,7 @@ class _PayNow extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.schedule_rounded, color: p.caution, size: 18),
+              Icon(PhosphorIconsLight.clock, color: p.caution, size: 18),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
@@ -306,7 +307,7 @@ class _ShipmentCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.storefront_outlined, size: 18, color: p.accent),
+              Icon(PhosphorIconsLight.storefront, size: 18, color: p.accent),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(s.shopName, style: LuxeType.label(p.ink, size: 15)),
@@ -367,7 +368,7 @@ class _ShipmentCard extends StatelessWidget {
                 if (courier && trackingUrl != null && trackingUrl.hasScheme)
                   OutlinedButton.icon(
                     onPressed: () => _open(trackingUrl),
-                    icon: const Icon(Icons.local_shipping_outlined, size: 18),
+                    icon: const Icon(PhosphorIconsLight.truck, size: 18),
                     label: Text(context.tr(JewelryMarketL10n.trackParcel)),
                   ),
                 if (s.sellerPhone != null)
@@ -378,7 +379,7 @@ class _ShipmentCard extends StatelessWidget {
                         path: s.sellerPhone!.replaceAll(RegExp(r'[\s-]'), ''),
                       ),
                     ),
-                    icon: const Icon(Icons.call_outlined, size: 18),
+                    icon: const Icon(PhosphorIconsLight.phone, size: 18),
                     label: Text(context.tr(JewelryMarketL10n.callShop)),
                   ),
               ],
@@ -537,7 +538,7 @@ class _ItemCard extends ConsumerWidget {
                         ? ColoredBox(
                             color: p.surfaceRaised,
                             child: Icon(
-                              Icons.diamond_outlined,
+                              PhosphorIconsLight.diamond,
                               color: p.accent,
                             ),
                           )
@@ -756,7 +757,7 @@ class _Totals extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () =>
                   context.push(AppRouteNames.jewelryOrderInvoicePath(order.id)),
-              icon: const Icon(Icons.receipt_long_outlined, size: 18),
+              icon: const Icon(PhosphorIconsLight.receipt, size: 18),
               label: Text(
                 order.invoice == null
                     ? context.tr(JewelryMarketL10n.invoice)

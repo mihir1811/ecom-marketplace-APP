@@ -23,6 +23,7 @@ import 'package:gemworld/features/live_shows/domain/models/live_show_models.dart
 import 'package:gemworld/features/live_shows/domain/repositories/live_show_repository.dart';
 import 'package:gemworld/features/live_shows/presentation/screens/live_show_screen.dart';
 import 'package:gemworld/features/live_shows/presentation/widgets/live_rolling_amount.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 class _SignedIn extends AuthController {
   @override
@@ -269,7 +270,10 @@ void main() {
     expect(find.text('Bid ₹1,56,000'), findsOneWidget);
 
     // Sliding all the way sends the bid (the fake server is offline).
-    await tester.drag(find.byIcon(Icons.gavel_rounded), const Offset(400, 0));
+    await tester.drag(
+      find.byIcon(PhosphorIconsLight.gavel),
+      const Offset(400, 0),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('offline'), findsOneWidget);
@@ -294,7 +298,7 @@ void main() {
     expect(find.text('Add ₹54,000 to bid'), findsOneWidget);
     expect(find.text('₹1,00,000 free · ₹1,52,000 held'), findsOneWidget);
     expect(find.text('Bid ₹1,54,000'), findsNothing);
-    expect(find.byIcon(Icons.lock_outline_rounded), findsOneWidget);
+    expect(find.byIcon(PhosphorIconsLight.lockSimple), findsOneWidget);
     expect(tester.takeException(), isNull);
     await _teardown(tester);
   });

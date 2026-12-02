@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -104,12 +105,12 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.photo_camera_outlined),
+                    leading: const Icon(PhosphorIconsLight.camera),
                     title: Text(context.tr(JewelryReviewL10n.takePhoto)),
                     onTap: () => Navigator.of(context).pop(ImageSource.camera),
                   ),
                   ListTile(
-                    leading: const Icon(Icons.photo_library_outlined),
+                    leading: const Icon(PhosphorIconsLight.images),
                     title: Text(context.tr(JewelryReviewL10n.choosePhoto)),
                     onTap: () => Navigator.of(context).pop(ImageSource.gallery),
                   ),
@@ -370,7 +371,7 @@ class _Thumb extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(3),
                   child: Icon(
-                    Icons.close_rounded,
+                    PhosphorIconsLight.x,
                     size: 15,
                     color: Colors.white,
                     semanticLabel: MaterialLocalizations.of(
@@ -410,7 +411,7 @@ class _AddTile extends StatelessWidget {
             borderRadius: BorderRadius.circular(10),
             border: Border.all(color: p.hairline),
           ),
-          child: Icon(Icons.add_a_photo_outlined, color: p.accent),
+          child: Icon(PhosphorIconsLight.cameraPlus, color: p.accent),
         ),
       ),
     );

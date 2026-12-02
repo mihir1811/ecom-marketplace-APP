@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/app_swatches.dart';
@@ -279,7 +280,7 @@ class _SwatchTile extends StatelessWidget {
                           color: p.ink,
                         ),
                         child: Icon(
-                          Icons.check_rounded,
+                          PhosphorIconsLight.check,
                           size: 13,
                           color: p.canvas,
                         ),

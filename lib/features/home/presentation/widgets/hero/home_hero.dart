@@ -6,6 +6,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -388,7 +389,7 @@ class _DragHint extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.touch_app_outlined, size: 14, color: HomeStage.inkMuted),
+          Icon(PhosphorIconsLight.handTap, size: 14, color: HomeStage.inkMuted),
           const SizedBox(width: 5),
           Text(
             context.tr(HomeL10n.dragHint),

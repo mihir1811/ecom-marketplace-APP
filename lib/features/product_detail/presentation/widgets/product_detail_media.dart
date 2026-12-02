@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import '../../../../core/l10n/app_localizations.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -274,7 +275,7 @@ class _Thumb extends StatelessWidget {
               ProductShowcaseAssetType.certificate => ColoredBox(
                 color: AppColors.sandSurface,
                 child: Icon(
-                  Icons.description_outlined,
+                  PhosphorIconsLight.fileText,
                   size: 24,
                   color: AppColors.bronze,
                 ),
@@ -282,7 +283,7 @@ class _Thumb extends StatelessWidget {
               ProductShowcaseAssetType.video => ColoredBox(
                 color: AppColors.charcoal,
                 child: Icon(
-                  Icons.play_circle_outline,
+                  PhosphorIconsLight.playCircle,
                   size: 24,
                   color: AppColors.warmWhite,
                 ),
@@ -353,8 +354,8 @@ class _VideoFrame extends StatelessWidget {
         Center(
           child: Icon(
             videoUrl != null
-                ? Icons.threed_rotation
-                : Icons.play_circle_fill_rounded,
+                ? PhosphorIconsLight.cube
+                : PhosphorIconsFill.playCircle,
             size: 72,
             color: AppColors.warmWhite,
           ),
@@ -362,7 +363,10 @@ class _VideoFrame extends StatelessWidget {
         Positioned(
           left: AppSpacing.s12,
           bottom: AppSpacing.s12,
-          child: _MediaBadge(icon: Icons.videocam_outlined, label: label),
+          child: _MediaBadge(
+            icon: PhosphorIconsLight.videoCamera,
+            label: label,
+          ),
         ),
         if (videoUrl != null)
           Positioned.fill(
@@ -443,7 +447,7 @@ class _ViewCertificateButton extends StatelessWidget {
           ),
           child: Row(
             children: [
-              Icon(Icons.description_outlined, color: AppColors.charcoal),
+              Icon(PhosphorIconsLight.fileText, color: AppColors.charcoal),
               const SizedBox(width: AppSpacing.s12),
               Expanded(
                 child: Text(
@@ -454,7 +458,11 @@ class _ViewCertificateButton extends StatelessWidget {
                   ),
                 ),
               ),
-              Icon(Icons.open_in_new, size: 16, color: AppColors.charcoal),
+              Icon(
+                PhosphorIconsLight.arrowSquareOut,
+                size: 16,
+                color: AppColors.charcoal,
+              ),
             ],
           ),
         ),

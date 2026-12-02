@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -266,7 +267,7 @@ class _CollectionCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 5),
                         Icon(
-                          Icons.arrow_forward_rounded,
+                          PhosphorIconsLight.arrowRight,
                           size: 14,
                           color: LuxeStage.gold,
                         ),

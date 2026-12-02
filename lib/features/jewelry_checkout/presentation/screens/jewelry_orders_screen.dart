@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -44,7 +45,7 @@ class JewelryOrdersScreen extends ConsumerWidget {
           ],
         ),
         error: (e, _) => LuxeStateView(
-          icon: Icons.cloud_off_rounded,
+          icon: PhosphorIconsLight.cloudSlash,
           tone: LuxeTone.error,
           title: context.tr(CatalogFlowL10n.errorTitle),
           message: e is Failure ? e.message : '$e',
@@ -53,7 +54,7 @@ class JewelryOrdersScreen extends ConsumerWidget {
         ),
         data: (items) => items.isEmpty
             ? LuxeStateView(
-                icon: Icons.receipt_long_outlined,
+                icon: PhosphorIconsLight.receipt,
                 title: context.tr(JewelryMarketL10n.noOrders),
                 message: context.tr(JewelryMarketL10n.noOrdersBody),
                 actionLabel: context.tr(JewelryMarketL10n.browseJewelry),
@@ -104,7 +105,10 @@ class _OrderCard extends StatelessWidget {
                 child: image == null
                     ? ColoredBox(
                         color: p.surfaceRaised,
-                        child: Icon(Icons.diamond_outlined, color: p.accent),
+                        child: Icon(
+                          PhosphorIconsLight.diamond,
+                          color: p.accent,
+                        ),
                       )
                     : AppNetworkImage(url: image, memCacheWidth: 216),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -131,13 +132,13 @@ class _SellerLegalDocumentScreenState
               action: failed
                   ? AtelierButton(
                       label: context.tr(RemainingL10n.retry),
-                      icon: Icons.refresh_rounded,
+                      icon: PhosphorIconsLight.arrowClockwise,
                       onPressed: _reload,
                     )
                   : AtelierButton(
                       label: context.tr(RemainingL10n.allPolicies),
                       variant: AtelierButtonVariant.secondary,
-                      icon: Icons.menu_book_outlined,
+                      icon: PhosphorIconsLight.bookOpen,
                       onPressed: () =>
                           context.openRoute(AppRouteNames.sellerPolicies),
                     ),
@@ -149,7 +150,7 @@ class _SellerLegalDocumentScreenState
               AtelierEmptyState(
                 title: context.tr(RemainingL10n.policyNotFound),
                 message: context.tr(RemainingL10n.unableLoadPolicies),
-                icon: Icons.menu_book_outlined,
+                icon: PhosphorIconsLight.bookOpen,
                 actionLabel: context.tr(RemainingL10n.viewAllPolicies),
                 onAction: () => context.openRoute(AppRouteNames.sellerPolicies),
               )
@@ -182,7 +183,7 @@ class _SellerLegalDocumentScreenState
                       children: [
                         AtelierButton(
                           label: context.tr(RemainingL10n.helpCenter2),
-                          icon: Icons.support_agent_outlined,
+                          icon: PhosphorIconsLight.headset,
                           onPressed: () =>
                               context.openRoute(AppRouteNames.sellerHelpCenter),
                         ),

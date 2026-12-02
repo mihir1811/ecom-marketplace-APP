@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/auth/auth_providers.dart';
@@ -305,7 +306,7 @@ class _HeaderActionsState extends ConsumerState<_HeaderActions> {
       children: [
         if (canChat) ...[
           LuxeIconButton(
-            icon: Icons.chat_bubble_outline_rounded,
+            icon: PhosphorIconsLight.chatCircle,
             tooltip: context.tr(CatalogL10n.chatWithSeller),
             glass: glass,
             size: 42,
@@ -315,7 +316,7 @@ class _HeaderActionsState extends ConsumerState<_HeaderActions> {
           const SizedBox(width: 6),
         ],
         LuxeIconButton(
-          icon: Icons.ios_share_rounded,
+          icon: PhosphorIconsLight.export,
           tooltip: context.tr(CatalogL10n.share),
           glass: glass,
           size: 42,
@@ -323,7 +324,7 @@ class _HeaderActionsState extends ConsumerState<_HeaderActions> {
         ),
         const SizedBox(width: 6),
         LuxeIconButton(
-          icon: saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+          icon: saved ? PhosphorIconsFill.heart : PhosphorIconsLight.heart,
           tooltip: context.tr(HomeL10n.wishlist),
           glass: glass,
           active: saved,
@@ -704,7 +705,7 @@ class _Record extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Icons.info_outline_rounded, size: 16, color: p.inkFaint),
+              Icon(PhosphorIconsLight.info, size: 16, color: p.inkFaint),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(

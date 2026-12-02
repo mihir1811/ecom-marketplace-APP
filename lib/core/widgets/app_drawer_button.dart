@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../l10n/app_localizations.dart';
 import 'navigation/app_drawer_stage.dart';
@@ -44,7 +45,7 @@ class AppDrawerButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: context.tr(RemainingL10n.menu),
-      icon: Icon(Icons.menu, size: size),
+      icon: Icon(PhosphorIconsLight.list, size: size),
       onPressed: () => openAppDrawer(context),
     );
   }

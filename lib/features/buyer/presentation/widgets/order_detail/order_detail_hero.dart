@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../payment/domain/models/payment_models.dart';
@@ -211,25 +212,25 @@ class OrderDetailHero extends ConsumerWidget {
                           runSpacing: 6,
                           children: [
                             _HeroChip(
-                              icon: Icons.local_shipping_outlined,
+                              icon: PhosphorIconsLight.truck,
                               label: 'Track',
                               onTap: () => onShortcut(OrderShortcut.tracking),
                             ),
                             if (hasInvoice)
                               _HeroChip(
-                                icon: Icons.receipt_long_outlined,
+                                icon: PhosphorIconsLight.receipt,
                                 label: 'Invoice',
                                 onTap: () => onShortcut(OrderShortcut.invoice),
                               ),
                             if (_paid)
                               _HeroChip(
-                                icon: Icons.replay_rounded,
+                                icon: PhosphorIconsLight.arrowCounterClockwise,
                                 label: context.tr(AccountCommerceL10n.refunds),
                                 onTap: () => onShortcut(OrderShortcut.refund),
                               ),
                             if (order.status.toUpperCase() == 'PAID')
                               _HeroChip(
-                                icon: Icons.star_outline_rounded,
+                                icon: PhosphorIconsLight.star,
                                 label: 'Review',
                                 onTap: () => onShortcut(OrderShortcut.review),
                               ),
@@ -263,7 +264,12 @@ class _OrderNumber extends StatelessWidget {
         final palette = context.atelier;
         final copied = context.tr(AccountCommerceL10n.orderIdCopied);
         await atelierCopy(orderId);
-        showMaisonToast(messenger, palette, copied, icon: Icons.copy_rounded);
+        showMaisonToast(
+          messenger,
+          palette,
+          copied,
+          icon: PhosphorIconsLight.copy,
+        );
       },
       semanticLabel: context.tr(AccountCommerceL10n.copyOrderId),
       child: Row(
@@ -276,7 +282,7 @@ class _OrderNumber extends StatelessWidget {
             style: AtelierType.figure(p.onOnyx, size: 13),
           ),
           const SizedBox(width: 5),
-          Icon(Icons.copy_rounded, size: 13, color: soft),
+          Icon(PhosphorIconsLight.copy, size: 13, color: soft),
         ],
       ),
     );

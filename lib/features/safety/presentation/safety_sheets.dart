@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../core/auth/auth_providers.dart';
 import '../../../core/error/result.dart';
@@ -39,7 +40,7 @@ Future<bool> _ensureSignedIn(BuildContext context, WidgetRef ref) async {
     message: context.tr(SafetyL10n.signInToReportBody),
     confirmLabel: context.tr(SafetyL10n.signIn),
     cancelLabel: context.tr(CoreL10n.cancel),
-    icon: Icons.flag_outlined,
+    icon: PhosphorIconsLight.flag,
   );
   if (go && context.mounted) context.openRoute(AppRouteNames.login);
   return false;
@@ -81,7 +82,7 @@ Future<bool> showReportSheet({
       palette,
       text,
       tone: AtelierTone.emerald,
-      icon: Icons.check_rounded,
+      icon: PhosphorIconsLight.check,
     );
   }
   return true;
@@ -178,8 +179,8 @@ class _ReportFormState extends ConsumerState<_ReportForm> {
                   children: [
                     Icon(
                       _reason == reasons[i]
-                          ? Icons.radio_button_checked_rounded
-                          : Icons.radio_button_unchecked_rounded,
+                          ? PhosphorIconsFill.radioButton
+                          : PhosphorIconsLight.circle,
                       size: 18,
                       color: _reason == reasons[i] ? p.gold : p.muted,
                     ),
@@ -211,7 +212,7 @@ class _ReportFormState extends ConsumerState<_ReportForm> {
         const SizedBox(height: 12),
         AtelierButton(
           label: context.tr(SafetyL10n.sendReport),
-          icon: Icons.flag_outlined,
+          icon: PhosphorIconsLight.flag,
           variant: AtelierButtonVariant.danger,
           loading: _sending,
           expand: true,
@@ -240,7 +241,7 @@ Future<bool> confirmBlockUser({
     confirmLabel: context.tr(SafetyL10n.blockConfirm),
     cancelLabel: context.tr(CoreL10n.cancel),
     destructive: true,
-    icon: Icons.block_rounded,
+    icon: PhosphorIconsLight.prohibit,
   );
   if (!ok) return false;
   AppHaptics.heavy();
@@ -251,7 +252,7 @@ Future<bool> confirmBlockUser({
       palette,
       context.tr(SafetyL10n.blocked, {'name': shown}),
       tone: AtelierTone.ruby,
-      icon: Icons.block_rounded,
+      icon: PhosphorIconsLight.prohibit,
     );
   }
   return true;
@@ -274,7 +275,7 @@ Future<void> unblockUser({
       palette,
       text,
       tone: AtelierTone.emerald,
-      icon: Icons.check_rounded,
+      icon: PhosphorIconsLight.check,
     );
   }
 }
@@ -302,7 +303,7 @@ Future<void> showPersonSafetyOptions({
         value: _PersonAction.report,
         label:
             reportLabel ?? context.tr(SafetyL10n.reportUser, {'name': shown}),
-        icon: Icons.flag_outlined,
+        icon: PhosphorIconsLight.flag,
         destructive: true,
       ),
       if (userId.isNotEmpty)
@@ -310,12 +311,12 @@ Future<void> showPersonSafetyOptions({
             ? AtelierOption(
                 value: _PersonAction.unblock,
                 label: context.tr(SafetyL10n.unblock),
-                icon: Icons.lock_open_rounded,
+                icon: PhosphorIconsLight.lockSimpleOpen,
               )
             : AtelierOption(
                 value: _PersonAction.block,
                 label: context.tr(SafetyL10n.block, {'name': shown}),
-                icon: Icons.block_rounded,
+                icon: PhosphorIconsLight.prohibit,
                 destructive: true,
               ),
     ],
@@ -436,7 +437,7 @@ class ChatBlockedBanner extends ConsumerWidget {
         ),
         child: Row(
           children: [
-            Icon(Icons.block_rounded, size: 18, color: p.ruby),
+            Icon(PhosphorIconsLight.prohibit, size: 18, color: p.ruby),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
@@ -482,7 +483,7 @@ class ChatSafetyMenuButton extends ConsumerWidget {
     final p = context.atelier;
     return IconButton(
       tooltip: context.tr(SafetyL10n.moreOptions),
-      icon: Icon(Icons.more_vert_rounded, color: p.inkSoft),
+      icon: Icon(PhosphorIconsLight.dotsThreeVertical, color: p.inkSoft),
       onPressed: () => showPersonSafetyOptions(
         context: context,
         ref: ref,

@@ -1,5 +1,6 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -161,34 +162,34 @@ class _IconBubble extends StatelessWidget {
 /// Icon for a notification `type`, shared by inbox rows and the in-app banner.
 IconData notificationTypeIcon(String type) {
   return switch (type) {
-    'CHAT_MESSAGE' => Icons.chat_bubble_outline,
-    'ORDER_ACCEPTED' || 'ORDER_REJECTED' => Icons.local_shipping_outlined,
+    'CHAT_MESSAGE' => PhosphorIconsLight.chatCircle,
+    'ORDER_ACCEPTED' || 'ORDER_REJECTED' => PhosphorIconsLight.truck,
     'AUCTION_OUTBID' ||
     'AUCTION_WON' ||
     'AUCTION_WIN_UNPAID' ||
     'AUCTION_NEW_BID' ||
     'AUCTION_ENDED_SELLER' ||
-    'AUCTION_WINNER_UNPAID_SELLER' => Icons.gavel_outlined,
+    'AUCTION_WINNER_UNPAID_SELLER' => PhosphorIconsLight.gavel,
     'OFFER_RECEIVED' ||
     'OFFER_ACCEPTED' ||
     'OFFER_REJECTED' ||
     'PRIVATE_OFFER_RECEIVED' ||
     'PRIVATE_OFFER_ENDED' ||
     'PRIVATE_OFFER_ACCEPTED' ||
-    'PRIVATE_OFFER_DECLINED' => Icons.local_offer_outlined,
+    'PRIVATE_OFFER_DECLINED' => PhosphorIconsLight.tag,
     'OFFER_COUNTERED' ||
     'OFFER_COUNTERED_BY_BUYER' ||
     'OFFER_COUNTER_ACCEPTED' ||
-    'OFFER_COUNTER_DECLINED' => Icons.swap_horiz_rounded,
-    'HELP_CENTER_ANSWERED' => Icons.help_outline,
-    'ADMIN_BROADCAST' => Icons.campaign_outlined,
-    'REWARD_CLUB_REACHED' => Icons.workspace_premium_outlined,
+    'OFFER_COUNTER_DECLINED' => PhosphorIconsLight.arrowsLeftRight,
+    'HELP_CENTER_ANSWERED' => PhosphorIconsLight.question,
+    'ADMIN_BROADCAST' => PhosphorIconsLight.megaphoneSimple,
+    'REWARD_CLUB_REACHED' => PhosphorIconsLight.medal,
     'AD_APPROVED' ||
     'AD_REJECTED' ||
     'AD_STOPPED' ||
     'AD_EXPIRED' ||
-    'AD_ENDED' => Icons.campaign_outlined,
-    _ => Icons.notifications_none,
+    'AD_ENDED' => PhosphorIconsLight.megaphoneSimple,
+    _ => PhosphorIconsLight.bell,
   };
 }
 

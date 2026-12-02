@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -162,9 +163,7 @@ class _SellerInterestedBuyersScreenState
               ),
               AtelierHeroStat(
                 label: 'Cart value',
-                value: summary == null
-                    ? '—'
-                    : atelierMoney(summary.totalValue),
+                value: summary == null ? '—' : atelierMoney(summary.totalValue),
               ),
             ],
           ),
@@ -203,7 +202,7 @@ class _SellerInterestedBuyersScreenState
               'Buyers show here 1 hour after adding your item. You can send '
               'each buyer one message or one private offer per item every 7 '
               'days, or again as soon as they reply. You see their name only.',
-          icon: Icons.info_outline_rounded,
+          icon: PhosphorIconsLight.info,
           dense: true,
         ),
         if (state.errorMessage != null && state.items.isNotEmpty) ...[
@@ -211,7 +210,7 @@ class _SellerInterestedBuyersScreenState
           AtelierNotice(
             text: state.errorMessage!,
             tone: AtelierTone.ruby,
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsLight.warningCircle,
             actionLabel: context.tr(RemainingL10n.retry),
             onAction: _refresh,
           ),
@@ -247,8 +246,8 @@ class _SellerInterestedBuyersScreenState
       final searching = state.search.isNotEmpty;
       return AtelierEmptyState(
         icon: searching
-            ? Icons.search_off_rounded
-            : Icons.shopping_cart_outlined,
+            ? PhosphorIconsLight.magnifyingGlass
+            : PhosphorIconsLight.shoppingCartSimple,
         title: searching
             ? 'No matches'
             : state.tab == InterestedBuyersTab.fresh

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -56,10 +57,10 @@ class JewelryStars extends StatelessWidget {
           for (var i = 0; i < 5; i++)
             Stack(
               children: [
-                Icon(Icons.star_rounded, size: size, color: empty),
+                Icon(PhosphorIconsFill.star, size: size, color: empty),
                 ClipRect(
                   clipper: _FractionClip((rating - i).clamp(0.0, 1.0)),
-                  child: Icon(Icons.star_rounded, size: size, color: fill),
+                  child: Icon(PhosphorIconsFill.star, size: size, color: fill),
                 ),
               ],
             ),
@@ -114,7 +115,7 @@ class JewelryRatingChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.star_rounded, size: size + 2, color: p.accent),
+          Icon(PhosphorIconsFill.star, size: size + 2, color: p.accent),
           const SizedBox(width: 2),
           Text(
             jewelryAverageLabel(avg),
@@ -170,8 +171,8 @@ class JewelryStarPicker extends StatelessWidget {
                   duration: LuxeMotion.fast,
                   child: Icon(
                     star <= value
-                        ? Icons.star_rounded
-                        : Icons.star_outline_rounded,
+                        ? PhosphorIconsFill.star
+                        : PhosphorIconsLight.star,
                     size: size,
                     color: star <= value ? p.accent : p.inkFaint,
                   ),

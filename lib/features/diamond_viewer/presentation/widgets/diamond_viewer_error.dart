@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -29,11 +30,7 @@ class DiamondViewerErrorView extends StatelessWidget {
             color: LuxeStage.glass,
             border: Border.all(color: LuxeStage.glassBorder),
           ),
-          child: Icon(
-            Icons.threed_rotation_rounded,
-            size: 34,
-            color: LuxeStage.gold,
-          ),
+          child: Icon(PhosphorIconsLight.cube, size: 34, color: LuxeStage.gold),
         ),
         const SizedBox(height: 14),
         Text(
@@ -51,7 +48,7 @@ class DiamondViewerErrorView extends StatelessWidget {
           const SizedBox(height: 16),
           LuxeButton(
             label: context.tr(CatalogL10n.tryAgain),
-            icon: Icons.refresh_rounded,
+            icon: PhosphorIconsLight.arrowClockwise,
             variant: LuxeButtonVariant.accent,
             onPressed: onRetry,
           ),

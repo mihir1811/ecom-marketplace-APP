@@ -1,6 +1,7 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import '../../../../core/theme/bundled_fonts.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
@@ -274,7 +275,7 @@ class LiveViewerPill extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.visibility_outlined,
+              PhosphorIconsLight.eye,
               size: compact ? 11 : 12.5,
               color: LiveStage.inkMuted,
             ),
@@ -661,7 +662,7 @@ class LiveThumb extends StatelessWidget {
         ),
         child: u == null || u.isEmpty
             ? Icon(
-                Icons.diamond_outlined,
+                PhosphorIconsLight.diamond,
                 color: LiveStage.champagne.withValues(alpha: 0.6),
                 size: size * 0.42,
               )

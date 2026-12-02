@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -103,7 +104,7 @@ class _JewelryPremiumScreenState extends ConsumerState<JewelryPremiumScreen> {
         backgroundColor: p.canvas,
         appBar: LuxeTopBar(title: context.tr(JewelryMarketL10n.premium)),
         body: LuxeStateView(
-          icon: Icons.workspace_premium_outlined,
+          icon: PhosphorIconsLight.medal,
           title: context.tr(JewelryMarketL10n.premium),
           message: context.tr(JewelryMarketL10n.premiumUnavailable),
         ),
@@ -161,7 +162,7 @@ class _JewelryPremiumScreenState extends ConsumerState<JewelryPremiumScreen> {
                   child: Row(
                     children: [
                       LuxeToolbarPill(
-                        icon: Icons.swap_vert_rounded,
+                        icon: PhosphorIconsLight.arrowsDownUp,
                         label: context.tr(DiamondFlowL10n.sort),
                         onTap: _openSort,
                       ),
@@ -197,14 +198,14 @@ class _JewelryPremiumScreenState extends ConsumerState<JewelryPremiumScreen> {
                       ),
                 loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
                 emptyView: LuxeStateView(
-                  icon: Icons.workspace_premium_outlined,
+                  icon: PhosphorIconsLight.medal,
                   title: context.tr(CatalogL10n.noProducts),
                   message: context.tr(JewelryMarketL10n.premiumEmpty, {
                     'amount': threshold == null ? '' : rupees(threshold),
                   }),
                 ),
                 errorView: (message) => LuxeStateView(
-                  icon: Icons.cloud_off_rounded,
+                  icon: PhosphorIconsLight.cloudSlash,
                   tone: LuxeTone.error,
                   title: context.tr(CatalogFlowL10n.errorTitle),
                   message: message,

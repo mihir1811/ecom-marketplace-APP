@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gemworld/core/theme/app_fonts.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/widgets/navigation/top_bar/top_bar_create_action.dart';
 import '../../../../core/auth/auth_validators.dart';
@@ -54,7 +55,7 @@ class _SellerApiKeysScreenState extends ConsumerState<SellerApiKeysScreen> {
       context,
       context.tr(RemainingL10n.apiKeyCopied),
       tone: AtelierTone.emerald,
-      icon: Icons.copy_rounded,
+      icon: PhosphorIconsLight.copy,
     );
   }
 
@@ -128,7 +129,7 @@ class _SellerApiKeysScreenState extends ConsumerState<SellerApiKeysScreen> {
       confirmLabel: context.tr(RemainingL10n.revoke),
       cancelLabel: context.tr(RemainingL10n.cancel),
       destructive: true,
-      icon: Icons.key_off_outlined,
+      icon: PhosphorIconsLight.key,
     );
     if (!confirmed || !mounted) return;
 
@@ -201,7 +202,11 @@ class _SellerApiKeysScreenState extends ConsumerState<SellerApiKeysScreen> {
                 IconButton(
                   tooltip: context.tr(RemainingL10n.refresh),
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.refresh_rounded, size: 20, color: p.inkSoft),
+                  icon: Icon(
+                    PhosphorIconsLight.arrowClockwise,
+                    size: 20,
+                    color: p.inkSoft,
+                  ),
                   onPressed: state.isLoading || state.isMutating
                       ? null
                       : _refresh,
@@ -212,7 +217,7 @@ class _SellerApiKeysScreenState extends ConsumerState<SellerApiKeysScreen> {
               const SizedBox(height: 6),
               AtelierNotice(
                 tone: AtelierTone.ruby,
-                icon: Icons.cloud_off_rounded,
+                icon: PhosphorIconsLight.cloudSlash,
                 text: loadError,
                 actionLabel: context.tr(RemainingL10n.retry),
                 onAction: _refresh,
@@ -493,7 +498,11 @@ class _ApiKeyCardState extends State<_ApiKeyCard> {
                 IconButton(
                   tooltip: context.tr(RemainingL10n.editPermissions),
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.tune_rounded, size: 19, color: p.inkSoft),
+                  icon: Icon(
+                    PhosphorIconsLight.slidersHorizontal,
+                    size: 19,
+                    color: p.inkSoft,
+                  ),
                   onPressed: locked ? null : widget.onEdit,
                 ),
                 if (widget.revoking)
@@ -514,7 +523,7 @@ class _ApiKeyCardState extends State<_ApiKeyCard> {
                   IconButton(
                     tooltip: context.tr(RemainingL10n.revoke),
                     visualDensity: VisualDensity.compact,
-                    icon: Icon(Icons.key_off_outlined, size: 19, color: p.ruby),
+                    icon: Icon(PhosphorIconsLight.key, size: 19, color: p.ruby),
                     onPressed: locked ? null : widget.onRevoke,
                   ),
               ],
@@ -566,7 +575,7 @@ class _KeyWell extends StatelessWidget {
             visualDensity: VisualDensity.compact,
             onPressed: onToggle,
             icon: Icon(
-              shown ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+              shown ? PhosphorIconsLight.eyeSlash : PhosphorIconsLight.eye,
               size: 17,
               color: p.inkSoft,
             ),
@@ -575,7 +584,7 @@ class _KeyWell extends StatelessWidget {
             tooltip: context.tr(RemainingL10n.copyKey),
             visualDensity: VisualDensity.compact,
             onPressed: onCopy,
-            icon: Icon(Icons.copy_rounded, size: 16, color: p.inkSoft),
+            icon: Icon(PhosphorIconsLight.copy, size: 16, color: p.inkSoft),
           ),
         ],
       ),
@@ -724,7 +733,7 @@ class _PermissionToggle extends StatelessWidget {
           child: Row(
             children: [
               Icon(
-                on ? Icons.check_box_rounded : Icons.check_box_outline_blank,
+                on ? PhosphorIconsFill.checkSquare : PhosphorIconsLight.square,
                 size: 20,
                 color: on ? p.gold : p.muted,
               ),
@@ -881,7 +890,7 @@ class _GenerateKeySheetState extends State<_GenerateKeySheet> {
             const SizedBox(height: AtelierSpace.s10),
             AtelierNotice(
               tone: AtelierTone.ruby,
-              icon: Icons.error_outline_rounded,
+              icon: PhosphorIconsLight.warningCircle,
               text: _submitError!,
             ),
           ],
@@ -903,7 +912,7 @@ class _GenerateKeySheetState extends State<_GenerateKeySheet> {
                   label: _saving
                       ? context.tr(RemainingL10n.generatingApiKey)
                       : context.tr(RemainingL10n.generate),
-                  icon: Icons.vpn_key_rounded,
+                  icon: PhosphorIconsLight.key,
                   variant: AtelierButtonVariant.gold,
                   compact: true,
                   loading: _saving,
@@ -1007,7 +1016,7 @@ class _EditPermissionsSheetState extends State<_EditPermissionsSheet> {
                     padding: const EdgeInsets.only(top: AtelierSpace.s12),
                     child: AtelierNotice(
                       tone: AtelierTone.ruby,
-                      icon: Icons.error_outline_rounded,
+                      icon: PhosphorIconsLight.warningCircle,
                       text: _submitError!,
                     ),
                   ),
@@ -1067,7 +1076,7 @@ class _KeyCreatedDialogState extends State<_KeyCreatedDialog> {
     final p = context.atelier;
     final k = widget.apiKey;
     return AtelierDialogFrame(
-      icon: Icons.vpn_key_rounded,
+      icon: PhosphorIconsLight.key,
       tone: AtelierTone.emerald,
       title: context.tr(RemainingL10n.apiKeyCreated),
       message: context.tr(RemainingL10n.apiKeyEmailed, {'email': k.email}),
@@ -1104,7 +1113,7 @@ class _KeyCreatedDialogState extends State<_KeyCreatedDialog> {
           const SizedBox(height: 10),
           const AtelierNotice(
             tone: AtelierTone.amber,
-            icon: Icons.shield_outlined,
+            icon: PhosphorIconsLight.shield,
             text:
                 'Treat this key like a password — anyone holding it can act '
                 'with these scopes.',
@@ -1114,7 +1123,7 @@ class _KeyCreatedDialogState extends State<_KeyCreatedDialog> {
       actions: [
         AtelierButton(
           label: _copied ? 'Copied' : context.tr(RemainingL10n.copy),
-          icon: _copied ? Icons.check_rounded : Icons.copy_rounded,
+          icon: _copied ? PhosphorIconsLight.check : PhosphorIconsLight.copy,
           variant: AtelierButtonVariant.secondary,
           onPressed: _copy,
         ),

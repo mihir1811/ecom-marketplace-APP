@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../atelier/atelier_components.dart';
 import '../atelier/atelier_theme.dart';
@@ -24,9 +25,9 @@ class SellerOrderCustomerBlock extends StatelessWidget {
     final p = context.atelier;
     final contacts = [
       if (email != null && email!.trim().isNotEmpty)
-        (Icons.alternate_email_rounded, email!.trim()),
+        (PhosphorIconsLight.at, email!.trim()),
       if (phone != null && phone!.trim().isNotEmpty)
-        (Icons.phone_outlined, phone!.trim()),
+        (PhosphorIconsLight.phone, phone!.trim()),
     ];
     return Row(
       children: [

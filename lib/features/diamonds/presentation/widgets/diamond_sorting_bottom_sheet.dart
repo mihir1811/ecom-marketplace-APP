@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -49,35 +50,35 @@ class _QuickPick {
 const _quickPicks = [
   _QuickPick(
     CatalogL10n.sortPresetLowestPrice,
-    Icons.south_rounded,
+    PhosphorIconsLight.arrowDown,
     'price',
     SortDirection.ascending,
   ),
   _QuickPick(
     CatalogL10n.sortPresetHighestPrice,
-    Icons.north_rounded,
+    PhosphorIconsLight.arrowUp,
     'price',
     SortDirection.descending,
   ),
   _QuickPick(
     CatalogL10n.sortPresetBiggest,
-    Icons.open_in_full_rounded,
+    PhosphorIconsLight.arrowsOut,
     'carat',
     SortDirection.descending,
   ),
   _QuickPick(
     CatalogL10n.sortPresetBestValue,
-    Icons.workspace_premium_outlined,
+    PhosphorIconsLight.medal,
     'pricePerCarat',
     SortDirection.ascending,
   ),
 ];
 
 IconData _fieldIcon(String key) => switch (key) {
-  'price' => Icons.payments_outlined,
-  'pricePerCarat' => Icons.balance_outlined,
-  'carat' => Icons.scale_outlined,
-  _ => Icons.sort_rounded,
+  'price' => PhosphorIconsLight.money,
+  'pricePerCarat' => PhosphorIconsLight.scales,
+  'carat' => PhosphorIconsLight.scales,
+  _ => PhosphorIconsLight.sortAscending,
 };
 
 String _fieldHint(BuildContext context, String key) => context.tr(switch (key) {
@@ -303,7 +304,7 @@ class _DiamondSortingBottomSheetState
               backgroundColor: p.surfaceRaised,
               foregroundColor: p.ink,
             ),
-            icon: const Icon(Icons.close_rounded, size: 20),
+            icon: const Icon(PhosphorIconsLight.x, size: 20),
           ),
         ],
       ),
@@ -445,7 +446,7 @@ class _DiamondSortingBottomSheetState
                     ),
                   ],
                   const SizedBox(width: 6),
-                  const Icon(Icons.arrow_forward_rounded, size: 18),
+                  const Icon(PhosphorIconsLight.arrowRight, size: 18),
                 ],
               ),
             ),
@@ -490,7 +491,11 @@ class _QuickPickChip extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(active ? Icons.check_rounded : icon, size: 16, color: fg),
+                Icon(
+                  active ? PhosphorIconsLight.check : icon,
+                  size: 16,
+                  color: fg,
+                ),
                 const SizedBox(width: 5),
                 Text(label, style: LuxeType.label(fg, size: 13)),
               ],
@@ -583,7 +588,7 @@ class _SortRow extends StatelessWidget {
                     onPressed: onRemove,
                     visualDensity: VisualDensity.compact,
                     icon: Icon(
-                      Icons.remove_circle_outline_rounded,
+                      PhosphorIconsLight.minusCircle,
                       size: 20,
                       color: p.inkMuted,
                     ),
@@ -596,7 +601,7 @@ class _SortRow extends StatelessWidget {
                         vertical: 6,
                       ),
                       child: Icon(
-                        Icons.drag_indicator_rounded,
+                        PhosphorIconsLight.dotsSixVertical,
                         color: p.inkMuted,
                       ),
                     ),
@@ -710,8 +715,8 @@ class _DirectionSwitch extends StatelessWidget {
       ),
       child: Row(
         children: [
-          seg(SortDirection.ascending, Icons.trending_up_rounded),
-          seg(SortDirection.descending, Icons.trending_down_rounded),
+          seg(SortDirection.ascending, PhosphorIconsLight.trendUp),
+          seg(SortDirection.descending, PhosphorIconsLight.trendDown),
         ],
       ),
     );
@@ -779,7 +784,7 @@ class _AddFieldTile extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.add_rounded, size: 15, color: p.accent),
+                    Icon(PhosphorIconsLight.plus, size: 15, color: p.accent),
                     const SizedBox(width: 3),
                     Text('#$nth', style: LuxeType.figure(p.accent, size: 12)),
                   ],

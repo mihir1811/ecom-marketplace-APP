@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/utils/app_currency.dart';
@@ -13,19 +14,19 @@ import '../../atelier/atelier_theme.dart';
 ({IconData icon, AtelierTone tone}) dashboardMetricStyle(DashboardMetric m) =>
     switch (m) {
       DashboardMetric.totalSales => (
-        icon: Icons.payments_outlined,
+        icon: PhosphorIconsLight.money,
         tone: AtelierTone.gold,
       ),
       DashboardMetric.productsSold => (
-        icon: Icons.diamond_outlined,
+        icon: PhosphorIconsLight.diamond,
         tone: AtelierTone.emerald,
       ),
       DashboardMetric.orders => (
-        icon: Icons.receipt_long_outlined,
+        icon: PhosphorIconsLight.receipt,
         tone: AtelierTone.sapphire,
       ),
       DashboardMetric.inventoryValue => (
-        icon: Icons.inventory_2_outlined,
+        icon: PhosphorIconsLight.package,
         tone: AtelierTone.amber,
       ),
     };
@@ -180,7 +181,7 @@ class _MetricTile extends StatelessWidget {
                     duration: AtelierMotion.base,
                     opacity: selected ? 1 : 0,
                     child: Icon(
-                      Icons.bar_chart_rounded,
+                      PhosphorIconsLight.chartBar,
                       size: 14,
                       color: accent,
                     ),
@@ -311,7 +312,7 @@ class DashboardPerformanceCard extends StatelessWidget {
                   value: entry.key,
                   label: entry.value,
                   icon: entry.key == SalesRange.custom
-                      ? Icons.date_range_rounded
+                      ? PhosphorIconsLight.calendarBlank
                       : null,
                 ),
             ],
@@ -331,7 +332,11 @@ class DashboardPerformanceCard extends StatelessWidget {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(Icons.event_rounded, size: 14, color: p.gold),
+                          Icon(
+                            PhosphorIconsLight.calendarBlank,
+                            size: 14,
+                            color: p.gold,
+                          ),
                           const SizedBox(width: 5),
                           Text(
                             '${dashboardDate(params.customStart!)}  →  '
@@ -339,7 +344,11 @@ class DashboardPerformanceCard extends StatelessWidget {
                             style: AtelierType.figure(p.inkSoft, size: 12),
                           ),
                           const SizedBox(width: 5),
-                          Icon(Icons.edit_outlined, size: 13, color: p.muted),
+                          Icon(
+                            PhosphorIconsLight.pencilSimple,
+                            size: 13,
+                            color: p.muted,
+                          ),
                         ],
                       ),
                     ),
@@ -447,7 +456,7 @@ Future<(DateTime, DateTime)?> pickDashboardCustomRange(
 
           return AtelierDialogFrame(
             title: context.tr(RemainingL10n.customDateRange),
-            icon: Icons.date_range_rounded,
+            icon: PhosphorIconsLight.calendarBlank,
             content: Column(
               children: [
                 _DateField(
@@ -529,7 +538,7 @@ class _DateField extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.calendar_today_rounded, size: 17, color: p.gold),
+            Icon(PhosphorIconsLight.calendarBlank, size: 17, color: p.gold),
           ],
         ),
       ),

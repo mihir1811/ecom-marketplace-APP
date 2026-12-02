@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -41,32 +42,32 @@ List<SellerDestination> sellerPrimaryDestinations(
     SellerDestination(
       route: AppRouteNames.sellerDashboard,
       label: context.tr(RemainingL10n.dashboard),
-      icon: Icons.space_dashboard_outlined,
-      selectedIcon: Icons.space_dashboard_rounded,
+      icon: PhosphorIconsLight.layout,
+      selectedIcon: PhosphorIconsFill.layout,
     ),
     SellerDestination(
       route: AppRouteNames.sellerProducts,
       label: context.tr(RemainingL10n.products),
-      icon: Icons.diamond_outlined,
-      selectedIcon: Icons.diamond_rounded,
+      icon: PhosphorIconsLight.diamond,
+      selectedIcon: PhosphorIconsFill.diamond,
     ),
     SellerDestination(
       route: AppRouteNames.sellerOrders,
       label: context.tr(RemainingL10n.orders),
-      icon: Icons.receipt_long_outlined,
-      selectedIcon: Icons.receipt_long_rounded,
+      icon: PhosphorIconsLight.receipt,
+      selectedIcon: PhosphorIconsFill.receipt,
     ),
     SellerDestination(
       route: AppRouteNames.sellerWallet,
       label: context.tr(RemainingL10n.wallet),
-      icon: Icons.account_balance_wallet_outlined,
-      selectedIcon: Icons.account_balance_wallet_rounded,
+      icon: PhosphorIconsLight.wallet,
+      selectedIcon: PhosphorIconsFill.wallet,
     ),
     SellerDestination(
       route: AppRouteNames.sellerInquiries,
       label: context.tr(RemainingL10n.inquiries),
-      icon: Icons.forum_outlined,
-      selectedIcon: Icons.forum_rounded,
+      icon: PhosphorIconsLight.chats,
+      selectedIcon: PhosphorIconsFill.chats,
       requiresVerified: false,
     ),
   ];
@@ -110,8 +111,8 @@ class SellerRail extends ConsumerWidget {
       const SellerDestination(
         route: AppRouteNames.sellerNotifications,
         label: 'Notifications',
-        icon: Icons.notifications_none_rounded,
-        selectedIcon: Icons.notifications_rounded,
+        icon: PhosphorIconsLight.bell,
+        selectedIcon: PhosphorIconsFill.bell,
         requiresVerified: false,
       ),
     ];
@@ -182,8 +183,8 @@ class SellerRail extends ConsumerWidget {
                 destination: const SellerDestination(
                   route: '',
                   label: 'All tools',
-                  icon: Icons.apps_rounded,
-                  selectedIcon: Icons.apps_rounded,
+                  icon: PhosphorIconsLight.squaresFour,
+                  selectedIcon: PhosphorIconsLight.squaresFour,
                 ),
                 selected: false,
                 extended: extended,

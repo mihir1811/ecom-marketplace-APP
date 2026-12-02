@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/app_currency.dart';
@@ -9,6 +8,7 @@ import '../../../rough_diamonds/domain/models/rough_parcel.dart';
 import '../models/listing_seller_info.dart';
 import '../models/product_detail.dart';
 import '../models/product_rough_detail.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 /// Shape key of the rough crystal glyph (placeholder art, cart line icon).
 const roughShapeKey = 'Rough';
@@ -68,7 +68,7 @@ ProductDetail roughProductDetail(RoughParcel p, {bool gone = false}) {
       images: [for (final url in p.images) ProductImage.network(url)],
       imageSlots: p.images.length,
       shapeKey: roughShapeKey,
-      fallbackIcon: Icons.diamond_outlined,
+      fallbackIcon: PhosphorIconsLight.diamond,
       fallbackTint: AppColors.bronzeLight,
       hasVideo: _text(p.videoUrl) != null,
       videoLabel: _text(p.videoUrl) == null ? null : 'Video',

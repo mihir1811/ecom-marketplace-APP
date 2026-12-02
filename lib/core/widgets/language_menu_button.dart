@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../auth/auth_providers.dart';
 import '../haptics/app_haptics.dart';
@@ -28,7 +29,7 @@ class LanguageMenuButton extends ConsumerWidget {
     return PopupMenuButton<Locale>(
       tooltip: context.tr(CoreL10n.changeLanguage),
       initialValue: locale,
-      icon: Icon(Icons.language_outlined, size: iconSize),
+      icon: Icon(PhosphorIconsLight.globeSimple, size: iconSize),
       onSelected: (locale) {
         AppHaptics.selection();
         ref.read(localePreferenceProvider.notifier).setLocale(locale);
@@ -67,10 +68,10 @@ class LanguageSettingsTile extends ConsumerWidget {
     };
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.language_outlined),
+      leading: const Icon(PhosphorIconsLight.globeSimple),
       title: Text(context.tr(CoreL10n.language)),
       subtitle: Text(context.tr(labelKey)),
-      trailing: const Icon(Icons.chevron_right),
+      trailing: const Icon(PhosphorIconsLight.caretRight),
       onTap: () => _showLanguageDialog(context, ref, locale),
     );
   }

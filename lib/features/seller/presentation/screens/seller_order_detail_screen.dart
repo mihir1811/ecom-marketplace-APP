@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gemworld/core/theme/app_fonts.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -70,7 +71,7 @@ class _NotFound extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(
-              Icons.receipt_long_outlined,
+              PhosphorIconsLight.receipt,
               size: 48,
               color: AppColors.textMuted(context),
             ),
@@ -132,7 +133,7 @@ class _OrderDetailBody extends StatelessWidget {
         if (order.status == SellerOrderStatus.pending) ...[
           const SizedBox(height: AppSpacing.s16),
           _SectionCard(
-            icon: Icons.approval_outlined,
+            icon: PhosphorIconsLight.stamp,
             title: 'Waiting for your approval',
             subtitle:
                 'Accept to confirm the order, or reject it to refund the '
@@ -143,7 +144,7 @@ class _OrderDetailBody extends StatelessWidget {
         if (order.status == SellerOrderStatus.rejected) ...[
           const SizedBox(height: AppSpacing.s16),
           _SectionCard(
-            icon: Icons.cancel_outlined,
+            icon: PhosphorIconsLight.xCircle,
             title: 'Order rejected',
             subtitle: 'The customer was refunded to their GemWorld wallet.',
             child: Column(
@@ -168,17 +169,17 @@ class _OrderDetailBody extends StatelessWidget {
         _InfoGrid(
           items: [
             _InfoTile(
-              icon: Icons.person_outline,
+              icon: PhosphorIconsLight.user,
               label: 'Customer',
               value: order.customerLabel,
             ),
             _InfoTile(
-              icon: Icons.payments_outlined,
+              icon: PhosphorIconsLight.money,
               label: 'Amount',
               value: sellerOrderAmountLabel(order),
             ),
             _InfoTile(
-              icon: Icons.event_outlined,
+              icon: PhosphorIconsLight.calendarBlank,
               label: 'Ordered on',
               value: sellerOrderDateLabel(order.createdAt),
             ),
@@ -186,7 +187,7 @@ class _OrderDetailBody extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.s16),
         _SectionCard(
-          icon: Icons.receipt_long_outlined,
+          icon: PhosphorIconsLight.receipt,
           title: 'Order details',
           subtitle: order.orderId == order.id
               ? null
@@ -196,7 +197,7 @@ class _OrderDetailBody extends StatelessWidget {
             children: [
               if (order.items.isEmpty)
                 _EmptyPanel(
-                  icon: Icons.inventory_2_outlined,
+                  icon: PhosphorIconsLight.package,
                   message: order.productSummary,
                   compact: true,
                 )
@@ -294,9 +295,9 @@ class _OrderItemRow extends StatelessWidget {
                   fit: BoxFit.cover,
                   memCacheWidth: 104,
                   errorWidget: (_, __, ___) =>
-                      Icon(Icons.diamond_outlined, color: AppColors.bronze),
+                      Icon(PhosphorIconsLight.diamond, color: AppColors.bronze),
                 )
-              : Icon(Icons.diamond_outlined, color: AppColors.bronze),
+              : Icon(PhosphorIconsLight.diamond, color: AppColors.bronze),
         ),
         const SizedBox(width: AppSpacing.s12),
         Expanded(
@@ -490,7 +491,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
         child: Center(child: CircularProgressIndicator()),
       ),
       error: (error, _) => _SectionCard(
-        icon: Icons.local_shipping_outlined,
+        icon: PhosphorIconsLight.truck,
         title: context.tr(RemainingL10n.updateTracking),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -528,18 +529,18 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
           _InfoGrid(
             items: [
               _InfoTile(
-                icon: Icons.local_shipping_outlined,
+                icon: PhosphorIconsLight.truck,
                 label: context.tr(RemainingL10n.carrier),
                 value: shipment.carrier ?? '',
               ),
               _InfoTile(
-                icon: Icons.qr_code_2_outlined,
+                icon: PhosphorIconsLight.qrCode,
                 label: context.tr(RemainingL10n.trackingNumber),
                 value: shipment.trackingNumber ?? '',
                 monospace: true,
               ),
               _InfoTile(
-                icon: Icons.location_on_outlined,
+                icon: PhosphorIconsLight.mapPin,
                 label: context.tr(RemainingL10n.currentLocation),
                 value: shipment.currentLocation ?? '',
               ),
@@ -560,15 +561,15 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
         if (options.isEmpty)
           _EmptyPanel(
             icon: currentStatus?.toUpperCase() == ShipmentStatuses.delivered
-                ? Icons.task_alt_outlined
-                : Icons.block_outlined,
+                ? PhosphorIconsLight.checkCircle
+                : PhosphorIconsLight.prohibit,
             message: currentStatus?.toUpperCase() == ShipmentStatuses.delivered
                 ? 'Delivered — this order is complete.'
                 : 'This shipment was cancelled. No further updates.',
           )
         else
           _SectionCard(
-            icon: Icons.edit_location_alt_outlined,
+            icon: PhosphorIconsLight.mapPinLine,
             title: shipment == null
                 ? 'Create shipment'
                 : context.tr(RemainingL10n.updateTracking),
@@ -610,7 +611,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
                   controller: _locationCtrl,
                   decoration: _fieldDecoration(
                     label: context.tr(RemainingL10n.currentLocation),
-                    icon: Icons.location_on_outlined,
+                    icon: PhosphorIconsLight.mapPin,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s12),
@@ -618,7 +619,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
                   controller: _carrierCtrl,
                   decoration: _fieldDecoration(
                     label: context.tr(RemainingL10n.carrier),
-                    icon: Icons.local_shipping_outlined,
+                    icon: PhosphorIconsLight.truck,
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s12),
@@ -626,7 +627,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
                   controller: _trackingCtrl,
                   decoration: _fieldDecoration(
                     label: context.tr(RemainingL10n.trackingNumber),
-                    icon: Icons.qr_code_2_outlined,
+                    icon: PhosphorIconsLight.qrCode,
                   ),
                   inputFormatters: [
                     FilteringTextInputFormatter.deny(RegExp(r'\s')),
@@ -638,7 +639,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
                   maxLines: 3,
                   decoration: _fieldDecoration(
                     label: context.tr(RemainingL10n.updateNote),
-                    icon: Icons.notes_outlined,
+                    icon: PhosphorIconsLight.textAlignLeft,
                     maxLines: 3,
                   ),
                 ),
@@ -658,7 +659,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
                               color: AppColors.warmWhite,
                             ),
                           )
-                        : const Icon(Icons.save_outlined, size: 20),
+                        : const Icon(PhosphorIconsLight.floppyDisk, size: 20),
                     label: Text(
                       shipment == null
                           ? 'Create shipment'
@@ -685,7 +686,7 @@ class _ShippingSectionState extends ConsumerState<_ShippingSection> {
             onPost: () => _postComment(shipment),
             decoration: _fieldDecoration(
               label: context.tr(RemainingL10n.replyToBuyerHint),
-              icon: Icons.reply_outlined,
+              icon: PhosphorIconsLight.arrowBendUpLeft,
               maxLines: 3,
             ),
           ),
@@ -726,11 +727,11 @@ class _ShipmentActivity extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _SectionCard(
-          icon: Icons.timeline_outlined,
+          icon: PhosphorIconsLight.chartLine,
           title: context.tr(RemainingL10n.timeline),
           child: updates.isEmpty
               ? _EmptyPanel(
-                  icon: Icons.history_toggle_off_outlined,
+                  icon: PhosphorIconsLight.clockCounterClockwise,
                   message: ShipmentStatuses.label(shipment.status),
                 )
               : Column(
@@ -753,21 +754,21 @@ class _ShipmentActivity extends ConsumerWidget {
         ),
         const SizedBox(height: AppSpacing.s16),
         _SectionCard(
-          icon: Icons.forum_outlined,
+          icon: PhosphorIconsLight.chats,
           title: context.tr(RemainingL10n.comments),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               if (comments.isEmpty)
                 _EmptyPanel(
-                  icon: Icons.chat_bubble_outline,
+                  icon: PhosphorIconsLight.chatCircle,
                   message: context.tr(RemainingL10n.noCommentsYet),
                   compact: true,
                 )
               else
                 for (final c in comments) ...[
                   _EmptyPanel(
-                    icon: Icons.chat_bubble_outline,
+                    icon: PhosphorIconsLight.chatCircle,
                     message: '${c.body}\n${sellerOrderDateLabel(c.createdAt)}',
                     compact: true,
                   ),
@@ -784,7 +785,10 @@ class _ShipmentActivity extends ConsumerWidget {
                 alignment: Alignment.centerRight,
                 child: FilledButton.icon(
                   onPressed: posting ? null : onPost,
-                  icon: const Icon(Icons.send_outlined, size: 18),
+                  icon: const Icon(
+                    PhosphorIconsLight.paperPlaneRight,
+                    size: 18,
+                  ),
                   label: Text(context.tr(RemainingL10n.postComment)),
                   style: FilledButton.styleFrom(
                     backgroundColor: AppColors.charcoal,
@@ -812,13 +816,13 @@ Color _shipmentColor(String status) => switch (status.toUpperCase()) {
 };
 
 IconData _shipmentIcon(String status) => switch (status.toUpperCase()) {
-  ShipmentStatuses.cancelled => Icons.cancel_outlined,
-  ShipmentStatuses.delivered => Icons.check_circle_outline,
-  ShipmentStatuses.outForDelivery => Icons.local_shipping_outlined,
-  ShipmentStatuses.packed => Icons.inventory_2_outlined,
+  ShipmentStatuses.cancelled => PhosphorIconsLight.xCircle,
+  ShipmentStatuses.delivered => PhosphorIconsLight.checkCircle,
+  ShipmentStatuses.outForDelivery => PhosphorIconsLight.truck,
+  ShipmentStatuses.packed => PhosphorIconsLight.package,
   ShipmentStatuses.shipped ||
-  ShipmentStatuses.inTransit => Icons.flight_takeoff_outlined,
-  _ => Icons.hourglass_top_outlined,
+  ShipmentStatuses.inTransit => PhosphorIconsLight.airplaneTakeoff,
+  _ => PhosphorIconsLight.hourglassSimpleHigh,
 };
 
 class _OrderHeroCard extends StatelessWidget {
@@ -911,13 +915,13 @@ class _OrderHeroCard extends StatelessWidget {
                         runSpacing: 6,
                         children: [
                           _MetaChip(
-                            icon: Icons.flag_outlined,
+                            icon: PhosphorIconsLight.flag,
                             label: statusLabel,
                             foreground: accent,
                             background: accent.withValues(alpha: 0.12),
                           ),
                           _MetaChip(
-                            icon: Icons.schedule_outlined,
+                            icon: PhosphorIconsLight.clock,
                             label: updatedAt,
                           ),
                         ],
@@ -1129,7 +1133,7 @@ class _ProgressDot extends StatelessWidget {
         ),
       ),
       child: index < currentIndex
-          ? Icon(Icons.check, size: 14, color: AppColors.warmWhite)
+          ? Icon(PhosphorIconsLight.check, size: 14, color: AppColors.warmWhite)
           : index == currentIndex
           ? Container(
               margin: const EdgeInsets.all(6),

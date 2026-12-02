@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/error/result.dart';
 import '../../../../../core/haptics/app_haptics.dart';
@@ -102,7 +103,7 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
           palette,
           successText,
           tone: AtelierTone.emerald,
-          icon: Icons.account_balance_wallet_rounded,
+          icon: PhosphorIconsFill.wallet,
         );
       case ResultFailure(:final failure):
         AppHaptics.error();
@@ -189,8 +190,8 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
                     children: [
                       Icon(
                         amount > 0
-                            ? Icons.trending_up_rounded
-                            : Icons.account_balance_wallet_outlined,
+                            ? PhosphorIconsLight.trendUp
+                            : PhosphorIconsLight.wallet,
                         size: 14,
                         color: amount > 0 ? p.emerald : p.muted,
                       ),
@@ -242,7 +243,7 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
           label: amount > 0
               ? 'Add ${maisonInr(amount).replaceAll('.00', '')}'
               : context.tr(RemainingL10n.continuePayment),
-          icon: Icons.lock_outline_rounded,
+          icon: PhosphorIconsLight.lockSimple,
           variant: AtelierButtonVariant.gold,
           loading: busy,
           expand: true,
@@ -252,7 +253,7 @@ class _WalletTopUpSheetState extends ConsumerState<WalletTopUpSheet> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.verified_user_outlined, size: 13, color: p.muted),
+            Icon(PhosphorIconsLight.shieldCheck, size: 13, color: p.muted),
             const SizedBox(width: 5),
             Text(
               'Secured by Razorpay · Funds arrive instantly',
@@ -311,7 +312,7 @@ class _Phases extends StatelessWidget {
                   border: Border.all(color: i <= current ? p.gold : p.hairline),
                 ),
                 child: i < current
-                    ? Icon(Icons.check_rounded, size: 13, color: p.onGold)
+                    ? Icon(PhosphorIconsLight.check, size: 13, color: p.onGold)
                     : i == current
                     ? Padding(
                         padding: const EdgeInsets.all(5),

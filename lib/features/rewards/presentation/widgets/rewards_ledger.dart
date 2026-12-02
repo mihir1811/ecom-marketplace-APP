@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -14,12 +15,12 @@ import '../../domain/models/rewards.dart';
 import '../rewards_format.dart';
 
 IconData rewardTxnIcon(RewardTxnType type) => switch (type) {
-  RewardTxnType.earn => Icons.auto_awesome_outlined,
-  RewardTxnType.redeem => Icons.shopping_bag_outlined,
-  RewardTxnType.redeemRefund => Icons.replay_rounded,
-  RewardTxnType.adminCredit => Icons.card_giftcard_outlined,
-  RewardTxnType.adminDebit => Icons.remove_circle_outline_rounded,
-  RewardTxnType.unknown => Icons.stars_outlined,
+  RewardTxnType.earn => PhosphorIconsLight.coins,
+  RewardTxnType.redeem => PhosphorIconsLight.handbag,
+  RewardTxnType.redeemRefund => PhosphorIconsLight.arrowCounterClockwise,
+  RewardTxnType.adminCredit => PhosphorIconsLight.gift,
+  RewardTxnType.adminDebit => PhosphorIconsLight.minusCircle,
+  RewardTxnType.unknown => PhosphorIconsLight.star,
 };
 
 Color _accent(AtelierPalette p, RewardTransaction t) => switch (t.type) {
@@ -88,7 +89,7 @@ class RewardsLedger extends StatelessWidget {
     } else if (visible.isEmpty) {
       body = AtelierEmptyState(
         compact: true,
-        icon: Icons.auto_awesome_outlined,
+        icon: PhosphorIconsLight.coins,
         title: txns.items.isEmpty ? 'No points yet' : 'Nothing to show',
         message: txns.items.isEmpty
             ? 'Points you earn on completed orders and use at checkout '
@@ -153,13 +154,13 @@ class RewardsLedger extends StatelessWidget {
             AtelierSegment(
               value: RewardsLedgerFilter.earned,
               label: 'Earned',
-              icon: Icons.south_west_rounded,
+              icon: PhosphorIconsLight.arrowDownLeft,
               count: earned,
             ),
             AtelierSegment(
               value: RewardsLedgerFilter.used,
               label: 'Used',
-              icon: Icons.north_east_rounded,
+              icon: PhosphorIconsLight.arrowUpRight,
               count: used,
             ),
           ],
@@ -351,7 +352,7 @@ Future<void> showRewardTransactionSheet(
                         ),
                       ),
                       AtelierIconButton(
-                        icon: Icons.copy_rounded,
+                        icon: PhosphorIconsLight.copy,
                         tooltip: 'Copy ${refs[i].$1}',
                         size: 34,
                         onPressed: () async {
@@ -373,7 +374,7 @@ Future<void> showRewardTransactionSheet(
             const SizedBox(height: 8),
             AtelierButton(
               label: 'Open order ${maisonShortId(orderId)}',
-              icon: Icons.local_mall_outlined,
+              icon: PhosphorIconsLight.handbag,
               variant: AtelierButtonVariant.secondary,
               expand: true,
               onPressed: () {

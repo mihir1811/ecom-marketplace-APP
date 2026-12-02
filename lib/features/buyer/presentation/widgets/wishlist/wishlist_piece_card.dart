@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import '../../../../../core/widgets/app_network_image.dart';
@@ -11,12 +12,12 @@ import '../../../domain/models/wishlist_item.dart';
 import '../../maison/maison_kit.dart';
 
 IconData wishlistCategoryIcon(WishlistCategory c) => switch (c) {
-  WishlistCategory.diamond => Icons.diamond_outlined,
-  WishlistCategory.gemstone => Icons.auto_awesome_outlined,
-  WishlistCategory.jewelry => Icons.workspace_premium_outlined,
-  WishlistCategory.watch => Icons.watch_outlined,
-  WishlistCategory.bullion => Icons.savings_outlined,
-  WishlistCategory.roughDiamond => Icons.landscape_outlined,
+  WishlistCategory.diamond => PhosphorIconsLight.diamond,
+  WishlistCategory.gemstone => PhosphorIconsLight.hexagon,
+  WishlistCategory.jewelry => PhosphorIconsLight.medal,
+  WishlistCategory.watch => PhosphorIconsLight.watch,
+  WishlistCategory.bullion => PhosphorIconsLight.piggyBank,
+  WishlistCategory.roughDiamond => PhosphorIconsLight.mountains,
 };
 
 String wishlistCategoryLabel(WishlistCategory c) => switch (c) {
@@ -155,7 +156,7 @@ class _WishlistPieceCardState extends ConsumerState<WishlistPieceCard> {
                           ),
                         ),
                         Icon(
-                          Icons.arrow_outward_rounded,
+                          PhosphorIconsLight.arrowUpRight,
                           size: 16,
                           color: p.gold,
                         ),
@@ -319,7 +320,7 @@ class _HeartButton extends StatelessWidget {
                     ),
                   ],
           ),
-          child: Icon(Icons.favorite_rounded, size: 18, color: p.ruby),
+          child: Icon(PhosphorIconsFill.heart, size: 18, color: p.ruby),
         ),
       ),
     );

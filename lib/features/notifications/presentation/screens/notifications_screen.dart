@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../seller/presentation/atelier/atelier_components.dart';
@@ -127,12 +128,12 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
         AtelierOption(
           value: _TileAction.open,
           label: 'Open',
-          icon: Icons.open_in_new_rounded,
+          icon: PhosphorIconsLight.arrowSquareOut,
         ),
         AtelierOption(
           value: _TileAction.delete,
           label: 'Delete',
-          icon: Icons.delete_outline_rounded,
+          icon: PhosphorIconsLight.trash,
           destructive: true,
         ),
       ],
@@ -183,7 +184,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
                         ),
                         AtelierButton(
                           label: 'Mark all read',
-                          icon: Icons.done_all_rounded,
+                          icon: PhosphorIconsLight.checks,
                           compact: true,
                           variant: AtelierButtonVariant.secondary,
                           onPressed: state.unreadCount == 0
@@ -266,7 +267,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           children: [
             AtelierEmptyState(
-              icon: Icons.notifications_none_rounded,
+              icon: PhosphorIconsLight.bell,
               title: state.unreadOnly
                   ? 'No unread notifications'
                   : 'You’re all caught up',
@@ -380,7 +381,7 @@ class _DismissibleTile extends StatelessWidget {
               ),
             ),
             SizedBox(width: 6),
-            Icon(Icons.delete_outline_rounded, color: Colors.white),
+            Icon(PhosphorIconsLight.trash, color: Colors.white),
           ],
         ),
       ),
@@ -513,7 +514,11 @@ class _NotificationCard extends StatelessWidget {
               tooltip: 'More',
               visualDensity: VisualDensity.compact,
               onPressed: onMore,
-              icon: Icon(Icons.more_vert_rounded, size: 18, color: p.muted),
+              icon: Icon(
+                PhosphorIconsLight.dotsThreeVertical,
+                size: 18,
+                color: p.muted,
+              ),
             ),
           ],
         ),

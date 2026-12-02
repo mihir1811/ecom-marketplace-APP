@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
@@ -94,7 +95,7 @@ class _CatalogExpandableAdvancedFiltersState
           if (!_isExpanded)
             _ToggleBar(
               label: context.tr(CatalogL10n.viewAdvancedFilters),
-              icon: Icons.keyboard_arrow_down,
+              icon: PhosphorIconsLight.caretDown,
               fontSize: 15,
               onTap: () => setState(() => _isExpanded = true),
             ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/auth/auth_providers.dart';
 import '../../../../../core/error/failure.dart';
@@ -85,7 +86,7 @@ class _OrderReviewPanelState extends ConsumerState<OrderReviewPanel> {
             ? (async.error! as Failure).message
             : context.tr(AccountCommerceL10n.reviewsLoadFailed),
         tone: AtelierTone.ruby,
-        icon: Icons.error_outline_rounded,
+        icon: PhosphorIconsLight.warningCircle,
         actionLabel: context.tr(AccountCommerceL10n.retry),
         onAction: () =>
             ref.invalidate(orderSellerReviewsProvider(widget.order.id)),
@@ -101,13 +102,13 @@ class _OrderReviewPanelState extends ConsumerState<OrderReviewPanel> {
           if (!_isPaid && targets.isNotEmpty)
             const AtelierNotice(
               text: 'You can leave a review once your order is delivered.',
-              icon: Icons.schedule_rounded,
+              icon: PhosphorIconsLight.clock,
             ),
           if (_isPaid && unreviewed.isEmpty && targets.isNotEmpty)
             const AtelierNotice(
               text: 'You have reviewed every seller on this order. Thank you.',
               tone: AtelierTone.emerald,
-              icon: Icons.verified_rounded,
+              icon: PhosphorIconsFill.sealCheck,
             ),
           if (awaitingDelivery) ...[
             if (reviews.isNotEmpty || pending.isNotEmpty)
@@ -117,7 +118,7 @@ class _OrderReviewPanelState extends ConsumerState<OrderReviewPanel> {
                   ? 'You can leave a review once your order is delivered.'
                   : 'Other sellers open for review once their parcel is '
                         'delivered.',
-              icon: Icons.local_shipping_outlined,
+              icon: PhosphorIconsLight.truck,
             ),
           ],
           for (var i = 0; i < pending.length; i++) ...[
@@ -220,7 +221,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
           palette,
           thanks,
           tone: AtelierTone.emerald,
-          icon: Icons.star_rounded,
+          icon: PhosphorIconsFill.star,
         );
       case ResultFailure(:final failure):
         setState(() {
@@ -307,7 +308,7 @@ class _ReviewFormState extends ConsumerState<_ReviewForm> {
             label: context.tr(AccountCommerceL10n.submitReviewFor, {
               'seller': widget.sellerName,
             }),
-            icon: Icons.star_rounded,
+            icon: PhosphorIconsFill.star,
             expand: true,
             loading: _submitting,
             onPressed: _submitting ? null : _submit,

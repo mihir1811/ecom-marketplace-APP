@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../features/home/presentation/home_content.dart';
 import '../../../haptics/app_haptics.dart';
@@ -329,7 +330,11 @@ class _CollectionRow extends StatelessWidget {
                     style: LuxeType.label(p.ink, size: 13),
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: 20, color: p.inkMuted),
+                Icon(
+                  PhosphorIconsLight.caretRight,
+                  size: 20,
+                  color: p.inkMuted,
+                ),
               ],
             ),
           ),
@@ -373,7 +378,7 @@ class _LiveShowsRow extends StatelessWidget {
             child: Row(
               children: [
                 const Icon(
-                  Icons.live_tv_outlined,
+                  PhosphorIconsLight.television,
                   size: 20,
                   color: Color(0xFFFF3D57),
                 ),
@@ -386,7 +391,11 @@ class _LiveShowsRow extends StatelessWidget {
                     style: LuxeType.label(p.ink, size: 13),
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, size: 20, color: p.inkMuted),
+                Icon(
+                  PhosphorIconsLight.caretRight,
+                  size: 20,
+                  color: p.inkMuted,
+                ),
               ],
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -47,7 +48,7 @@ class SharedProductScreen extends ConsumerWidget {
             backgroundColor: AppColors.bg(context),
           ),
           body: CatalogEmptyState(
-            icon: Icons.link_off_outlined,
+            icon: PhosphorIconsLight.linkBreak,
             title: context.tr(CatalogL10n.shareUnavailable),
             message: message,
             actionLabel: context.tr(CatalogL10n.browseCatalog),

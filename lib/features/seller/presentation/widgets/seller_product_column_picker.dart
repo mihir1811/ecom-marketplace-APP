@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../domain/models/seller_product_column.dart';
@@ -75,15 +76,15 @@ class _SellerProductColumnPickerPanelState
               compact: true,
               variant: AtelierButtonVariant.ghost,
               icon: _allVisible
-                  ? Icons.remove_done_rounded
-                  : Icons.done_all_rounded,
+                  ? PhosphorIconsLight.x
+                  : PhosphorIconsLight.checks,
               onPressed: () => widget.onShowHideAll(!_allVisible),
             ),
             AtelierButton(
               label: context.tr(RemainingL10n.reset),
               compact: true,
               variant: AtelierButtonVariant.ghost,
-              icon: Icons.restart_alt_rounded,
+              icon: PhosphorIconsLight.arrowCounterClockwise,
               onPressed: widget.onReset,
             ),
           ],

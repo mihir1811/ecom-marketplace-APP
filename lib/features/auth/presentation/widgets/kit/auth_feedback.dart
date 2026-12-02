@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import 'auth_tokens.dart';
@@ -106,7 +107,7 @@ class AuthErrorBanner extends StatelessWidget {
                         Padding(
                           padding: const EdgeInsets.only(top: 2),
                           child: Icon(
-                            Icons.error_outline_rounded,
+                            PhosphorIconsLight.warningCircle,
                             size: 18,
                             color: p.danger,
                           ),
@@ -132,7 +133,7 @@ class AuthErrorBanner extends StatelessWidget {
                               tooltip: context.tr(AuthL10n.dismiss),
                               onPressed: onDismiss,
                               icon: Icon(
-                                Icons.close_rounded,
+                                PhosphorIconsLight.x,
                                 color: p.inkMuted,
                               ),
                             ),
@@ -404,7 +405,7 @@ class AuthResultView extends StatelessWidget {
               border: Border.all(color: p.danger.withValues(alpha: 0.4)),
             ),
             child: Icon(
-              icon ?? Icons.link_off_rounded,
+              icon ?? PhosphorIconsLight.linkBreak,
               color: p.danger,
               size: 34,
             ),
@@ -451,7 +452,7 @@ abstract final class AuthToast {
   static void show(
     BuildContext context,
     String message, {
-    IconData icon = Icons.check_circle_outline_rounded,
+    IconData icon = PhosphorIconsLight.checkCircle,
   }) {
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) return;

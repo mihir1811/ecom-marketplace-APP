@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -85,10 +86,10 @@ class _BuyerRefundsScreenState extends ConsumerState<BuyerRefundsScreen> {
             label: s.label,
             selected: s == _sort,
             icon: switch (s) {
-              _RefundSort.newest => Icons.south_rounded,
-              _RefundSort.oldest => Icons.north_rounded,
-              _RefundSort.highest => Icons.trending_up_rounded,
-              _RefundSort.lowest => Icons.trending_down_rounded,
+              _RefundSort.newest => PhosphorIconsLight.arrowDown,
+              _RefundSort.oldest => PhosphorIconsLight.arrowUp,
+              _RefundSort.highest => PhosphorIconsLight.trendUp,
+              _RefundSort.lowest => PhosphorIconsLight.trendDown,
             },
           ),
       ],
@@ -235,7 +236,7 @@ class _BuyerRefundsScreenState extends ConsumerState<BuyerRefundsScreen> {
               '${context.tr(AccountCommerceL10n.noRefunds)} Requests start '
               'from an order, before it is out for delivery.',
           actionLabel: 'Go to orders',
-          actionIcon: Icons.local_mall_outlined,
+          actionIcon: PhosphorIconsLight.handbag,
           onAction: () => context.switchToRoute(AppRouteNames.buyerOrders),
         ),
       );
@@ -243,7 +244,7 @@ class _BuyerRefundsScreenState extends ConsumerState<BuyerRefundsScreen> {
     if (visible.isEmpty) {
       return SliverToBoxAdapter(
         child: AtelierEmptyState(
-          icon: Icons.filter_alt_off_outlined,
+          icon: PhosphorIconsLight.funnelX,
           title: 'No matches',
           message:
               'No ${_filter == _RefundFilter.all ? '' : '${_filter.label.toLowerCase()} '}'

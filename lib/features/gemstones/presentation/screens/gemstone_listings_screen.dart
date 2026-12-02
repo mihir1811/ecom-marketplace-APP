@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/app_navigation.dart';
@@ -222,7 +223,7 @@ class _GemstoneListingsScreenState extends ConsumerState<GemstoneListingsScreen>
             ),
       loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
       emptyView: LuxeStateView(
-        icon: Icons.auto_awesome_outlined,
+        icon: PhosphorIconsLight.hexagon,
         title: context.tr(GemstoneFlowL10n.emptyTitle),
         message: context.tr(DiamondFlowL10n.emptyBody),
         actionLabel: context.tr(DiamondFlowL10n.editFilters),
@@ -231,7 +232,7 @@ class _GemstoneListingsScreenState extends ConsumerState<GemstoneListingsScreen>
         onSecondary: _resetFilters,
       ),
       errorView: (message) => LuxeStateView(
-        icon: Icons.cloud_off_rounded,
+        icon: PhosphorIconsLight.cloudSlash,
         tone: LuxeTone.error,
         title: context.tr(GemstoneFlowL10n.errorTitle),
         message: message,

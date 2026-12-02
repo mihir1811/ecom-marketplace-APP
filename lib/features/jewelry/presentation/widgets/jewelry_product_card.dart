@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gemworld/core/theme/app_fonts.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_shadows.dart';
@@ -213,7 +214,7 @@ class JewelryProductCard extends ConsumerWidget {
                           ),
                         ),
                       Icon(
-                        Icons.arrow_forward,
+                        PhosphorIconsLight.arrowRight,
                         size: 16,
                         color: AppColors.bronze,
                       ),
@@ -270,7 +271,9 @@ class JewelryProductCard extends ConsumerWidget {
                         height: WishlistToggleButton.listingHitSize,
                         child: Center(
                           child: Icon(
-                            wishlisted ? Icons.favorite : Icons.favorite_border,
+                            wishlisted
+                                ? PhosphorIconsFill.heart
+                                : PhosphorIconsLight.heart,
                             size: WishlistToggleButton.listingIconSize,
                             color: wishlisted ? AppColors.terracotta : muted,
                           ),
@@ -369,7 +372,11 @@ class JewelryProductCard extends ConsumerWidget {
                     const SizedBox(height: AppSpacing.s8),
                     Row(
                       children: [
-                        Icon(Icons.star, size: 14, color: AppColors.bronze),
+                        Icon(
+                          PhosphorIconsFill.star,
+                          size: 14,
+                          color: AppColors.bronze,
+                        ),
                         const SizedBox(width: 4),
                         Text(
                           jewelryAverageLabel(item.rating!),
@@ -391,20 +398,20 @@ class JewelryProductCard extends ConsumerWidget {
                     children: [
                       _QuickAction(
                         icon: wishlisted
-                            ? Icons.favorite
-                            : Icons.favorite_border,
+                            ? PhosphorIconsFill.heart
+                            : PhosphorIconsLight.heart,
                         label: context.tr(CatalogL10n.wishlist),
                         onTap: () => _toggleWishlist(context, ref),
                       ),
                       const SizedBox(width: AppSpacing.s8),
                       _QuickAction(
-                        icon: Icons.compare_arrows,
+                        icon: PhosphorIconsLight.arrowsLeftRight,
                         label: context.tr(CatalogL10n.compare),
                         onTap: () {},
                       ),
                       const Spacer(),
                       _QuickAction(
-                        icon: Icons.visibility_outlined,
+                        icon: PhosphorIconsLight.eye,
                         label: context.tr(CatalogL10n.view),
                         onTap: onTap,
                       ),
@@ -548,7 +555,9 @@ class JewelryProductListCard extends ConsumerWidget {
                         height: WishlistToggleButton.listingHitSize,
                         child: Center(
                           child: Icon(
-                            wishlisted ? Icons.favorite : Icons.favorite_border,
+                            wishlisted
+                                ? PhosphorIconsFill.heart
+                                : PhosphorIconsLight.heart,
                             size: WishlistToggleButton.listingIconSize,
                             color: wishlisted
                                 ? AppColors.terracotta

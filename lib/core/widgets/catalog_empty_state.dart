@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
@@ -9,7 +10,7 @@ class CatalogEmptyState extends StatelessWidget {
   const CatalogEmptyState({
     required this.title,
     required this.message,
-    this.icon = Icons.inbox_outlined,
+    this.icon = PhosphorIconsLight.tray,
     this.iconSize = 48,
     this.iconColor,
     this.actionLabel,

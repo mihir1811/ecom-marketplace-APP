@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -49,7 +50,7 @@ class _AuctionDetailScreenState extends ConsumerState<AuctionDetailScreen> {
     if (auction == null) {
       return _Shell(
         child: LuxeStateView(
-          icon: Icons.gavel_rounded,
+          icon: PhosphorIconsLight.gavel,
           tone: LuxeTone.error,
           title: 'Auction unavailable',
           message: state.errorMessage ?? 'This auction could not be loaded.',
@@ -204,7 +205,11 @@ class _Record extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.error_outline_rounded, size: 18, color: p.caution),
+                Icon(
+                  PhosphorIconsLight.warningCircle,
+                  size: 18,
+                  color: p.caution,
+                ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

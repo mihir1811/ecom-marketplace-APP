@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 import '../../../../core/l10n/app_localizations.dart';
 
 import '../../../../core/theme/app_colors.dart';
@@ -32,25 +33,25 @@ class ProductDetailSellerPanel extends StatelessWidget {
       (
         label: context.tr(CatalogL10n.seller),
         value: seller.displayName,
-        icon: Icons.storefront_outlined,
+        icon: PhosphorIconsLight.storefront,
       ),
       if (showContact && seller.email != null)
         (
           label: context.tr(CatalogL10n.email),
           value: seller.email!,
-          icon: Icons.email_outlined,
+          icon: PhosphorIconsLight.envelopeSimple,
         ),
       if (showContact && seller.phone != null)
         (
           label: context.tr(CatalogL10n.phone),
           value: seller.phone!,
-          icon: Icons.phone_outlined,
+          icon: PhosphorIconsLight.phone,
         ),
       if (showContact && seller.location != null)
         (
           label: context.tr(CatalogL10n.location),
           value: seller.location!,
-          icon: Icons.location_on_outlined,
+          icon: PhosphorIconsLight.mapPin,
         ),
     ];
 

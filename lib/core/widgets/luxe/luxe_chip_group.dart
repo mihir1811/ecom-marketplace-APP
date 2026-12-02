@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/luxe_tokens.dart';
@@ -95,14 +96,17 @@ class _LuxeChipGroupState extends State<LuxeChipGroup> {
             decoration: InputDecoration(
               isDense: true,
               hintText: widget.searchHint,
-              prefixIcon: const Icon(Icons.search_rounded, size: 18),
+              prefixIcon: const Icon(
+                PhosphorIconsLight.magnifyingGlass,
+                size: 18,
+              ),
               suffixIcon: _query.isEmpty
                   ? null
                   : IconButton(
                       tooltip: MaterialLocalizations.of(
                         context,
                       ).deleteButtonTooltip,
-                      icon: const Icon(Icons.close_rounded, size: 16),
+                      icon: const Icon(PhosphorIconsLight.x, size: 16),
                       onPressed: () => setState(() {
                         _search.clear();
                         _query = '';
@@ -148,8 +152,8 @@ class _LuxeChipGroupState extends State<LuxeChipGroup> {
               style: TextButton.styleFrom(foregroundColor: p.accent),
               icon: Icon(
                 _expanded
-                    ? Icons.expand_less_rounded
-                    : Icons.expand_more_rounded,
+                    ? PhosphorIconsLight.caretUp
+                    : PhosphorIconsLight.caretDown,
                 size: 18,
               ),
               label: Text(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/auth_providers.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -119,7 +120,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                 SettingsGroup(
                   children: [
                     SettingsRow(
-                      icon: Icons.person_outline_rounded,
+                      icon: PhosphorIconsLight.user,
                       title: context.tr(AccountCommerceL10n.myProfile),
                       caption: 'Personal details and account status',
                       onTap: () => context.openRoute(
@@ -130,7 +131,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     SettingsRow(
-                      icon: Icons.support_agent_outlined,
+                      icon: PhosphorIconsLight.headset,
                       title: context.tr(AccountCommerceL10n.helpCenter),
                       caption: 'Answers, tickets and support',
                       onTap: () => context.openRoute(
@@ -142,7 +143,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                     ),
                     if (user != null)
                       SettingsRow(
-                        icon: Icons.block_rounded,
+                        icon: PhosphorIconsLight.prohibit,
                         title: context.tr(SafetyL10n.blockedUsers),
                         caption: context.tr(SafetyL10n.blockedUsersCaption),
                         onTap: () => showBlockedUsersSheet(context),
@@ -168,7 +169,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                 SettingsGroup(
                   children: [
                     SettingsRow(
-                      icon: Icons.diamond_outlined,
+                      icon: PhosphorIconsLight.diamond,
                       title: context.tr(AccountCommerceL10n.aboutGemWorld),
                       caption: 'Our story, promise and marketplace',
                       onTap: () => context.openRoute(
@@ -179,7 +180,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     SettingsRow(
-                      icon: Icons.privacy_tip_outlined,
+                      icon: PhosphorIconsLight.shieldCheck,
                       title: context.tr(AccountCommerceL10n.privacyPolicy),
                       caption: 'How we collect and use your data',
                       onTap: () => context.openRoute(
@@ -190,7 +191,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     SettingsRow(
-                      icon: Icons.description_outlined,
+                      icon: PhosphorIconsLight.fileText,
                       title: context.tr(AccountCommerceL10n.termsConditions),
                       caption: 'Marketplace rules of use',
                       onTap: () => context.openRoute(
@@ -201,7 +202,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
                       ),
                     ),
                     SettingsRow(
-                      icon: Icons.menu_book_outlined,
+                      icon: PhosphorIconsLight.bookOpen,
                       title: context.tr(AccountCommerceL10n.policiesLegal),
                       caption: 'All policies in one place',
                       onTap: () => context.openRoute(
@@ -220,14 +221,14 @@ class BuyerSettingsScreen extends ConsumerWidget {
                 SettingsGroup(
                   children: [
                     SettingsRow(
-                      icon: Icons.logout_rounded,
+                      icon: PhosphorIconsLight.signOut,
                       title: context.tr(AccountCommerceL10n.signOut),
                       caption: user?.email,
                       chevron: false,
                       onTap: () => _signOut(context, ref),
                     ),
                     SettingsRow(
-                      icon: Icons.delete_forever_outlined,
+                      icon: PhosphorIconsLight.trash,
                       title: context.tr(AccountCommerceL10n.deleteAccount),
                       caption: context.tr(
                         AccountCommerceL10n.deleteRecoveryWindow,
@@ -264,7 +265,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
       message: context.tr(AccountCommerceL10n.signOutBody),
       confirmLabel: context.tr(AccountCommerceL10n.signOut),
       cancelLabel: context.tr(CoreL10n.cancel),
-      icon: Icons.logout_rounded,
+      icon: PhosphorIconsLight.signOut,
     );
     if (!confirmed || !context.mounted) return;
     AppHaptics.warning();
@@ -293,7 +294,7 @@ class BuyerSettingsScreen extends ConsumerWidget {
       palette,
       detail,
       tone: AtelierTone.amber,
-      icon: Icons.schedule_rounded,
+      icon: PhosphorIconsLight.clock,
     );
     context.resetTo(AppRouteNames.recoverAccount);
   }

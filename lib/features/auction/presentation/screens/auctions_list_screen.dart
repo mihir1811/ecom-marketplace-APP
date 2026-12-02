@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_scope.dart';
@@ -193,7 +194,7 @@ class _AuctionsListScreenState extends ConsumerState<AuctionsListScreen>
                 AuctionCard(auction: a, grid: mode == LuxeViewMode.grid),
             loadingMoreLabel: context.tr(DiamondFlowL10n.loadingMore),
             emptyView: LuxeStateView(
-              icon: Icons.gavel_rounded,
+              icon: PhosphorIconsLight.gavel,
               title: 'No auctions',
               message: 'Nothing matches this filter yet.',
               actionLabel: _productType != null || _outcome != 'all'
@@ -205,7 +206,7 @@ class _AuctionsListScreenState extends ConsumerState<AuctionsListScreen>
               }),
             ),
             errorView: (message) => LuxeStateView(
-              icon: Icons.cloud_off_rounded,
+              icon: PhosphorIconsLight.cloudSlash,
               tone: LuxeTone.error,
               title: 'Auctions unavailable',
               message: message,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/router/route_names.dart';
@@ -29,7 +30,7 @@ class JewelryBagBanner extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
             child: Row(
               children: [
-                Icon(Icons.shopping_bag_outlined, color: p.accent, size: 20),
+                Icon(PhosphorIconsLight.handbag, color: p.accent, size: 20),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(
@@ -37,7 +38,7 @@ class JewelryBagBanner extends ConsumerWidget {
                     style: LuxeType.label(p.ink, size: 13.5),
                   ),
                 ),
-                Icon(Icons.chevron_right_rounded, color: p.inkMuted),
+                Icon(PhosphorIconsLight.caretRight, color: p.inkMuted),
               ],
             ),
           ),

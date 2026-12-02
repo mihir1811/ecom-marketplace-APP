@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -39,7 +40,7 @@ class CatalogSaveButton extends ConsumerWidget {
         duration: LuxeMotion.fast,
         transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
         child: Icon(
-          saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+          saved ? PhosphorIconsFill.heart : PhosphorIconsLight.heart,
           key: ValueKey(saved),
           size: 17,
           color: saved
@@ -79,7 +80,9 @@ class CatalogCompareButton extends ConsumerWidget {
         if (ref.read(isInComparisonProvider(item.id))) onAdded?.call();
       },
       child: Icon(
-        inCompare ? Icons.check_rounded : Icons.compare_arrows_rounded,
+        inCompare
+            ? PhosphorIconsLight.check
+            : PhosphorIconsLight.arrowsLeftRight,
         size: 17,
         color: inCompare
             ? p.canvas

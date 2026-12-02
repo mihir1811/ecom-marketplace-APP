@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/l10n/app_localizations.dart';
 import 'auth_tokens.dart';
@@ -15,7 +16,7 @@ class AuthPrimaryButton extends StatefulWidget {
     required this.label,
     required this.onPressed,
     this.loading = false,
-    this.icon = Icons.arrow_forward_rounded,
+    this.icon = PhosphorIconsLight.arrowRight,
   });
 
   final String label;

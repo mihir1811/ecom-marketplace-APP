@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../seller/presentation/atelier/atelier_components.dart';
 import '../../../seller/presentation/atelier/atelier_feedback.dart';
@@ -31,7 +32,11 @@ class RewardsUnlockCard extends StatelessWidget {
                   shape: BoxShape.circle,
                   color: p.goldSoft,
                 ),
-                child: Icon(Icons.lock_open_rounded, size: 18, color: p.gold),
+                child: Icon(
+                  PhosphorIconsLight.lockSimpleOpen,
+                  size: 18,
+                  color: p.gold,
+                ),
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -84,7 +89,7 @@ class RewardsPausedNotice extends StatelessWidget {
   Widget build(BuildContext context) {
     return AtelierNotice(
       tone: AtelierTone.amber,
-      icon: Icons.pause_circle_outline_rounded,
+      icon: PhosphorIconsLight.pauseCircle,
       text: balance > 0
           ? 'Rewards paused. Your ${rewardPointsLabel(balance)} are safe.'
           : 'Rewards paused. New orders don\'t earn for now.',

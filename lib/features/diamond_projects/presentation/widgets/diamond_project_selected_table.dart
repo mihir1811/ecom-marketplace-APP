@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -93,7 +94,7 @@ class DiamondProjectSelectedTable extends StatelessWidget {
                   width: _removeWidth,
                   height: _rowHeight,
                   child: Icon(
-                    Icons.close,
+                    PhosphorIconsLight.x,
                     size: 14,
                     color: p.inkMuted.withValues(alpha: 0),
                   ),
@@ -135,7 +136,7 @@ class DiamondProjectSelectedTable extends StatelessWidget {
                             onRemove(item.diamondId);
                           },
                           icon: Icon(
-                            Icons.remove_circle_outline_rounded,
+                            PhosphorIconsLight.minusCircle,
                             size: 18,
                             color: p.caution,
                           ),

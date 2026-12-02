@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../seller/domain/models/seller_review.dart';
 import '../../../../seller/presentation/atelier/atelier_motion.dart';
@@ -65,11 +66,11 @@ class ReviewStars extends StatelessWidget {
       height: size,
       child: Stack(
         children: [
-          Icon(Icons.star_rounded, size: size, color: track),
+          Icon(PhosphorIconsFill.star, size: size, color: track),
           if (fill > 0)
             ClipRect(
               clipper: _FractionClipper(fill),
-              child: Icon(Icons.star_rounded, size: size, color: gold),
+              child: Icon(PhosphorIconsFill.star, size: size, color: gold),
             ),
         ],
       ),
@@ -301,7 +302,7 @@ class _DistributionBar extends StatelessWidget {
                     style: AtelierType.figure(p.inkSoft, size: 12),
                   ),
                 ),
-                Icon(Icons.star_rounded, size: 12, color: p.gold),
+                Icon(PhosphorIconsFill.star, size: 12, color: p.gold),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Container(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -164,7 +165,9 @@ class _SellerProductsScreenState extends ConsumerState<SellerProductsScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         children: [
           AtelierEmptyState(
-            icon: searching ? Icons.search_off_rounded : Icons.diamond_outlined,
+            icon: searching
+                ? PhosphorIconsLight.magnifyingGlass
+                : PhosphorIconsLight.diamond,
             title: context.tr(RemainingL10n.noProducts),
             message: searching
                 ? 'Nothing matches “${state.searchQuery}”. Try a stock number, '
@@ -300,7 +303,7 @@ class _SellerProductsScreenState extends ConsumerState<SellerProductsScreen> {
                       curve: AtelierMotion.emphasized,
                       child: isTable
                           ? AtelierIconButton(
-                              icon: Icons.view_column_outlined,
+                              icon: PhosphorIconsLight.columns,
                               tooltip: context.tr(RemainingL10n.columns),
                               onPressed: _openColumnPicker,
                             )
@@ -308,7 +311,7 @@ class _SellerProductsScreenState extends ConsumerState<SellerProductsScreen> {
                     ),
                     // Export only; refresh is pull-to-refresh on the list.
                     AtelierIconButton(
-                      icon: Icons.file_download_outlined,
+                      icon: PhosphorIconsLight.downloadSimple,
                       tooltip: context.tr(RemainingL10n.export),
                       onPressed: _export,
                     ),
@@ -539,12 +542,12 @@ class _ViewToggle extends StatelessWidget {
         children: [
           option(
             SellerProductsViewMode.grid,
-            Icons.table_rows_outlined,
+            PhosphorIconsLight.rows,
             context.tr(RemainingL10n.grid),
           ),
           option(
             SellerProductsViewMode.cards,
-            Icons.grid_view_rounded,
+            PhosphorIconsLight.squaresFour,
             context.tr(RemainingL10n.cards),
           ),
         ],
@@ -576,7 +579,7 @@ class _SelectionBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.check_circle_rounded, size: 18, color: p.gold),
+          Icon(PhosphorIconsFill.checkCircle, size: 18, color: p.gold),
           const SizedBox(width: 8),
           Expanded(
             child: Text(
@@ -720,7 +723,11 @@ class _PaginationBar extends StatelessWidget {
                       style: AtelierType.figure(p.inkSoft, size: 12),
                     ),
                     const SizedBox(width: 4),
-                    Icon(Icons.expand_more_rounded, size: 16, color: p.muted),
+                    Icon(
+                      PhosphorIconsLight.caretDown,
+                      size: 16,
+                      color: p.muted,
+                    ),
                   ],
                 ),
               ),
@@ -736,7 +743,7 @@ class _PaginationBar extends StatelessWidget {
             ),
             const SizedBox(width: 5),
             AtelierIconButton(
-              icon: Icons.chevron_left_rounded,
+              icon: PhosphorIconsLight.caretLeft,
               tooltip: 'Previous page',
               size: 36,
               filled: true,
@@ -744,7 +751,7 @@ class _PaginationBar extends StatelessWidget {
             ),
             const SizedBox(width: 5),
             AtelierIconButton(
-              icon: Icons.chevron_right_rounded,
+              icon: PhosphorIconsLight.caretRight,
               tooltip: 'Next page',
               size: 36,
               filled: true,

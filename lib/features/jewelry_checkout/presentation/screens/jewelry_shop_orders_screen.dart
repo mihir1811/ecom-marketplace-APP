@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -45,7 +46,7 @@ class JewelryShopOrdersScreen extends ConsumerWidget {
         title: context.tr(JewelryMarketL10n.shopOrdersTitle),
         actions: [
           LuxeIconButton(
-            icon: Icons.reviews_outlined,
+            icon: PhosphorIconsLight.chatCircleText,
             tooltip: context.tr(JewelryReviewL10n.title),
             badge: ref
                 .watch(jewelrySellerReviewStatsProvider)
@@ -69,7 +70,7 @@ class JewelryShopOrdersScreen extends ConsumerWidget {
         ),
         // Not a jewellery shop (or not verified): the API says why.
         error: (e, _) => LuxeStateView(
-          icon: Icons.storefront_outlined,
+          icon: PhosphorIconsLight.storefront,
           tone: LuxeTone.error,
           title: context.tr(JewelryMarketL10n.shopOrdersUnavailable),
           message: e is Failure ? e.message : '$e',
@@ -87,7 +88,7 @@ class JewelryShopOrdersScreen extends ConsumerWidget {
           final askedForOne = wanted != null && wanted.isNotEmpty;
           if (items.isEmpty && !askedForOne) {
             return LuxeStateView(
-              icon: Icons.receipt_long_outlined,
+              icon: PhosphorIconsLight.receipt,
               title: context.tr(JewelryMarketL10n.shopOrdersEmpty),
               message: context.tr(JewelryMarketL10n.shopOrdersEmptyBody),
             );
@@ -159,7 +160,7 @@ class _OtherShopNotice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline_rounded, color: p.caution, size: 20),
+          Icon(PhosphorIconsLight.info, color: p.caution, size: 20),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -275,8 +276,8 @@ class _ShopOrderCardState extends State<_ShopOrderCard> {
                   const SizedBox(width: 4),
                   Icon(
                     _expanded
-                        ? Icons.expand_less_rounded
-                        : Icons.expand_more_rounded,
+                        ? PhosphorIconsLight.caretUp
+                        : PhosphorIconsLight.caretDown,
                     color: p.inkMuted,
                   ),
                 ],
@@ -330,7 +331,7 @@ class _Details extends StatelessWidget {
           if (a != null) ...[
             const SizedBox(height: 10),
             _Block(
-              icon: Icons.local_shipping_outlined,
+              icon: PhosphorIconsLight.truck,
               title: context.tr(JewelryMarketL10n.deliverTo),
               lines: [
                 [a.fullName, a.phone].where((t) => t.isNotEmpty).join(' · '),
@@ -341,7 +342,7 @@ class _Details extends StatelessWidget {
           if (note.isNotEmpty) ...[
             const SizedBox(height: 8),
             _Block(
-              icon: Icons.sticky_note_2_outlined,
+              icon: PhosphorIconsLight.note,
               title: context.tr(JewelryMarketL10n.orderNote),
               lines: [note],
             ),
@@ -352,7 +353,7 @@ class _Details extends StatelessWidget {
                   (s.trackingNumber?.isNotEmpty ?? false))) ...[
             const SizedBox(height: 8),
             _Block(
-              icon: Icons.inventory_2_outlined,
+              icon: PhosphorIconsLight.package,
               title: jewelryStepLabel(context, s.status),
               lines: [
                 [
@@ -517,7 +518,7 @@ class _Thumb extends StatelessWidget {
         child: url == null || url!.isEmpty
             ? ColoredBox(
                 color: p.surfaceRaised,
-                child: Icon(Icons.diamond_outlined, color: p.accent),
+                child: Icon(PhosphorIconsLight.diamond, color: p.accent),
               )
             : AppNetworkImage(url: url!, memCacheWidth: (size * 3).round()),
       ),

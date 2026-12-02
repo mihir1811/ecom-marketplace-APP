@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/account_access.dart';
 import '../../../../core/auth/auth_providers.dart';
@@ -103,7 +104,7 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
       );
     } else if (lapsed) {
       content = note(
-        Icons.event_busy_outlined,
+        PhosphorIconsLight.calendarX,
         'This win was declined or not paid within 24 hours.',
       );
     } else if (won) {
@@ -114,7 +115,9 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
       );
     } else if (!auction.isLive) {
       content = note(
-        auction.isUpcoming ? Icons.schedule_rounded : Icons.lock_clock_outlined,
+        auction.isUpcoming
+            ? PhosphorIconsLight.clock
+            : PhosphorIconsLight.lockSimple,
         auction.isUpcoming
             ? 'Bidding opens when the auction starts.'
             : 'This auction is closed.',
@@ -122,7 +125,7 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
     } else if (!auth.signedIn) {
       content = LuxeButton(
         label: 'Sign in to bid',
-        icon: Icons.login_rounded,
+        icon: PhosphorIconsLight.signIn,
         expand: true,
         onPressed: () => context.push(AppRouteNames.login),
       );
@@ -173,7 +176,7 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
               const SizedBox(width: 8),
               LuxeButton(
                 label: 'Place bid',
-                icon: Icons.gavel_rounded,
+                icon: PhosphorIconsLight.gavel,
                 loading: submitting,
                 onPressed: submitting ? null : _bid,
               ),
@@ -185,7 +188,7 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
               child: TextButton.icon(
                 onPressed: submitting ? null : () => _cancel(ownBidId),
                 style: TextButton.styleFrom(foregroundColor: p.caution),
-                icon: const Icon(Icons.undo_rounded, size: 16),
+                icon: const Icon(PhosphorIconsLight.arrowUUpLeft, size: 16),
                 label: Text(
                   'Cancel my bid',
                   style: LuxeType.label(p.caution, size: 12.5),
@@ -225,20 +228,20 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
     final p = LuxePalette.of(context);
     switch (auction.winPayment) {
       case AuctionWinPayment.paid:
-        return note(Icons.verified_outlined, 'Payment complete');
+        return note(PhosphorIconsLight.sealCheck, 'Payment complete');
       case AuctionWinPayment.withGemworld:
         return note(
-          Icons.support_agent_outlined,
+          PhosphorIconsLight.headset,
           'GemWorld is arranging the payment for this win with you.',
         );
       case AuctionWinPayment.expired:
         return note(
-          Icons.timer_off_outlined,
+          PhosphorIconsLight.timer,
           'Your 24 hours to pay have ended.',
         );
       case AuctionWinPayment.none:
         return note(
-          Icons.emoji_events_outlined,
+          PhosphorIconsLight.trophy,
           'You won this auction. Waiting for the seller to confirm.',
         );
       case AuctionWinPayment.due:
@@ -291,7 +294,7 @@ class _AuctionActionBarState extends ConsumerState<AuctionActionBar> {
             Expanded(
               child: LuxeButton(
                 label: 'Go to checkout',
-                icon: Icons.shopping_bag_outlined,
+                icon: PhosphorIconsLight.handbag,
                 expand: true,
                 loading: submitting,
                 onPressed: submitting ? null : _checkout,

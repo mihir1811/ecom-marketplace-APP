@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -313,7 +314,7 @@ class _Scope extends ConsumerWidget {
                     shape: BoxShape.circle,
                     color: p.accent.withValues(alpha: 0.14),
                   ),
-                  child: Icon(Icons.close_rounded, size: 11, color: ink),
+                  child: Icon(PhosphorIconsLight.x, size: 11, color: ink),
                 ),
               ),
             ),
@@ -357,7 +358,11 @@ class _SelectAll extends StatelessWidget {
                           color: p.accent,
                         ),
                       )
-                    : Icon(Icons.done_all_rounded, size: 13, color: p.accent),
+                    : Icon(
+                        PhosphorIconsLight.checks,
+                        size: 13,
+                        color: p.accent,
+                      ),
               ),
               const SizedBox(width: 4),
               Text(
@@ -459,7 +464,7 @@ class _DiamondAnalyticsLinkState extends ConsumerState<DiamondAnalyticsLink>
                             ),
                           )
                         : Icon(
-                            Icons.arrow_outward_rounded,
+                            PhosphorIconsLight.arrowUpRight,
                             size: 16,
                             color: p.accent,
                           ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/catalog/catalog_purchase_policy.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -154,9 +155,10 @@ Color _metalTint(BullionMetal metal) {
 
 IconData _metalIcon(BullionMetal metal) {
   return switch (metal) {
-    BullionMetal.gold || BullionMetal.silver => Icons.view_in_ar_outlined,
-    BullionMetal.platinum || BullionMetal.palladium => Icons.hexagon_outlined,
-    BullionMetal.copper => Icons.hardware_outlined,
+    BullionMetal.gold || BullionMetal.silver => PhosphorIconsLight.cube,
+    BullionMetal.platinum ||
+    BullionMetal.palladium => PhosphorIconsLight.hexagon,
+    BullionMetal.copper => PhosphorIconsLight.hammer,
   };
 }
 

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -134,7 +135,11 @@ class _WatchFilterSwatchPill extends StatelessWidget {
             if (selected)
               Padding(
                 padding: const EdgeInsets.only(top: 2),
-                child: Icon(Icons.check, size: 14, color: AppColors.bronze),
+                child: Icon(
+                  PhosphorIconsLight.check,
+                  size: 14,
+                  color: AppColors.bronze,
+                ),
               ),
           ],
         ),

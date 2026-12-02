@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../payment/domain/models/payment_models.dart';
 import '../../../../refunds/application/refund_providers.dart';
@@ -158,7 +159,7 @@ class _StepRow extends StatelessWidget {
       OrderStepState.done => (
         p.gold,
         p.gold,
-        Icon(Icons.check_rounded, size: 13, color: p.onGold),
+        Icon(PhosphorIconsLight.check, size: 13, color: p.onGold),
       ),
       OrderStepState.current => (
         p.goldSoft,
@@ -168,7 +169,7 @@ class _StepRow extends StatelessWidget {
       OrderStepState.failed => (
         p.ruby.withValues(alpha: 0.12),
         p.ruby,
-        Icon(Icons.close_rounded, size: 13, color: p.ruby),
+        Icon(PhosphorIconsLight.x, size: 13, color: p.ruby),
       ),
       OrderStepState.upcoming => (p.sunken, p.hairline, null),
     };

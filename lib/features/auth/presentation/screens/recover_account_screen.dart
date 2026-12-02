@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/account_deletion_errors.dart';
 import '../../../../core/auth/auth_providers.dart';
@@ -150,7 +151,7 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
             AuthReveal(
               index: 4,
               child: AuthNotice(
-                icon: Icons.hourglass_bottom_rounded,
+                icon: PhosphorIconsLight.hourglassSimpleLow,
                 title: context.tr(AuthL10n.recoverWindow),
                 body: context.tr(AuthL10n.recoverWindowBody),
               ),
@@ -165,12 +166,12 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
                   AuthSegment(
                     value: true,
                     label: context.tr(AuthL10n.useToken),
-                    icon: Icons.vpn_key_outlined,
+                    icon: PhosphorIconsLight.key,
                   ),
                   AuthSegment(
                     value: false,
                     label: context.tr(AuthL10n.useCredentials),
-                    icon: Icons.alternate_email_rounded,
+                    icon: PhosphorIconsLight.at,
                   ),
                 ],
                 onChanged: (next) {
@@ -201,14 +202,14 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
                                 label: context.tr(
                                   AccountCommerceL10n.recoveryToken,
                                 ),
-                                icon: Icons.vpn_key_outlined,
+                                icon: PhosphorIconsLight.key,
                                 textInputAction: TextInputAction.done,
                                 enabled: !loading,
                                 onSubmitted: (_) => _submit(),
                                 suffix: IconButton(
                                   tooltip: context.tr(AuthL10n.paste),
                                   icon: const Icon(
-                                    Icons.content_paste_rounded,
+                                    PhosphorIconsLight.clipboard,
                                     size: 19,
                                   ),
                                   onPressed: loading ? null : _pasteToken,
@@ -231,7 +232,7 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
                                     label: context.tr(
                                       AccountCommerceL10n.email,
                                     ),
-                                    icon: Icons.mail_outline_rounded,
+                                    icon: PhosphorIconsLight.envelopeSimple,
                                     keyboardType: TextInputType.emailAddress,
                                     autofillHints: const [AutofillHints.email],
                                     enabled: !loading,
@@ -284,7 +285,7 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
                     ))
                       AuthSecondaryButton(
                         label: context.tr(AuthL10n.createAccount),
-                        icon: Icons.person_add_alt_outlined,
+                        icon: PhosphorIconsLight.userPlus,
                         onPressed: loading
                             ? null
                             : () => context.go(AppRouteNames.register),
@@ -304,7 +305,7 @@ class _RecoverAccountScreenState extends ConsumerState<RecoverAccountScreen> {
               index: 7,
               child: Center(
                 child: AuthTextLink(
-                  icon: Icons.arrow_back_rounded,
+                  icon: PhosphorIconsLight.arrowLeft,
                   label: context.tr(AccountCommerceL10n.backToLogin),
                   onPressed: loading
                       ? null

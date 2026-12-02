@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../l10n/app_localizations.dart';
@@ -137,7 +138,7 @@ class LuxeListingToolbar extends StatelessWidget {
       child: Row(
         children: [
           LuxeToolbarPill(
-            icon: Icons.tune_rounded,
+            icon: PhosphorIconsLight.slidersHorizontal,
             label: filtersLabel,
             badge: activeFilters,
             onTap: onFilters,
@@ -147,7 +148,7 @@ class LuxeListingToolbar extends StatelessWidget {
             child: Align(
               alignment: Alignment.centerLeft,
               child: LuxeToolbarPill(
-                icon: Icons.swap_vert_rounded,
+                icon: PhosphorIconsLight.arrowsDownUp,
                 label: context.tr(DiamondFlowL10n.sort),
                 onTap: onSort,
               ),
@@ -224,7 +225,9 @@ class LuxeViewFlip extends StatelessWidget {
                   child: FadeTransition(opacity: a, child: c),
                 ),
                 child: Icon(
-                  grid ? Icons.grid_view_rounded : Icons.view_agenda_outlined,
+                  grid
+                      ? PhosphorIconsLight.squaresFour
+                      : PhosphorIconsLight.rows,
                   key: ValueKey(grid),
                   size: 17,
                   color: p.canvas,
@@ -265,8 +268,8 @@ class LuxeViewToggle extends StatelessWidget {
         onChanged: onChanged,
         labelOf: (m) => m == LuxeViewMode.grid ? gridLabel : listLabel,
         iconOf: (m) => m == LuxeViewMode.grid
-            ? Icons.grid_view_rounded
-            : Icons.view_agenda_outlined,
+            ? PhosphorIconsLight.squaresFour
+            : PhosphorIconsLight.rows,
       ),
     );
   }
@@ -424,7 +427,7 @@ class LuxeBackToTop extends StatelessWidget {
             child: IgnorePointer(
               ignoring: !show,
               child: LuxeIconButton(
-                icon: Icons.arrow_upward_rounded,
+                icon: PhosphorIconsLight.arrowUp,
                 tooltip: tooltip,
                 onPressed: onTap,
                 size: 48,
@@ -619,7 +622,7 @@ Future<T?> showLuxeChoiceSheet<T>(
                           duration: LuxeMotion.fast,
                           curve: Curves.easeOutBack,
                           child: Icon(
-                            Icons.check_rounded,
+                            PhosphorIconsLight.check,
                             size: 18,
                             color: p.accent,
                           ),
@@ -921,11 +924,15 @@ class _LuxeSearchFieldState extends State<LuxeSearchField> {
       style: LuxeType.body(p.ink, size: 14.5),
       decoration: InputDecoration(
         hintText: widget.hintText,
-        prefixIcon: Icon(Icons.search_rounded, size: 20, color: p.inkMuted),
+        prefixIcon: Icon(
+          PhosphorIconsLight.magnifyingGlass,
+          size: 20,
+          color: p.inkMuted,
+        ),
         suffixIcon: hasText
             ? IconButton(
                 tooltip: MaterialLocalizations.of(context).deleteButtonTooltip,
-                icon: Icon(Icons.close_rounded, size: 18, color: p.inkMuted),
+                icon: Icon(PhosphorIconsLight.x, size: 18, color: p.inkMuted),
                 onPressed: () {
                   AppHaptics.selection();
                   widget.controller.clear();

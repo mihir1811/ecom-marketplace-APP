@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/auth/account_deletion_errors.dart';
 import '../../../../core/auth/auth_providers.dart';
@@ -109,7 +110,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         AuthTextField(
                           controller: _usernameController,
                           label: context.tr(AuthL10n.usernameOrEmail),
-                          icon: Icons.person_outline_rounded,
+                          icon: PhosphorIconsLight.user,
                           keyboardType: TextInputType.emailAddress,
                           autofillHints: const [
                             AutofillHints.username,
@@ -178,7 +179,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             label: context.tr(
                               AccountCommerceL10n.recoverDeletedAccount,
                             ),
-                            icon: Icons.history_rounded,
+                            icon: PhosphorIconsLight.clockCounterClockwise,
                             onPressed: loading
                                 ? null
                                 : () => context.push(
@@ -208,7 +209,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   index: 6,
                   child: AuthSecondaryButton(
                     label: context.tr(AuthL10n.createAccount),
-                    icon: Icons.person_add_alt_outlined,
+                    icon: PhosphorIconsLight.userPlus,
                     onPressed: loading
                         ? null
                         : () => context.switchAuthRoute(AppRouteNames.register),
@@ -219,7 +220,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   index: 7,
                   child: Center(
                     child: AuthTextLink(
-                      icon: Icons.history_rounded,
+                      icon: PhosphorIconsLight.clockCounterClockwise,
                       label: context.tr(
                         AccountCommerceL10n.recoverDeletedAccount,
                       ),

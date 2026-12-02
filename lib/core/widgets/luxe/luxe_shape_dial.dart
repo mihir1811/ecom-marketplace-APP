@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../haptics/app_haptics.dart';
 import '../../theme/luxe_tokens.dart';
@@ -196,7 +197,7 @@ class _ShapeItem extends StatelessWidget {
     final fallback = Center(
       child:
           iconBuilder?.call(shape.value, p.inkMuted, 56) ??
-          Icon(Icons.diamond_outlined, color: p.inkMuted, size: 48),
+          Icon(PhosphorIconsLight.diamond, color: p.inkMuted, size: 48),
     );
     return Semantics(
       button: true,
@@ -232,7 +233,11 @@ class _ShapeItem extends StatelessWidget {
                       shape: BoxShape.circle,
                       color: p.ink,
                     ),
-                    child: Icon(Icons.check_rounded, size: 13, color: p.canvas),
+                    child: Icon(
+                      PhosphorIconsLight.check,
+                      size: 13,
+                      color: p.canvas,
+                    ),
                   ),
                 ),
               ),
@@ -392,7 +397,7 @@ class _LuxeShapeDialPickerState extends State<LuxeShapeDialPicker> {
             iconBuilder:
                 widget.iconBuilder ??
                 (_, color, size) =>
-                    Icon(Icons.diamond_outlined, color: color, size: size),
+                    Icon(PhosphorIconsLight.diamond, color: color, size: size),
           ),
         ),
         const SizedBox(height: 5),
@@ -407,7 +412,7 @@ class _LuxeShapeDialPickerState extends State<LuxeShapeDialPicker> {
             icon: AnimatedRotation(
               turns: _showAll ? 0.5 : 0,
               duration: LuxeMotion.medium,
-              child: const Icon(Icons.expand_more_rounded, size: 18),
+              child: const Icon(PhosphorIconsLight.caretDown, size: 18),
             ),
             label: Text(
               _showAll ? collapse : expand,

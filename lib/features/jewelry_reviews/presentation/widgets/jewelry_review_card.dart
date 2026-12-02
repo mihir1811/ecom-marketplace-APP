@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/theme/luxe_tokens.dart';
@@ -49,7 +50,7 @@ class JewelryReviewReplyBlock extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.storefront_outlined, size: 14, color: p.accent),
+              Icon(PhosphorIconsLight.storefront, size: 14, color: p.accent),
               const SizedBox(width: 5),
               Expanded(
                 child: Text(
@@ -88,7 +89,7 @@ class JewelryReviewHiddenNotice extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.visibility_off_outlined, size: 16, color: p.caution),
+          Icon(PhosphorIconsLight.eyeSlash, size: 16, color: p.caution),
           const SizedBox(width: 6),
           Expanded(
             child: Text(text, style: LuxeType.body(p.caution, size: 12.5)),
@@ -149,7 +150,7 @@ class JewelryReviewCard extends ConsumerWidget {
                 tooltip: context.tr(SafetyL10n.reportReview),
                 visualDensity: VisualDensity.compact,
                 iconSize: 18,
-                icon: Icon(Icons.flag_outlined, color: p.inkFaint),
+                icon: Icon(PhosphorIconsLight.flag, color: p.inkFaint),
                 onPressed: () => showReportSheet(
                   context: context,
                   ref: ref,
@@ -181,7 +182,7 @@ class JewelryReviewCard extends ConsumerWidget {
           const SizedBox(height: 3),
           Row(
             children: [
-              Icon(Icons.verified_outlined, size: 13, color: p.positive),
+              Icon(PhosphorIconsLight.sealCheck, size: 13, color: p.positive),
               const SizedBox(width: 4),
               Text(
                 context.tr(JewelryReviewL10n.received),
@@ -241,7 +242,7 @@ class _PieceRow extends ConsumerWidget {
             child: piece.imageUrl == null
                 ? ColoredBox(
                     color: p.surfaceRaised,
-                    child: Icon(Icons.diamond_outlined, color: p.accent),
+                    child: Icon(PhosphorIconsLight.diamond, color: p.accent),
                   )
                 : AppNetworkImage(url: piece.imageUrl!, memCacheWidth: 120),
           ),
@@ -271,7 +272,7 @@ class _PieceRow extends ConsumerWidget {
           ),
         ),
         if (slug != null)
-          Icon(Icons.chevron_right_rounded, size: 18, color: p.inkFaint),
+          Icon(PhosphorIconsLight.caretRight, size: 18, color: p.inkFaint),
       ],
     );
     if (slug == null) return row;

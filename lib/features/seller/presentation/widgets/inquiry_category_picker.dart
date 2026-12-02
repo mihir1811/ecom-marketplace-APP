@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../domain/models/seller_inquiry.dart';
 import '../atelier/atelier_motion.dart';
@@ -55,11 +56,11 @@ class _CategoryTile extends StatelessWidget {
   final VoidCallback onTap;
 
   IconData get _icon => switch (category) {
-    InquiryCategory.diamond => Icons.diamond_outlined,
-    InquiryCategory.gemstone => Icons.auto_awesome_outlined,
-    InquiryCategory.bullion => Icons.toll_outlined,
-    InquiryCategory.watch => Icons.watch_outlined,
-    InquiryCategory.jewelry => Icons.workspace_premium_outlined,
+    InquiryCategory.diamond => PhosphorIconsLight.diamond,
+    InquiryCategory.gemstone => PhosphorIconsLight.hexagon,
+    InquiryCategory.bullion => PhosphorIconsLight.coins,
+    InquiryCategory.watch => PhosphorIconsLight.watch,
+    InquiryCategory.jewelry => PhosphorIconsLight.medal,
   };
 
   @override
@@ -138,7 +139,11 @@ class _CategoryTile extends StatelessWidget {
                       shape: BoxShape.circle,
                       gradient: p.goldGradient,
                     ),
-                    child: Icon(Icons.check_rounded, size: 12, color: p.onGold),
+                    child: Icon(
+                      PhosphorIconsLight.check,
+                      size: 12,
+                      color: p.onGold,
+                    ),
                   ),
                 ),
               ),

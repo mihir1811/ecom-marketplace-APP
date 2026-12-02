@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/theme/luxe_tokens.dart';
 import '../../../buyer/presentation/maison/maison_kit.dart';
@@ -27,20 +28,20 @@ class RewardsBalanceCard extends StatelessWidget {
         ? _StatusPill(
             label: 'Paused',
             color: p.amber,
-            icon: Icons.pause_circle_outline_rounded,
+            icon: PhosphorIconsLight.pauseCircle,
           )
         : rewards.canSpend
         ? _StatusPill(
             label: 'Ready to use',
             color: p.emerald,
-            icon: Icons.check_circle_outline_rounded,
+            icon: PhosphorIconsLight.checkCircle,
           )
         : rewards.balance <= 0
         ? null
         : _StatusPill(
             label: '${rewardPointsLabel(rewards.pointsToUnlock)} to unlock',
             color: p.gold,
-            icon: Icons.lock_outline_rounded,
+            icon: PhosphorIconsLight.lockSimple,
           );
 
     return Container(
@@ -152,7 +153,7 @@ class _ClubLine extends StatelessWidget {
         Row(
           children: [
             Icon(
-              Icons.workspace_premium_outlined,
+              PhosphorIconsLight.medal,
               size: 15,
               color: current == null ? soft : accent,
             ),

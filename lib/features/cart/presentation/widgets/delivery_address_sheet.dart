@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/l10n/app_localizations.dart';
 import '../../../../core/widgets/luxe/luxe_button.dart';
@@ -109,7 +110,7 @@ class _DeliveryAddressSheetState extends State<_DeliveryAddressSheet> {
             _name,
             context.tr(AccountCommerceL10n.fullNameField),
             required: true,
-            icon: Icons.person_outline_rounded,
+            icon: PhosphorIconsLight.user,
           ),
           _field(
             _phone,
@@ -117,13 +118,13 @@ class _DeliveryAddressSheetState extends State<_DeliveryAddressSheet> {
             required: true,
             keyboard: TextInputType.phone,
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            icon: Icons.call_outlined,
+            icon: PhosphorIconsLight.phone,
           ),
           _field(
             _line1,
             context.tr(AccountCommerceL10n.addressLine1),
             required: true,
-            icon: Icons.home_outlined,
+            icon: PhosphorIconsLight.house,
           ),
           _field(_line2, context.tr(AccountCommerceL10n.addressLine2)),
           pair(
@@ -149,14 +150,14 @@ class _DeliveryAddressSheetState extends State<_DeliveryAddressSheet> {
           _field(
             _label,
             context.tr(AccountCommerceL10n.addressLabel),
-            icon: Icons.bookmark_border_rounded,
+            icon: PhosphorIconsLight.bookmarkSimple,
           ),
           const SizedBox(height: 6),
           LuxeButton(
             label: widget.initial?.id != null
                 ? context.tr(AccountCommerceL10n.updateAddress)
                 : context.tr(AccountCommerceL10n.saveAddress),
-            icon: Icons.check_rounded,
+            icon: PhosphorIconsLight.check,
             expand: true,
             onPressed: _save,
           ),

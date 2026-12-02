@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/widgets/navigation/top_bar/top_bar_create_action.dart';
 import '../../../../core/error/failure.dart';
@@ -149,7 +150,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
                   ? (standingAsync.error! as Failure).message
                   : 'Could not load auction outcomes.',
               tone: AtelierTone.ruby,
-              icon: Icons.error_outline_rounded,
+              icon: PhosphorIconsLight.warningCircle,
               actionLabel: context.tr(RemainingL10n.retry),
               onAction: () => ref.invalidate(sellerAuctionStandingProvider),
             ),
@@ -163,7 +164,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
                     : '${standing.needsDecision} finished auctions are waiting '
                           'for your decision.',
                 tone: AtelierTone.amber,
-                icon: Icons.gavel_rounded,
+                icon: PhosphorIconsLight.gavel,
                 actionLabel: 'Review',
                 onAction: () => _setStatus(_decisionTab),
               ),
@@ -182,32 +183,32 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
                 AtelierSegment(
                   value: 'active',
                   label: 'Live',
-                  icon: Icons.sensors_rounded,
+                  icon: PhosphorIconsLight.broadcast,
                   count: standing?.active,
                 ),
                 AtelierSegment(
                   value: 'upcoming',
                   label: 'Upcoming',
-                  icon: Icons.schedule_rounded,
+                  icon: PhosphorIconsLight.clock,
                   count: standing?.upcoming,
                 ),
                 AtelierSegment(
                   value: 'ended',
                   label: 'Ended',
-                  icon: Icons.flag_outlined,
+                  icon: PhosphorIconsLight.flag,
                   count: standing?.ended,
                 ),
                 AtelierSegment(
                   value: _soldTab,
                   label: 'Sold',
-                  icon: Icons.sell_outlined,
+                  icon: PhosphorIconsLight.tag,
                   count: standing?.sold,
                 ),
                 if ((standing?.needsDecision ?? 0) > 0 || _deciding)
                   AtelierSegment(
                     value: _decisionTab,
                     label: 'Needs decision',
-                    icon: Icons.gavel_rounded,
+                    icon: PhosphorIconsLight.gavel,
                     count: standing?.needsDecision,
                   ),
               ],
@@ -252,7 +253,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
     }
     if (feed.items.isEmpty) {
       return AtelierEmptyState(
-        icon: Icons.gavel_outlined,
+        icon: PhosphorIconsLight.gavel,
         title: _status == null ? 'No auctions yet' : 'Nothing here',
         message: context.tr(RemainingL10n.noAuctionsFilter),
         actionLabel: 'Create auction',
@@ -276,7 +277,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
           AtelierNotice(
             text: feed.errorMessage!,
             tone: AtelierTone.ruby,
-            icon: Icons.error_outline_rounded,
+            icon: PhosphorIconsLight.warningCircle,
             actionLabel: context.tr(RemainingL10n.retry),
             onAction: () =>
                 ref.read(auctionFeedProvider(_query).notifier).loadMore(),
@@ -316,7 +317,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
     final items = standing.requireValue.soldAuctions;
     if (items.isEmpty) {
       return AtelierEmptyState(
-        icon: Icons.sell_outlined,
+        icon: PhosphorIconsLight.tag,
         title: 'Nothing sold yet',
         message: 'Auctions that end in a sale show up here.',
         actionLabel: 'See all auctions',
@@ -332,7 +333,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
     final items = standing.requireValue.awaitingDecision;
     if (items.isEmpty) {
       return AtelierEmptyState(
-        icon: Icons.task_alt_rounded,
+        icon: PhosphorIconsLight.checkCircle,
         title: 'All decided',
         message: 'No finished auctions are waiting for you.',
         actionLabel: 'See all auctions',
@@ -348,7 +349,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
               'select another bidder from the list, or reject to restart or '
               'remove the auction.',
           tone: AtelierTone.amber,
-          icon: Icons.info_outline_rounded,
+          icon: PhosphorIconsLight.info,
         ),
         const SizedBox(height: AtelierSpace.s12),
         _grid(items),
@@ -433,7 +434,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
           '${auctionBidAmount(a.currentBid)}.',
       confirmLabel: 'End auction',
       destructive: true,
-      icon: Icons.stop_circle_outlined,
+      icon: PhosphorIconsLight.stopCircle,
     );
     if (ok) {
       await _act(a, () => ref.read(auctionRepositoryProvider).end(a.id));
@@ -473,7 +474,7 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
           'It goes into their cart and they have 24 hours to pay, or it '
           'comes back to you.',
       confirmLabel: 'Accept',
-      icon: Icons.handshake_outlined,
+      icon: PhosphorIconsLight.handshake,
     );
     if (!ok) return;
     await _act(
@@ -493,21 +494,21 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
         const AtelierOption(
           value: 'open',
           label: 'Open auction',
-          icon: Icons.open_in_new_rounded,
+          icon: PhosphorIconsLight.arrowSquareOut,
           hint: 'See the public lot page',
         ),
         if (a.awaitingSellerDecision || a.isEnded)
           const AtelierOption(
             value: 'reject',
             label: 'Reject outcome',
-            icon: Icons.replay_rounded,
+            icon: PhosphorIconsLight.arrowCounterClockwise,
             hint: 'Restart the auction or remove the listing',
           ),
         if (!a.isSold)
           const AtelierOption(
             value: 'delete',
             label: 'Delete auction',
-            icon: Icons.delete_outline_rounded,
+            icon: PhosphorIconsLight.trash,
             destructive: true,
           ),
       ],
@@ -542,13 +543,13 @@ class _SellerAuctionsScreenState extends ConsumerState<SellerAuctionsScreen> {
         AtelierOption(
           value: 'restart',
           label: 'Restart auction',
-          icon: Icons.restart_alt_rounded,
+          icon: PhosphorIconsLight.arrowCounterClockwise,
           hint: 'Relists in 5 minutes for 7 days with the same bids floor',
         ),
         AtelierOption(
           value: 'remove',
           label: 'Remove listing',
-          icon: Icons.remove_circle_outline_rounded,
+          icon: PhosphorIconsLight.minusCircle,
           hint: 'Takes the stone off auction',
           destructive: true,
         ),
@@ -670,7 +671,7 @@ class _AuctionCard extends StatelessWidget {
               AtelierThumb(
                 url: a.imageUrl,
                 size: 40,
-                icon: Icons.gavel_rounded,
+                icon: PhosphorIconsLight.gavel,
               ),
               const SizedBox(width: 8),
               Expanded(
@@ -765,7 +766,7 @@ class _AuctionCard extends StatelessWidget {
             const SizedBox(height: 5),
             Row(
               children: [
-                Icon(Icons.emoji_events_outlined, size: 13, color: p.gold),
+                Icon(PhosphorIconsLight.trophy, size: 13, color: p.gold),
                 const SizedBox(width: 5),
                 Expanded(
                   child: Text(
@@ -826,7 +827,7 @@ class _AuctionCard extends StatelessWidget {
                   const SizedBox(width: 4),
                   AtelierButton(
                     label: hasDeclined ? 'Accept next' : 'Accept',
-                    icon: Icons.check_rounded,
+                    icon: PhosphorIconsLight.check,
                     compact: true,
                     variant: AtelierButtonVariant.gold,
                     loading: acting,
@@ -851,7 +852,7 @@ class _AuctionCard extends StatelessWidget {
                   ),
                 ),
               AtelierIconButton(
-                icon: Icons.more_horiz_rounded,
+                icon: PhosphorIconsLight.dotsThree,
                 tooltip: 'More actions',
                 size: 32,
                 onPressed: acting ? null : onMore,
@@ -923,7 +924,7 @@ class _BidsToggle extends StatelessWidget {
               duration: AtelierMotion.base,
               curve: AtelierMotion.emphasized,
               child: Icon(
-                Icons.keyboard_arrow_down_rounded,
+                PhosphorIconsLight.caretDown,
                 size: 16,
                 color: p.inkSoft,
               ),
@@ -983,7 +984,7 @@ class _BidLadder extends StatelessWidget {
       return AtelierNotice(
         text: error!,
         tone: AtelierTone.ruby,
-        icon: Icons.error_outline_rounded,
+        icon: PhosphorIconsLight.warningCircle,
         actionLabel: 'Retry',
         onAction: onRetry,
       );
@@ -1027,7 +1028,7 @@ class _BidLadder extends StatelessWidget {
                       ),
                       child: i == 0
                           ? Icon(
-                              Icons.emoji_events_rounded,
+                              PhosphorIconsLight.trophy,
                               size: 13,
                               color: p.gold,
                             )

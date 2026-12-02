@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -244,7 +245,7 @@ class _ResumeArrow extends StatelessWidget {
           ),
         ],
       ),
-      child: Icon(Icons.arrow_forward_rounded, size: 20, color: p.onGold),
+      child: Icon(PhosphorIconsLight.arrowRight, size: 20, color: p.onGold),
     );
     if (!context.reduceMotion) {
       arrow = arrow

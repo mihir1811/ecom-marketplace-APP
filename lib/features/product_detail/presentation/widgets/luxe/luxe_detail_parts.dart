@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../../core/haptics/app_haptics.dart';
 import '../../../../../core/l10n/app_localizations.dart';
@@ -194,7 +195,7 @@ class LuxeFloatingHeader extends StatelessWidget {
     super.key,
     this.actions,
     this.darkBackdrop = false,
-    this.leadingIcon = Icons.arrow_back_rounded,
+    this.leadingIcon = PhosphorIconsLight.arrowLeft,
   });
 
   /// Icon of the leading button (a chevron-down when the page is a sheet).
@@ -356,7 +357,7 @@ class LuxeDetailEyebrow extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: 4),
-                    Icon(Icons.copy_rounded, size: 12, color: p.inkFaint),
+                    Icon(PhosphorIconsLight.copy, size: 12, color: p.inkFaint),
                   ],
                 ),
               ),
@@ -631,7 +632,7 @@ class LuxeCertificateRow extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.verified_rounded, color: p.positive, size: 18),
+          Icon(PhosphorIconsFill.sealCheck, color: p.positive, size: 18),
           const SizedBox(width: 8),
           Expanded(
             child: Text.rich(
@@ -669,7 +670,7 @@ class LuxeCertificateRow extends StatelessWidget {
                     cert.certificateLabel ??
                     context.tr(CatalogL10n.certification),
               ),
-              icon: const Icon(Icons.open_in_new_rounded, size: 15),
+              icon: const Icon(PhosphorIconsLight.arrowSquareOut, size: 15),
               label: Text(
                 context.tr(DiamondFlowL10n.viewCertificate),
                 style: LuxeType.label(p.accent, size: 12.5),
@@ -772,7 +773,7 @@ class LuxeCertificateCard extends StatelessWidget {
                   color: p.positive.withValues(alpha: 0.1),
                 ),
                 child: Icon(
-                  Icons.verified_rounded,
+                  PhosphorIconsFill.sealCheck,
                   color: p.positive,
                   size: 22,
                 ),
@@ -806,7 +807,7 @@ class LuxeCertificateCard extends StatelessWidget {
             LuxeButton(
               label: context.tr(DiamondFlowL10n.viewCertificate),
               variant: LuxeButtonVariant.secondary,
-              icon: Icons.open_in_new_rounded,
+              icon: PhosphorIconsLight.arrowSquareOut,
               height: 44,
               expand: true,
               onPressed: () => openCertificateViewer(

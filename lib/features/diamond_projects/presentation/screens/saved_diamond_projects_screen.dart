@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/failure.dart';
 import '../../../../core/error/result.dart';
@@ -72,7 +73,7 @@ class _SavedDiamondProjectsScreenState
         ref.read(diamondProjectListProvider.notifier).loadFirstPage();
 
     Widget errorView(String message) => LuxeStateView(
-      icon: Icons.cloud_off_rounded,
+      icon: PhosphorIconsLight.cloudSlash,
       tone: LuxeTone.error,
       title: context.tr(CatalogL10n.loadProjectsError),
       message: message,
@@ -100,7 +101,7 @@ class _SavedDiamondProjectsScreenState
           }
           if (state.items.isEmpty) {
             return LuxeStateView(
-              icon: Icons.folder_open_outlined,
+              icon: PhosphorIconsLight.folderOpen,
               title: context.tr(CatalogL10n.noSavedProjects),
               message: context.tr(CatalogL10n.savedProjectsHelp),
             );
@@ -283,7 +284,7 @@ class _ProjectTile extends StatelessWidget {
                       color: p.accentSoft,
                     ),
                     child: Icon(
-                      Icons.analytics_outlined,
+                      PhosphorIconsLight.chartBar,
                       size: 19,
                       color: p.accent,
                     ),
@@ -324,7 +325,7 @@ class _ProjectTile extends StatelessWidget {
                       tooltip: context.tr(CatalogL10n.deleteProject),
                       onPressed: onDelete,
                       icon: Icon(
-                        Icons.delete_outline_rounded,
+                        PhosphorIconsLight.trash,
                         size: 20,
                         color: p.inkMuted,
                       ),
@@ -349,7 +350,7 @@ class _ProjectTile extends StatelessWidget {
                       context.tr(CatalogL10n.projectTotalPriceKpi),
                     ),
                     Icon(
-                      Icons.arrow_forward_rounded,
+                      PhosphorIconsLight.arrowRight,
                       size: 18,
                       color: p.accent,
                     ),

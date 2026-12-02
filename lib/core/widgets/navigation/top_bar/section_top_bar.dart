@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../features/home/presentation/widgets/home_search_overlay.dart';
 import '../../../auth/auth_providers.dart';
@@ -93,13 +94,13 @@ class _SectionTopBarBody extends ConsumerWidget {
       leading = IconButton(
         tooltip: MaterialLocalizations.of(context).backButtonTooltip,
         onPressed: onBack ?? () => context.goBack(),
-        icon: const Icon(Icons.arrow_back_rounded),
+        icon: const Icon(PhosphorIconsLight.arrowLeft),
       );
     } else if (signedIn) {
       leading = IconButton(
         tooltip: context.tr(RemainingL10n.menu),
         onPressed: () => openAppDrawer(context),
-        icon: const Icon(Icons.menu_rounded),
+        icon: const Icon(PhosphorIconsLight.list),
       );
     } else {
       leading = TextButton(
@@ -189,7 +190,11 @@ class _SearchEntry extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(
                 children: [
-                  Icon(Icons.search_rounded, size: 18, color: p.inkFaint),
+                  Icon(
+                    PhosphorIconsLight.magnifyingGlass,
+                    size: 18,
+                    color: p.inkFaint,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(

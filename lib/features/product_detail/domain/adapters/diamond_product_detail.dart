@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/utils/currency_rates.dart';
@@ -10,6 +9,7 @@ import '../../../diamonds/domain/models/diamond.dart';
 import '../../../diamonds/domain/models/diamond_display.dart';
 import '../models/product_detail.dart';
 import '../models/listing_seller_info.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 /// Maps a natural or lab grown diamond onto the universal detail shape.
 ProductDetail diamondProductDetail(Diamond d) {
@@ -116,7 +116,7 @@ ProductDetail diamondProductDetail(Diamond d) {
           : (authority == null ? 'Certificate' : '$authority certificate'),
       certificateUrl: DiamondDisplay.optional(d.certificateUrl),
       shapeKey: d.shape,
-      fallbackIcon: Icons.diamond_outlined,
+      fallbackIcon: PhosphorIconsLight.diamond,
       fallbackTint: AppColors.bronze,
       hasVideo: d.hasVideo,
       videoLabel: d.hasVideo ? '360° video' : null,

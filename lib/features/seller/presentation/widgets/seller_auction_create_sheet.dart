@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/error/result.dart';
 import '../../../../core/haptics/app_haptics.dart';
@@ -103,7 +104,7 @@ class _CreateAuctionSheetState extends ConsumerState<_CreateAuctionSheet> {
                       child: AtelierDateTile(
                         label: 'Starts',
                         value: atelierDateTime(_start),
-                        icon: Icons.play_circle_outline_rounded,
+                        icon: PhosphorIconsLight.playCircle,
                         onTap: () => _pick(isStart: true),
                       ),
                     ),
@@ -112,7 +113,7 @@ class _CreateAuctionSheetState extends ConsumerState<_CreateAuctionSheet> {
                       child: AtelierDateTile(
                         label: 'Ends',
                         value: atelierDateTime(_end),
-                        icon: Icons.flag_outlined,
+                        icon: PhosphorIconsLight.flag,
                         error:
                             !_end.isAfter(_start) ||
                             duration.inHours > maxDays * 24,
@@ -191,7 +192,7 @@ class _CreateAuctionSheetState extends ConsumerState<_CreateAuctionSheet> {
                 else if (eligible.isEmpty)
                   const AtelierEmptyState(
                     compact: true,
-                    icon: Icons.inventory_2_outlined,
+                    icon: PhosphorIconsLight.package,
                     title: 'Nothing to auction',
                     message:
                         'Every stone is already sold, on auction or removed.',
@@ -199,7 +200,7 @@ class _CreateAuctionSheetState extends ConsumerState<_CreateAuctionSheet> {
                 else if (visible.isEmpty)
                   AtelierEmptyState(
                     compact: true,
-                    icon: Icons.search_off_rounded,
+                    icon: PhosphorIconsLight.magnifyingGlass,
                     title: 'No matches',
                     message: 'No eligible stone matches “${_query.trim()}”.',
                   )
@@ -250,7 +251,7 @@ class _CreateAuctionSheetState extends ConsumerState<_CreateAuctionSheet> {
                         child: AtelierNotice(
                           text: _error!,
                           tone: AtelierTone.ruby,
-                          icon: Icons.error_outline_rounded,
+                          icon: PhosphorIconsLight.warningCircle,
                         ),
                       ),
               ),
@@ -259,7 +260,7 @@ class _CreateAuctionSheetState extends ConsumerState<_CreateAuctionSheet> {
                     ? 'Select stones to continue'
                     : 'Create ${_selected.length} '
                           'auction${_selected.length == 1 ? '' : 's'}',
-                icon: Icons.gavel_rounded,
+                icon: PhosphorIconsLight.gavel,
                 variant: AtelierButtonVariant.gold,
                 expand: true,
                 loading: _submitting,
@@ -541,7 +542,7 @@ class _ProductRow extends StatelessWidget {
                       curve: AtelierMotion.settle,
                       scale: selected ? 1 : 0,
                       child: Icon(
-                        Icons.check_rounded,
+                        PhosphorIconsLight.check,
                         size: 14,
                         color: p.onGold,
                       ),

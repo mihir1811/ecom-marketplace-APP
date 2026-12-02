@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../../../core/l10n/app_localizations.dart';
@@ -229,7 +230,7 @@ class _BuyerLegalDocumentScreenState extends State<_BuyerLegalDocumentScreen> {
                                     label: context.tr(
                                       RemainingL10n.helpCenter2,
                                     ),
-                                    icon: Icons.support_agent_outlined,
+                                    icon: PhosphorIconsLight.headset,
                                     onPressed: () =>
                                         context.openRoute(widget.helpRoute),
                                   ),

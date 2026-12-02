@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../../core/haptics/app_haptics.dart';
 import '../../application/live_show_room.dart';
@@ -211,7 +212,7 @@ class _Empty extends StatelessWidget {
       child: Column(
         children: [
           Icon(
-            results ? Icons.gavel_rounded : Icons.diamond_outlined,
+            results ? PhosphorIconsLight.gavel : PhosphorIconsLight.diamond,
             size: 30,
             color: LiveStage.champagne.withValues(alpha: 0.7),
           ),
@@ -370,7 +371,7 @@ class _LotRow extends ConsumerWidget {
             else if (isCurrent)
               const LiveBadge(compact: true)
             else
-              Icon(Icons.chevron_right_rounded, color: LiveStage.inkFaint),
+              Icon(PhosphorIconsLight.caretRight, color: LiveStage.inkFaint),
           ],
         ),
       ),
