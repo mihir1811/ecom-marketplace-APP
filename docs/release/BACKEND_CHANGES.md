@@ -1,15 +1,32 @@
 # Backend, database and web changes for the Play Store launch
 
 For the GemWorld backend (NestJS API at `api.gemworld.in/api/v1`), database, nginx and website teams.
-Status 2026-12-01. The app side of every item is already built; each item says how the app behaves until the backend ships.
+Status re-checked against the live servers on 2026-12-02. The app side of every item is built and uses the live API (no 404 fallbacks left).
 
 Priority:
 - **P0**: Play review can reject the app or flag it without this.
 - **P1**: needed for the policy features to really work (enforcement, moderation).
 - **P2**: hardening and correctness.
 
-| # | Item | Priority | Owner |
-|---|---|---|---|
+| # | Item | Priority | Owner | Status 2026-12-02 |
+|---|---|---|---|---|
+| 1 | Reviewer demo accounts | P0 | Backend / ops | Open |
+| 2 | Content reports API + moderation | P0 | Backend + admin panel | **Live** |
+| 3 | User blocks API + enforcement | P0 / P1 | Backend | **Live** |
+| 4 | `authorId` on live-show comments | P1 | Backend | **Live** |
+| 5 | Account deletion: real purge + public web page | P0 | Backend + web | **Live** (`www.gemworld.in/delete-account`); recovery email link host not yet checked |
+| 6 | WebSocket over TLS (nginx) | P0 for an honest Data safety answer | DevOps | **Live**; close port 3000 after release |
+| 7 | `assetlinks.json` for app links | P1 | Web / DevOps | **Open**: 404 on www and jewelry |
+| 8 | Firebase Android app `com.gemworld.app` | P0 (build blocker) | Firebase owner | **Done** |
+| 9 | KYC data handling (PAN / Aadhaar) | P0 (legal + disclosure accuracy) | Backend + legal | Consent saved; encryption at rest, private PAN bucket and Aadhaar legal check **open** |
+| 10 | Privacy policy updates | P0 | Legal / web | Live in English; Gujarati / Hindi open |
+| 11 | Share links origin | P2 | Web | **Done** (`www.gemworld.in/share/<token>`) |
+| 12 | Gem Agent key / proxy and moderation | P1 | Backend | **Live**; app uses the proxy, no key ships |
+| 13 | Spotlight payments decision | Decision | Product | Open |
+| 14 | Uptime and geo access during review | P0 | DevOps | Ongoing |
+| 15 | Chat socket authentication | P0 (privacy) | Backend | **Open**: see section 15 |
+
+---|---|---|---|
 | 1 | Reviewer demo accounts | P0 | Backend / ops |
 | 2 | Content reports API + moderation | P0 | Backend + admin panel |
 | 3 | User blocks API + enforcement | P0 / P1 | Backend |
@@ -47,7 +64,7 @@ You enter the credentials and instructions in Play Console > App content > App a
 
 ## 2. Content reports API (P0)
 
-Required by Play's User Generated Content policy (chat, reviews, live comments) and AI-Generated Content policy (Gem Agent, Gem AI). **Until this exists**, the app gets a 404 and files each report as a help-center question (`POST /help-center/questions`, issueType `OTHERS`, subject starting `[Report]`). Your team must watch those questions until this endpoint ships.
+Required by Play's User Generated Content policy (chat, reviews, live comments) and AI-Generated Content policy (Gem Agent, Gem AI). **Live since 2 Dec 2026.** The app's help-center fallback is removed; older help-center questions starting `[Report]` came from earlier test builds.
 
 ### Table `content_reports`
 
@@ -196,6 +213,8 @@ The second fingerprint is the upload key; it lets sideloaded test builds verify 
 
 ## 8. Firebase (P0, build blocker)
 
+**Done 2 Dec 2026**: `google-services.json` has the `com.gemworld.app` client, and the app initialises Firebase with it. After the first Play upload, add the Play app-signing SHA-1 and SHA-256 to that Firebase app.
+
 In Firebase console, project `gemworld-9c899`: Add app > Android > `com.gemworld.app`. Add the upload key SHA-1 `27:C2:1C:29:5D:6F:4E:85:99:47:B6:E0:43:40:B7:B4:38:A6:BF:0E` and, after the first Play upload, the Play app-signing SHA-1 and SHA-256. Send the new `google-services.json` to the app team.
 
 Backend: if FCM sends use `restricted_package_name`, or tokens are filtered by package, accept `com.gemworld.app`. Keep `com.gemworld.notifications` for existing installs of the old test builds.
@@ -221,12 +240,12 @@ It must match the Data safety form and name:
 
 ## 11. Share links (P2)
 
-`WEB_APP_ORIGIN` is empty, so links shared from Android fall back to `https://api.gemworld.in/#/share/<token>`, which returns 404 in a browser. Host a share landing page, for example `https://gemworld.in/share/<token>`, that opens the app (App Link) or shows the product with a Play Store button. Then give the app team the origin to set in `.env`.
+**Done.** The app builds with `WEB_APP_ORIGIN=https://www.gemworld.in`, so links are `https://www.gemworld.in/share/<token>` and the page shows the product without the app. They open the app once `assetlinks.json` (item 7) is live.
 
 ## 12. Gem Agent key, proxy and moderation (P1)
 
-- Today the OpenAI key ships masked inside the app. Use a dedicated OpenAI **project** key with a monthly budget cap and usage alerts, limited to the chat model.
-- Recommended next step: `POST /ai/agent/v1/chat/completions` (OpenAI-compatible) that authenticates with the user's GemWorld token, holds the key server-side, enforces per-user daily quotas, and runs OpenAI moderation on input and output. The app switches over with `GEM_AGENT_PROXY_AUTH=true` and `GEM_AGENT_BASE_URL=https://api.gemworld.in/api/v1/ai/agent/v1`, and no key ships in the app.
+- **Done.** `POST /ai/agent/v1/chat/completions` is live and the app uses it (`GEM_AGENT_PROXY_AUTH=true`, `GEM_AGENT_BASE_URL=https://api.gemworld.in/api/v1/ai/agent/v1`). No OpenAI key ships in the app.
+- Rotate the OpenAI key that shipped (masked) in earlier sideloaded test builds.
 - Gem AI (`/ai-chat`, backend-side): run moderation on its output too.
 
 ## 13. Spotlight payments (decision)
@@ -240,3 +259,14 @@ Sellers pay for Spotlight placements through Razorpay inside the app. Physical g
 - Keep the API, sockets and media CDN up during review (up to 7 days). Avoid maintenance windows.
 - Do not geo-block non-Indian IPs on the API or website. Reviewers and Google's pre-launch test devices are often outside India. Check the WAF / Cloudflare rules.
 - Media URLs must load: `diamondshow.s3…` returns 403 at the bucket root, which is fine, but object URLs must be public or signed.
+
+## 15. Chat socket authentication (P0, privacy)
+
+Checked live on 2 Dec 2026: `wss://api.gemworld.in/socket.io/` accepts a connection with no token or a bad token, and `CHAT_EVENT` `REGISTER_SOCKET` accepts any `userId` without an error. `SEND_MESSAGE` trusts the `fromId` in the message. So anyone who knows a user id can receive that user's incoming messages and send messages in their name.
+
+Fix:
+- Verify the GemWorld JWT on connect: `socket.handshake.auth.token` (raw token, no `Bearer `). Disconnect when it is missing or invalid.
+- Take the user id from the verified token. Ignore `userId` in `REGISTER_SOCKET` and `fromId` in `SEND_MESSAGE`, or reject them when they don't match.
+- Keep the room events (auctions, live shows) open to signed-out viewers only if they carry no private data.
+
+App: once the backend confirms the field name, the app sends the token in `auth` on the chat, live and auction sockets. Ship that app build before the backend starts rejecting connections without a token, or older builds lose chat.
