@@ -10,25 +10,16 @@ abstract final class ApiConfig {
     defaultValue: 'https://api.gemworld.in/api/v1',
   );
 
-  /// Production API host. Its nginx does not forward WebSocket upgrades yet,
-  /// so sockets for this host go to [_productionSocketOrigin] instead.
-  static const String _productionApiHost = 'api.gemworld.in';
-
-  /// Direct origin of the production API (behind the nginx above).
-  /// Remove once nginx forwards `Upgrade`/`Connection` headers; sockets then
-  /// follow [baseUrl] like every other host.
-  static const String _productionSocketOrigin = 'http://15.252.107.13:3000';
-
   /// Optional explicit Socket.IO origin (`--dart-define=SOCKET_BASE_URL=...`).
   static const String _socketOverride = String.fromEnvironment(
     'SOCKET_BASE_URL',
   );
 
-  /// Socket.IO origin (API host without `/api/v1`).
+  /// Socket.IO origin: the API host without `/api/v1`, so production is
+  /// `https://api.gemworld.in` (wss through nginx, same TLS as REST).
   static String get socketBaseUrl {
     if (_socketOverride.isNotEmpty) return _socketOverride;
     final uri = Uri.parse(baseUrl);
-    if (uri.host == _productionApiHost) return _productionSocketOrigin;
     final path = uri.path.replaceAll(RegExp(r'/api/v1/?$'), '');
     return uri
         .replace(path: path.isEmpty ? '' : path)

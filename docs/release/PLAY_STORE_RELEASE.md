@@ -34,7 +34,7 @@ Backend, web and database details for every item: [BACKEND_CHANGES.md](BACKEND_C
 | B3 | Report / block for user content | **Done**: report + block in the chat header menu, long-press a message to report it, report on jewellery reviews, long-press a live comment to report or block, Settings > Blocked users | `/reports` and `/blocks` APIs plus enforcement (§2–4). Until then, reports arrive as help-center questions starting `[Report]` and blocks work on the device only. |
 | B4 | AI report button | **Done** under every Gem Agent and Gem AI answer | Moderation queue (§2) |
 | B5 | Privacy policy | In-app links exist (Settings > Privacy / Terms / Policies) | Policy update (§10) |
-| B6 | Encrypted socket | Ready to switch | nginx WebSocket fix (§6) |
+| B6 | Encrypted socket | **Done** (2 Dec 2026): sockets use `https://api.gemworld.in` (wss), cleartext exception removed | Close public port 3000 once this build is live (§6) |
 | B7 | assetlinks.json | Done | Host the file (§7) |
 | B8 | Seller KYC disclosure + consent | **Done**: disclosure card plus a required consent tick before PAN / Aadhaar | Make the disclosure true on the backend (§9) |
 | B9 | Reviewer demo accounts | n/a | Create them (§1) |
@@ -127,7 +127,7 @@ The app collects the following data (processed by your backend and by these serv
 | Device IDs | FCM push token; live-show install id | Notifications, analytics | Required |
 | App info and performance | Live-show viewer diagnostics: device brand / model / OS, RAM, battery, carrier, network type, time zone | Analytics, app functionality | Required for live shows |
 
-- Encrypted in transit: **No until B6 is fixed**, then Yes.
+- Encrypted in transit: **Yes** (REST and sockets both over TLS since 2 Dec 2026).
 - Users can request deletion: **Yes** (once B2 ships).
 
 ## 8. Pre-submission smoke test (release build on a real phone)

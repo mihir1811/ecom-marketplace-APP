@@ -152,7 +152,7 @@ The app has the in-app flow: `POST /account-deletion/request`, a recovery window
 
 ## 6. WebSocket over TLS (P0 for Data safety)
 
-Chat and live sockets go to `http://15.252.107.13:3000` in cleartext because nginx on `api.gemworld.in` returns 400 on WebSocket upgrades. In this state, the Data safety form must say data is **not** encrypted in transit.
+**Done 2 Dec 2026.** nginx now answers `101 Switching Protocols` on `wss://api.gemworld.in/socket.io/`. The app connects chat, live and auction sockets to `https://api.gemworld.in`; the cleartext `domain-config` and `ApiConfig._productionSocketOrigin` are removed, so the Data safety form can say data is encrypted in transit. Left: close public port 3000 once this build is the live one (older builds still use it).
 
 nginx (inside the `api.gemworld.in` server block):
 
@@ -172,7 +172,7 @@ location /socket.io/ {
 
 Check it with `curl -i -N -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Version: 13" -H "Sec-WebSocket-Key: SGVsbG8sIHdvcmxkIQ==" "https://api.gemworld.in/socket.io/?EIO=4&transport=websocket"`. It must return `101 Switching Protocols`.
 
-Then tell the app team, and the app ships with these removed: the cleartext `domain-config` in `network_security_config.xml` and `ApiConfig._productionSocketOrigin`. After that release is live, close public port 3000 in the security group.
+After this release is live, close public port 3000 in the security group.
 
 ## 7. `assetlinks.json` (P1)
 

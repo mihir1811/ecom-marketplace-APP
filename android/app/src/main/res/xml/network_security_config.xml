@@ -25,10 +25,4 @@
             <pin digest="SHA-256">fk6IOKit1ild5647BH06ujSIq5XbCgqlbYl6ANhhi88=</pin>
         </pin-set>
     </domain-config>
-    <!-- Socket.IO only: api.gemworld.in's nginx does not forward WebSocket
-         upgrades yet (see ApiConfig.socketBaseUrl). Remove this block once it
-         does. -->
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="false">15.252.107.13</domain>
-    </domain-config>
 </network-security-config>
