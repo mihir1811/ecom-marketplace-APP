@@ -1,0 +1,6 @@
+{
+  "name": "gemworld-store-screenshots",
+  "private": true,
+  "description": "Captures the Flutter web build and composes Play Store screenshots.",
+  "dependencies": { "puppeteer-core": "^23.11.1" }
+}

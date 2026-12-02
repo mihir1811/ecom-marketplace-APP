@@ -1,0 +1,169 @@
+{
+ "slides": [
+  {
+   "id": "01_hero",
+   "lockup": true,
+   "title": "Diamonds, gems &amp; <em>fine jewellery</em>",
+   "sub": "From verified sellers across India, in one app.",
+   "shot": "home.png",
+   "phone": {
+    "top": 640,
+    "width": 760
+   }
+  },
+  {
+   "id": "02_categories",
+   "eyebrow": "Six worlds",
+   "title": "Every precious thing, <em>one place</em>",
+   "chips": [
+    "Natural diamonds",
+    "Lab-grown",
+    "Gemstones",
+    "Jewellery",
+    "Watches",
+    "Bullion"
+   ],
+   "shot": "home3.png",
+   "phone": {
+    "top": 740,
+    "width": 760
+   }
+  },
+  {
+   "id": "03_diamonds",
+   "eyebrow": "Diamond search",
+   "title": "Start with the <em>shape</em>",
+   "sub": "Then set carat, colour, clarity, cut and certificate.",
+   "shot": "diamonds.png",
+   "phone": {
+    "top": 650,
+    "width": 740
+   },
+   "callouts": [
+    {
+     "crop": [
+      300,
+      780,
+      580,
+      680
+     ],
+     "scale": 0.95,
+     "x": 520,
+     "y": 1080,
+     "rot": 2
+    }
+   ]
+  },
+  {
+   "id": "04_gemstones",
+   "eyebrow": "Coloured gemstones",
+   "title": "Gems, even by your <em>birth month</em>",
+   "sub": "Rubies, sapphires, emeralds and more. Natural or lab-grown.",
+   "shot": "gemstones.png",
+   "phone": {
+    "top": 700,
+    "width": 740
+   },
+   "callouts": [
+    {
+     "crop": [
+      55,
+      1950,
+      1070,
+      400
+     ],
+     "scale": 0.84,
+     "x": 110,
+     "y": 1430,
+     "rot": -1.5
+    }
+   ]
+  },
+  {
+   "id": "05_jewellery",
+   "eyebrow": "Fine jewellery",
+   "title": "Pieces for <em>every budget</em>",
+   "sub": "Necklaces, rings, earrings and bracelets from Indian jewellers.",
+   "shot": "jewelry.png",
+   "phone": {
+    "top": 700,
+    "width": 740
+   },
+   "callouts": [
+    {
+     "crop": [
+      35,
+      1400,
+      1110,
+      615
+     ],
+     "scale": 0.78,
+     "x": 180,
+     "y": 1350,
+     "rot": 1.5
+    }
+   ]
+  },
+  {
+   "id": "06_product",
+   "eyebrow": "Product detail",
+   "title": "Every detail, <em>before you buy</em>",
+   "sub": "Photos, metal, stones, price and shipping at a glance.",
+   "shot": "pd.png",
+   "phone": {
+    "top": 620,
+    "width": 760
+   }
+  },
+  {
+   "id": "07_learn",
+   "eyebrow": "Learn as you shop",
+   "title": "Know the <em>4Cs</em> first",
+   "sub": "Cut, colour, clarity and carat, explained in plain words.",
+   "shot": "learn.png",
+   "phone": {
+    "top": 650,
+    "width": 740
+   },
+   "callouts": [
+    {
+     "crop": [
+      35,
+      745,
+      1090,
+      970
+     ],
+     "scale": 0.7,
+     "x": 290,
+     "y": 1240,
+     "rot": 2
+    }
+   ]
+  },
+  {
+   "id": "08_agent",
+   "eyebrow": "Gem Agent",
+   "title": "Just <em>ask</em> for it",
+   "sub": "Speak or type. Gem Agent searches diamonds, gems, jewellery and more.",
+   "shot": "agent.png",
+   "phone": {
+    "top": 640,
+    "width": 600
+   },
+   "callouts": [
+    {
+     "crop": [
+      15,
+      1830,
+      1150,
+      700
+     ],
+     "scale": 0.82,
+     "x": 68,
+     "y": 1400,
+     "rot": 0
+    }
+   ]
+  }
+ ]
+}

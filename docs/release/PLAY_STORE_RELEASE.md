@@ -160,7 +160,7 @@ The app collects the following data (processed by your backend and by these serv
 Assets in `docs/release/play_store/`:
 - `icon-512.png`: 512×512 app icon (Play adds the rounded corners).
 - `feature-graphic-1024x500.png`: feature graphic.
-- Phone screenshots: **you capture them.** At least 2 are required; 4–8 are recommended. Use 9:16 at 1080×1920 or larger. The long side may be at most 2× the short side, so crop the 1179×2556 DevTools captures to 1080×1920.
+- `screenshots/01_hero.png` … `08_agent.png`: 8 phone screenshots, 1080×1920 PNG, upload them in this order. Each one is a real release-build screen in a phone frame with a caption. To regenerate them after a UI change, see `tool/store_screenshots/README.md`.
 
 Draft copy (review before use; no superlatives, emoji or rankings, per Play metadata policy):
 
