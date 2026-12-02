@@ -517,13 +517,9 @@ class _Feed extends ConsumerWidget {
     );
   }
 
-  /// Blocks by user id, or by display name while the API omits the id.
-  static String _authorKey(LiveFeedItem item) {
-    final id = item.authorId?.trim() ?? '';
-    return id.isNotEmpty
-        ? id
-        : SafetyController.nameKey(item.author ?? 'Guest');
-  }
+  /// Blocks by the commenter's user id (`authorId`). Without one the
+  /// options sheet offers Report only.
+  static String _authorKey(LiveFeedItem item) => item.authorId?.trim() ?? '';
 
   void _options(BuildContext context, WidgetRef ref, LiveFeedItem item) {
     final name = item.author?.trim().isNotEmpty == true

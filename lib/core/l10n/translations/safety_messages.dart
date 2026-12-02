@@ -37,6 +37,8 @@ abstract final class SafetyL10n {
   static const blocked = 'safety.blocked';
   static const unblock = 'safety.unblock';
   static const unblocked = 'safety.unblocked';
+  static const blockFailed = 'safety.blockFailed';
+  static const unblockFailed = 'safety.unblockFailed';
   static const blockedBanner = 'safety.blockedBanner';
   static const blockedUsers = 'safety.blockedUsers';
   static const blockedUsersCaption = 'safety.blockedUsersCaption';
@@ -226,6 +228,16 @@ const safetyMessages = <String, LocalizedMessage>{
     english: '{name} is unblocked',
     hindi: '{name} अनब्लॉक हो गया',
     gujarati: '{name} અનબ્લોક થયું',
+  ),
+  SafetyL10n.blockFailed: LocalizedMessage(
+    english: 'Could not block {name}. Please try again.',
+    hindi: '{name} को ब्लॉक नहीं किया जा सका। कृपया फिर से कोशिश करें।',
+    gujarati: '{name}ને બ્લોક કરી શકાયું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
+  ),
+  SafetyL10n.unblockFailed: LocalizedMessage(
+    english: 'Could not unblock {name}. Please try again.',
+    hindi: '{name} को अनब्लॉक नहीं किया जा सका। कृपया फिर से कोशिश करें।',
+    gujarati: '{name}ને અનબ્લોક કરી શકાયું નહીં. કૃપા કરીને ફરી પ્રયાસ કરો.',
   ),
   SafetyL10n.blockedBanner: LocalizedMessage(
     english: 'You blocked {name}. Unblock to send messages.',

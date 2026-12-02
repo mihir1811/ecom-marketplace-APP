@@ -81,23 +81,6 @@ class SafetyReport {
         : 'android-app',
   };
 
-  /// Plain-text form for the help-center fallback.
-  String toTicketBody() {
-    final lines = <String>[
-      'Content report from the app',
-      'Type: ${target.apiValue}',
-      'Target id: $targetId',
-      'Reason: ${reason.apiValue}',
-      if (reportedUserId != null && reportedUserId!.isNotEmpty)
-        'Reported user id: $reportedUserId',
-      for (final e in context.entries) '${e.key}: ${e.value}',
-      if (details.trim().isNotEmpty) 'Details: ${details.trim()}',
-      if (contentSnapshot != null && contentSnapshot!.isNotEmpty)
-        'Content:\n${_clip(contentSnapshot!, 1500)}',
-    ];
-    return lines.join('\n');
-  }
-
   static String _clip(String s, int max) =>
       s.length <= max ? s : '${s.substring(0, max)}…';
 }
@@ -106,8 +89,7 @@ class SafetyReport {
 class BlockedUser {
   const BlockedUser({required this.id, required this.name, this.blockedAt});
 
-  /// Server user id, or `name:<display name>` for live-show authors whose
-  /// id the API does not send yet.
+  /// Server user id.
   final String id;
   final String name;
   final DateTime? blockedAt;

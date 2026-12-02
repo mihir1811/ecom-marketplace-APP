@@ -18,7 +18,7 @@ abstract final class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyBOYtHNMBr31gzkY5pd7-y1906kQfFKE-4',
-    appId: '1:1033527417367:android:283b66ae3fdd8ed21b5a52',
+    appId: '1:1033527417367:android:3ba0ca7eb1ed3ef31b5a52',
     messagingSenderId: '1033527417367',
     projectId: 'gemworld-9c899',
     storageBucket: 'gemworld-9c899.firebasestorage.app',

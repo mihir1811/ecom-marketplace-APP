@@ -27,9 +27,9 @@ class SafetyState {
       hidden.contains(SafetyController.contentKey(target, id));
 }
 
-/// Per-account safety state, kept on the device (so blocking works at
-/// once, offline and before the backend enforces it) and mirrored to the
-/// server when `/blocks` is available.
+/// Per-account safety state. The server's `/blocks` list is the source of
+/// truth (it enforces blocks on every device); the device copy is an
+/// offline cache, replaced by the server list on every sign-in.
 class SafetyController extends Notifier<SafetyState> {
   static const _prefix = 'gw.safety.';
 
@@ -37,9 +37,6 @@ class SafetyController extends Notifier<SafetyState> {
 
   static String contentKey(ReportTarget target, String id) =>
       '${target.apiValue}:$id';
-
-  /// Block key for a live-show author without a user id.
-  static String nameKey(String name) => 'name:${name.trim().toLowerCase()}';
 
   @override
   SafetyState build() {
@@ -58,11 +55,9 @@ class SafetyController extends Notifier<SafetyState> {
     state = local;
     final server = await _repo.listBlocks();
     if (server == null || !ref.mounted || _userId != uid) return;
-    // The server list is the source of truth; only live-show name keys
-    // (no user id to send) stay device-side.
+    // The server list replaces the device copy (an unblock on another
+    // device must take effect here too).
     final merged = {
-      for (final e in state.blocked.entries)
-        if (e.key.startsWith('name:')) e.key: e.value,
       for (final u in server)
         u.id: u.name.isEmpty && state.blocked[u.id] != null
             ? state.blocked[u.id]!
@@ -72,24 +67,38 @@ class SafetyController extends Notifier<SafetyState> {
     await _write();
   }
 
-  Future<void> block(String userId, String name) async {
-    if (userId.isEmpty) return;
-    state = SafetyState(
-      blocked: {
-        ...state.blocked,
-        userId: BlockedUser(id: userId, name: name, blockedAt: DateTime.now()),
-      },
-      hidden: state.hidden,
-    );
-    await _write();
-    await _repo.block(userId);
+  /// Blocks on the server first; the device copy changes only on success,
+  /// so it never claims a block the server does not enforce.
+  Future<Result<void, Failure>> block(String userId, String name) async {
+    if (userId.isEmpty) {
+      return Result.failure(const UnknownFailure('Missing user id'));
+    }
+    final result = await _repo.block(userId);
+    if (result is Success && ref.mounted) {
+      state = SafetyState(
+        blocked: {
+          ...state.blocked,
+          userId: BlockedUser(
+            id: userId,
+            name: name,
+            blockedAt: DateTime.now(),
+          ),
+        },
+        hidden: state.hidden,
+      );
+      await _write();
+    }
+    return result;
   }
 
-  Future<void> unblock(String userId) async {
-    final next = Map<String, BlockedUser>.of(state.blocked)..remove(userId);
-    state = SafetyState(blocked: next, hidden: state.hidden);
-    await _write();
-    await _repo.unblock(userId);
+  Future<Result<void, Failure>> unblock(String userId) async {
+    final result = await _repo.unblock(userId);
+    if (result is Success && ref.mounted) {
+      final next = Map<String, BlockedUser>.of(state.blocked)..remove(userId);
+      state = SafetyState(blocked: next, hidden: state.hidden);
+      await _write();
+    }
+    return result;
   }
 
   /// Sends [report]; on success, hides the content when [hide] is set.

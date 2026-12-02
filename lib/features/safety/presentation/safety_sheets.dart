@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:phosphor_icons/phosphor_icons.dart';
 
 import '../../../core/auth/auth_providers.dart';
+import '../../../core/error/failure.dart';
 import '../../../core/error/result.dart';
 import '../../../core/haptics/app_haptics.dart';
 import '../../../core/l10n/app_localizations.dart';
@@ -129,10 +130,14 @@ class _ReportFormState extends ConsumerState<_ReportForm> {
         .read(safetyProvider.notifier)
         .report(widget.build(reason, _details.text), hide: widget.hide);
     if (!mounted) return;
-    if (result is ResultFailure) {
+    if (result case ResultFailure(:final failure)) {
       setState(() {
         _sending = false;
-        _error = context.tr(SafetyL10n.reportFailed);
+        // 400 (own content) and 429 (too many reports) carry the server's
+        // own wording; anything else gets the generic retry line.
+        _error = failure is ValidationFailure && failure.message.isNotEmpty
+            ? failure.message
+            : context.tr(SafetyL10n.reportFailed);
       });
       return;
     }
@@ -243,19 +248,24 @@ Future<bool> confirmBlockUser({
     destructive: true,
     icon: PhosphorIconsLight.prohibit,
   );
-  if (!ok) return false;
+  if (!ok || !context.mounted) return false;
   AppHaptics.heavy();
-  await ref.read(safetyProvider.notifier).block(userId, name.trim());
-  if (messenger != null && context.mounted) {
+  final failedText = context.tr(SafetyL10n.blockFailed, {'name': shown});
+  final doneText = context.tr(SafetyL10n.blocked, {'name': shown});
+  final result = await ref
+      .read(safetyProvider.notifier)
+      .block(userId, name.trim());
+  final blocked = result is Success;
+  if (messenger != null) {
     showAtelierToastOn(
       messenger,
       palette,
-      context.tr(SafetyL10n.blocked, {'name': shown}),
+      blocked ? doneText : failedText,
       tone: AtelierTone.ruby,
-      icon: PhosphorIconsLight.prohibit,
+      icon: blocked ? PhosphorIconsLight.prohibit : PhosphorIconsLight.warning,
     );
   }
-  return true;
+  return blocked;
 }
 
 Future<void> unblockUser({
@@ -268,14 +278,16 @@ Future<void> unblockUser({
   final palette = context.atelier;
   final shown = _displayName(context, name);
   final text = context.tr(SafetyL10n.unblocked, {'name': shown});
-  await ref.read(safetyProvider.notifier).unblock(userId);
+  final failedText = context.tr(SafetyL10n.unblockFailed, {'name': shown});
+  final result = await ref.read(safetyProvider.notifier).unblock(userId);
+  final ok = result is Success;
   if (messenger != null) {
     showAtelierToastOn(
       messenger,
       palette,
-      text,
-      tone: AtelierTone.emerald,
-      icon: PhosphorIconsLight.check,
+      ok ? text : failedText,
+      tone: ok ? AtelierTone.emerald : AtelierTone.ruby,
+      icon: ok ? PhosphorIconsLight.check : PhosphorIconsLight.warning,
     );
   }
 }
