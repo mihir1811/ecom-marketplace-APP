@@ -1,6 +1,5 @@
 # GemWorld Android release build with .env compiled in.
-# String.fromEnvironment is compile-time: a bare `flutter build` ships an
-# empty OPENAI_API_KEY and Gem Agent answers "unavailable".
+# String.fromEnvironment is compile-time, so always build through this script.
 #
 # Usage (from anywhere):
 #   .\scripts\build_release_apk.ps1           # arm64 APK for device testing:
@@ -10,13 +9,15 @@
 #   .\scripts\build_release_apk.ps1 --build-number=2   # extra flutter args pass through
 #
 # What it adds to the flutter command:
-# - .env values as dart-defines, with OPENAI_API_KEY XOR-masked
-#   (OPENAI_API_KEY_MASKED + OPENAI_API_KEY_PAD, decoded by GemAgentConfig) so
-#   the binary holds no plain "sk-..." string for APK secret scrapers.
+# - .env values as dart-defines.
+# - Gem Agent: production uses the GemWorld proxy (GEM_AGENT_PROXY_AUTH=true),
+#   so no OpenAI key ships. With the proxy on, the build refuses to run while
+#   OPENAI_API_KEY is still set. Without the proxy (dev only) the key is
+#   XOR-masked (OPENAI_API_KEY_MASKED + OPENAI_API_KEY_PAD).
 # - --obfuscate + --split-debug-info. Keep build/symbols/<version> and
 #   build/app/outputs/mapping/release/mapping.txt for every version shipped:
 #     flutter symbolize -i <stack.txt> -d build/symbols/<version>/app.android-arm64.symbols
-# - Fails before building if the release keystore or the Gem Agent key is missing.
+# - Fails before building if the release keystore is missing.
 param([switch]$Bundle)
 
 $ErrorActionPreference = 'Stop'
@@ -39,6 +40,12 @@ foreach ($line in Get-Content $envFile) {
 
 $proxy = $defines['GEM_AGENT_PROXY_AUTH'] -eq 'true'
 $key = [string]$defines['OPENAI_API_KEY']
+if ($proxy -and $key -ne '') {
+  Write-Error 'GEM_AGENT_PROXY_AUTH=true but OPENAI_API_KEY is still set in .env: remove it so no OpenAI key ships in the app.'
+}
+if ($proxy -and -not ([string]$defines['GEM_AGENT_BASE_URL']).StartsWith('https://api.gemworld.in/')) {
+  Write-Error 'GEM_AGENT_PROXY_AUTH=true needs GEM_AGENT_BASE_URL=https://api.gemworld.in/api/v1/ai/agent/v1'
+}
 if (-not $proxy -and $key -eq '') {
   Write-Error 'OPENAI_API_KEY is empty in .env: Gem Agent would be unavailable in this build.'
 }
